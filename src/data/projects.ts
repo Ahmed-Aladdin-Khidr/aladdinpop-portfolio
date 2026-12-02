@@ -36,7 +36,7 @@ export const projects: Project[] = [
   },
   {
     name: "Job Board",
-    blurb: "Job listings, applications and employer dashboards.",
+    blurb: "Job listing and detail pages with reusable Blade components (in progress).",
     stack: ["Laravel 12", "Blade", "MySQL"],
     repo: `${gh}/Laravel-job-board`,
   },
