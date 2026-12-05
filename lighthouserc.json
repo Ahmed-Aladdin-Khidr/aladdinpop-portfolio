@@ -5,6 +5,7 @@
       "numberOfRuns": 2,
       "autodiscoverUrlBlocklist": [
         "/404.html",
+        "/404/index.html",
         "/admin/index.html"
       ]
     },
