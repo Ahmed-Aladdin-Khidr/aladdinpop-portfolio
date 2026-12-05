@@ -8,7 +8,7 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "aladdinpop-messages"
 # Paste the id printed by `npx wrangler d1 create aladdinpop-messages`.
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "b803278b-13cb-45e1-9439-00e3f4f19152"
 migrations_dir = "migrations"
 
 # Secrets (never in this file): IP_SALT, ADMIN_TOKEN  → `npx wrangler pages secret put <NAME>`
