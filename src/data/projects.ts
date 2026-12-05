@@ -1,43 +1,141 @@
+export type Result = { label: string; value: string };
+
+export type CaseStudy = {
+  /** One line under the H1. */
+  summary: string;
+  seoTitle: string;
+  seoDescription: string;
+  year: string;
+  problem: string[];
+  built: string[];
+  decisions: string[];
+  results: string[];
+};
+
 export type Project = {
+  slug: string;
   name: string;
+  /** Type badge, e.g. "WordPress plugin". */
+  type: string;
   blurb: string;
   stack: string[];
   repo: string;
   live?: string;
+  featured?: boolean;
+  /** Screenshot base name in /public/screens (without width/extension). Absent = code card. */
+  screen?: string;
+  results?: Result[];
+  resultsNote?: string;
+  demoNote?: string;
+  caseStudy?: CaseStudy;
+  /** Static 1200x627 JPG in /public used as og:image instead of the generated PNG. */
+  ogImage?: string;
 };
 
 const gh = "https://github.com/Ahmed-Aladdin-Khidr";
 
 export const projects: Project[] = [
   {
+    slug: "speed-security-toolkit",
+    name: "Speed & Security Toolkit",
+    type: "WordPress plugin",
+    featured: true,
+    blurb:
+      "Speed and hardening for WordPress as a real admin product: live Speed and Security scores, one-click recommended setup, a hardening checklist with fixes, and a log of blocked attacks.",
+    stack: ["PHP", "WordPress", "Security headers", "GitHub Actions", "Docker"],
+    repo: `${gh}/wp-speed-security`,
+    live: "https://bloom.aladdinpop.com",
+    screen: "bloom",
+    ogImage: "/og/speed-security-toolkit.jpg",
+    results: [
+      { label: "Security headers", value: "0 → 5" },
+      { label: "Lighthouse", value: "97 → 98" },
+    ],
+    resultsNote:
+      "Measured on the demo site. The speed gain is small because the site was already fast; the security change is the big one.",
+    demoNote: "Demo shop: Bloom & Root, a fictional plant studio.",
+    caseStudy: {
+      summary: "A WordPress plugin that turns speed and security tuning into a few clear switches with live scores.",
+      seoTitle: "Speed & Security Toolkit — WordPress plugin",
+      seoDescription:
+        "WordPress plugin for speed and hardening: live scores, one-click setup, security headers and a log of blocked attacks.",
+      year: "2026",
+      problem: [
+        "Most WordPress sites ship with the same small leaks: emoji and oEmbed scripts nobody uses, an open XML-RPC endpoint, a visible version number, user listing through the REST API and no security headers.",
+        "Fixing them usually means a pile of snippets in functions.php or several plugins. The goal was one plugin that explains each change and shows its effect.",
+      ],
+      built: [
+        "Admin screen with live Speed and Security scores and a one-click recommended setup.",
+        "10 documented switches. Speed: remove emoji and oEmbed scripts, eager-load the first content image with fetchpriority=\"high\", optional script defer, slower Heartbeat.",
+        "Security: disable XML-RPC, hide the WordPress version, send security headers (nosniff, frame, referrer, permissions, HSTS on HTTPS), block ?author= scans and guest REST user listing, limit failed logins to 5 per 15 minutes per IP.",
+        "A home page check, a hardening checklist with fixes, and an activity log of blocked attacks.",
+      ],
+      decisions: [
+        "Every switch is documented in the admin screen, so the site owner knows what changes and why.",
+        "Failed logins are limited per IP (5 per 15 minutes), and guest REST user listing and ?author= scans are blocked, so usernames are harder to find and guess.",
+        "Local WordPress in Docker for development; the demo content (Bloom & Root) is its own small plugin so the toolkit stays clean.",
+        "GitHub Actions lints the plugin on PHP 8.1, 8.3 and 8.4 on every PR, then deploys to the demo site on merge to main.",
+      ],
+      results: [
+        "Security headers on the demo site: 0 → 5.",
+        "Mobile Lighthouse performance: 97 → 98. Small, because the site was already fast; the security change is the big one.",
+      ],
+    },
+  },
+  {
+    slug: "bookwell",
     name: "Bright Smile + Bookwell",
-    blurb: "A complete WordPress site for a dental studio: custom block theme and appointment booking plugin (slots, REST API, HTML emails). Lighthouse 100 for accessibility and SEO.",
+    type: "WordPress theme + plugin",
+    blurb:
+      "A complete WordPress site for a fictional dental studio: custom block theme and appointment booking plugin (slots, REST API, HTML emails). Lighthouse 100 for accessibility and SEO.",
     stack: ["WordPress", "PHP", "Block theme", "REST API", "PHPUnit"],
     repo: `${gh}/bookwell`,
     live: "https://booking.aladdinpop.com",
+    screen: "bookwell",
+    ogImage: "/og/bookwell.jpg",
+    caseStudy: {
+      summary: "A custom block theme and a booking plugin, built from scratch and running as a live WordPress demo.",
+      seoTitle: "Bright Smile + Bookwell — WordPress booking plugin & block theme",
+      seoDescription:
+        "Custom block theme and appointment booking plugin with REST API and HTML emails; Lighthouse 100 accessibility and SEO.",
+      year: "2026",
+      problem: [
+        "Small clinics need a fast site and a simple way to book a time slot, without double bookings and without a heavy third-party booking service.",
+      ],
+      built: [
+        "Bright Smile, a block theme (theme.json v3): palette, fluid type and spacing, self-hosted font, templates for home, pages, services and 404, and block patterns for every section.",
+        "Bookwell, a booking plugin: services with duration and price, opening hours per weekday, and a free-slot engine that respects closing time, existing bookings and past times.",
+        "REST API (GET services, GET slots, POST bookings with a nonce), a three-step accessible booking form in vanilla JS, and a confirmation screen with an add-to-calendar file.",
+        "HTML emails to the customer and the business with a plain-text fallback and a preview screen in wp-admin.",
+      ],
+      decisions: [
+        "No double booking: each booking re-checks its slot inside a per-day MySQL lock (GET_LOCK).",
+        "The slot engine is pure PHP with unit tests, so the hardest logic is tested without WordPress.",
+        "Vanilla JS for the booking form, no jQuery, to keep the front end light.",
+        "CI runs lint, WordPress Coding Standards and PHPUnit on PHP 8.1 and 8.3 for every PR; merges deploy the demo to Cloudflare Pages.",
+      ],
+      results: ["Mobile Lighthouse on every page: Performance 98–99, Accessibility 100, Best practices 100, SEO 100."],
+    },
   },
   {
+    slug: "flash-sale",
     name: "Flash Sale Checkout API",
+    type: "Laravel API",
     blurb: "High-concurrency checkout with stock holds, no overselling and idempotent payment webhooks.",
-    stack: ["Laravel 12", "Redis", "Docker"],
+    stack: ["Laravel 12", "PHP", "Redis", "Docker"],
     repo: `${gh}/flash-sale`,
   },
   {
+    slug: "dentmaster",
     name: "DentMaster",
+    type: "Desktop app",
     blurb: "Local-first dental practice desktop app with backups and password protection.",
     stack: ["Flutter", "Dart", "SQLite"],
     repo: `${gh}/dentmaster`,
   },
-  {
-    name: "Social Network",
-    blurb: "Posts, follows and auth with a React client and a Node.js REST API.",
-    stack: ["React", "Node.js", "Express", "MongoDB", "JWT"],
-    repo: `${gh}/social-network-react-demo-app`,
-  },
-  {
-    name: "Job Board",
-    blurb: "Job listing and detail pages with reusable Blade components (in progress).",
-    stack: ["Laravel 12", "Blade", "MySQL"],
-    repo: `${gh}/Laravel-job-board`,
-  },
 ];
+
+export const featured = projects.find((p) => p.featured)!;
+export const others = projects.filter((p) => !p.featured);
+export const caseStudies = projects.filter((p) => p.caseStudy);
+export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

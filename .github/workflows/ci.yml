@@ -12,6 +12,9 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run lint
+      - run: npm run typecheck:functions
       - run: npm run build
+      - name: Guardrails (banned wording in built site)
+        run: npm run guardrails
       - name: Lighthouse budget
         run: npx -y @lhci/cli@0.14.0 autorun
