@@ -116,6 +116,8 @@ export function AdminInbox() {
       sessionStorage.setItem(TOKEN_KEY, v);
     } catch {}
     setToken(v);
+    setLoad({ kind: "loading" });
+    if (v === token) void fetchPage(null);
   }
 
   function signOut() {
