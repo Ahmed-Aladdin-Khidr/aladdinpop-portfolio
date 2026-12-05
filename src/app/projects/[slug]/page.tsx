@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectMedia } from "@/components/ProjectMedia";
-import { Chips, ExternalLink } from "@/components/ui";
+import { Chips, ExternalLink, buttonClass } from "@/components/ui";
 import { caseStudies, getProject } from "@/data/projects";
 import { personId, site } from "@/lib/site";
 
@@ -23,7 +23,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: `${p.caseStudy.seoTitle} · ${site.name}` },
     description: p.caseStudy.seoDescription,
     alternates: { canonical: url },
-    openGraph: { type: "article", url, title: p.caseStudy.seoTitle, description: p.caseStudy.seoDescription },
+    openGraph: {
+      type: "article",
+      url,
+      title: p.caseStudy.seoTitle,
+      description: p.caseStudy.seoDescription,
+      ...(p.ogImage
+        ? { images: [{ url: p.ogImage, width: 1200, height: 627, type: "image/jpeg", alt: `${p.name}: ${p.type}` }] }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: p.caseStudy.seoTitle,
+      description: p.caseStudy.seoDescription,
+      ...(p.ogImage ? { images: [p.ogImage] } : {}),
+    },
   };
 }
 
@@ -105,6 +119,16 @@ export default async function CaseStudyPage({ params }: Props) {
         </span>
         <h1 className="mt-3 text-[clamp(2.25rem,5vw,3.25rem)] font-bold">{p.name}</h1>
         <p className="mt-4 text-lg text-muted">{cs.summary}</p>
+        <p className="mt-6 flex flex-wrap gap-3">
+          {p.live && (
+            <a href={p.live} className={buttonClass.primary}>
+              Open the live demo <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          <a href={p.repo} className={buttonClass.secondary}>
+            Code on GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </p>
       </div>
 
       <dl className="mt-8 grid gap-4 rounded-[14px] border border-border bg-surface p-5 text-sm sm:grid-cols-2 lg:grid-cols-4">

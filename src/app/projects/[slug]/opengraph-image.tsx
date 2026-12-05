@@ -8,7 +8,7 @@ export const contentType = "image/png";
 export const alt = "Project case study card for Ahmed Aladdin";
 
 export function generateStaticParams() {
-  return caseStudies.map((p) => ({ slug: p.slug }));
+  return caseStudies.filter((p) => !p.ogImage).map((p) => ({ slug: p.slug }));
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {

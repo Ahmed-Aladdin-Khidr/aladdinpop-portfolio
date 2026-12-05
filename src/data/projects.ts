@@ -28,6 +28,8 @@ export type Project = {
   resultsNote?: string;
   demoNote?: string;
   caseStudy?: CaseStudy;
+  /** Static 1200x627 JPG in /public used as og:image instead of the generated PNG. */
+  ogImage?: string;
 };
 
 const gh = "https://github.com/Ahmed-Aladdin-Khidr";
@@ -44,6 +46,7 @@ export const projects: Project[] = [
     repo: `${gh}/wp-speed-security`,
     live: "https://bloom.aladdinpop.com",
     screen: "bloom",
+    ogImage: "/og/speed-security-toolkit.jpg",
     results: [
       { label: "Security headers", value: "0 → 5" },
       { label: "Lighthouse", value: "97 → 98" },
