@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description: "Send a question or collaboration note to Ahmed Aladdin.",
   alternates: { canonical: "/contact/" },
-  openGraph: { url: "/contact/", title: `Contact · ${site.name}`, description: "Send a question or collaboration note to Ahmed Aladdin.", images: [{ url: "/opengraph-image", width: 1200, height: 627 }] },
+  openGraph: { url: "/contact/", title: `Contact · ${site.name}`, description: "Send a question or collaboration note to Ahmed Aladdin.", images: [site.ogImage] },
 };
 
 export default function ContactPage() {

@@ -92,6 +92,7 @@ export const projects: Project[] = [
     repo: `${gh}/bookwell`,
     live: "https://booking.aladdinpop.com",
     screen: "bookwell",
+    ogImage: "/og/bookwell.jpg",
     caseStudy: {
       summary: "A custom block theme and a booking plugin, built from scratch and running as a live WordPress demo.",
       seoTitle: "Bright Smile + Bookwell — WordPress booking plugin & block theme",

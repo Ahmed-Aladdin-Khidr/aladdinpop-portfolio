@@ -12,11 +12,8 @@
 /screens/*
   Cache-Control: public, max-age=604800
 
-/opengraph-image
-  Content-Type: image/png
-
-/projects/*/opengraph-image
-  Content-Type: image/png
+/og/*
+  Cache-Control: public, max-age=86400
 
 /admin/*
   X-Robots-Tag: noindex, nofollow

@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck:functions": "tsc -p functions/tsconfig.json",
-    "pages:dev": "wrangler pages dev out --d1 DB=aladdinpop-messages --port 8788",
+    "pages:dev": "wrangler pages dev out --port 8788",
     "db:migrate:local": "wrangler d1 migrations apply aladdinpop-messages --local",
     "screens": "node scripts/screens.mjs",
     "guardrails": "bash scripts/guardrails.sh out",

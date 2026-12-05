@@ -45,7 +45,9 @@ npx wrangler pages secret put ADMIN_TOKEN --project-name aladdinpop-portfolio
 
 Optional later (Cloudflare Access, the Zero Trust Free plan asks for payment details): create an Access app for `aladdinpop.com/admin*` and `aladdinpop.com/api/admin/*` with a one-time-PIN policy, then set env vars `ACCESS_TEAM_DOMAIN` (e.g. `team.cloudflareaccess.com`) and `ACCESS_AUD`. The admin API already accepts a valid Access JWT; once it works, delete `ADMIN_TOKEN` to turn off the token fallback.
 
-Retention: messages older than 12 months are deleted by hand for now:
+Before steps 1–4 are done the site still works: `/api/contact` answers 503 `not_configured`, the form shows "The contact form isn't available right now… reach me on LinkedIn" (no-JS: the error banner), and `/admin/` shows "Inbox not configured yet".
+
+Retention: each accepted message also deletes messages older than 12 months (and stale rate-limit rows). Manual purge if needed:
 ```bash
 npx wrangler d1 execute aladdinpop-messages --remote --command "DELETE FROM messages WHERE created_at < strftime('%Y-%m-%dT%H:%M:%SZ','now','-12 months')"
 ```

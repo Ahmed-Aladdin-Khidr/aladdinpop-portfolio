@@ -24,6 +24,7 @@ type Status =
   | { kind: "success"; ref: string; name?: string }
   | { kind: "rate-limited" }
   | { kind: "failed" }
+  | { kind: "unavailable" }
   | { kind: "nojs-error" };
 
 const inputCls =
@@ -109,6 +110,8 @@ export function ContactForm() {
         setTouched({ name: true, email: true, topic: true, message: true });
         setStatus({ kind: "idle" });
         focusFirst(errs);
+      } else if (res.status === 503) {
+        setStatus({ kind: "unavailable" });
       } else if (res.status === 429) {
         setStatus({ kind: "rate-limited" });
       } else {
@@ -197,6 +200,11 @@ export function ContactForm() {
         {status.kind === "rate-limited" && (
           <p className="rounded-lg border border-danger bg-surface p-4 text-sm">
             Too many messages from this connection. Please try again in an hour, or reach me on <LinkedIn />.
+          </p>
+        )}
+        {status.kind === "unavailable" && (
+          <p className="rounded-lg border border-border bg-surface p-4 text-sm">
+            The contact form isn&apos;t available right now. Your text is still here; please reach me on <LinkedIn />.
           </p>
         )}
         {status.kind === "failed" && (

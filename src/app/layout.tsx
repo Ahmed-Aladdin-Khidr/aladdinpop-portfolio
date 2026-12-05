@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   title: { default: `${site.name} — ${site.headline}`, template: `%s · ${site.name}` },
   description: site.description,
   icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" },
-  openGraph: { type: "website", siteName: site.name, locale: "en" },
-  twitter: { card: "summary_large_image" },
+  openGraph: { type: "website", siteName: site.name, locale: "en", images: [site.ogImage] },
+  twitter: { card: "summary_large_image", images: [site.ogImage.url] },
 };
 
 export const viewport: Viewport = {

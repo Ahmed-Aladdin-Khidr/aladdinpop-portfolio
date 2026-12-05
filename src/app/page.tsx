@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: { absolute: `${site.name} — ${site.headline}` },
   description: site.description,
   alternates: { canonical: "/" },
-  openGraph: { url: "/", title: `${site.name} — ${site.headline}`, description: site.description },
+  openGraph: { url: "/", title: `${site.name} — ${site.headline}`, description: site.description, images: [site.ogImage] },
 };
 
 const skills = [

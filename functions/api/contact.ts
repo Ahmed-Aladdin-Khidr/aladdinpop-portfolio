@@ -78,9 +78,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const errors = validateContact(input);
   if (Object.keys(errors).length) return fail(400, { errors });
 
-  if (!env.IP_SALT) {
-    console.error("IP_SALT secret is not set");
-    return fail(500, { error: "server_misconfigured" });
+  // Before the D1 binding / IP_SALT secret exist (fresh deploy), fail softly: the UI shows a friendly notice.
+  if (!env.DB || !env.IP_SALT) {
+    console.error("contact form not configured: DB binding or IP_SALT secret missing");
+    return fail(503, { error: "not_configured" });
   }
 
   try {
@@ -102,6 +103,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       ref = newRef(); // id collision (1 in ~1e9): retry once
       await insert(ref);
     }
+    // Enforce the "deleted after 12 months" promise shown under the form (cheap, indexed by created_at order).
+    const cutoff = new Date(Date.now() - 365 * DAY * 1000).toISOString();
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM messages WHERE created_at < ?1").bind(cutoff),
+      env.DB.prepare("DELETE FROM rate_limits WHERE window_start < ?1").bind(Math.floor(Date.now() / 1000) - DAY),
+    ]).catch((e) => console.error("retention cleanup failed", e));
     return ok(ref, 201);
   } catch (e) {
     console.error("contact insert failed", e);

@@ -28,15 +28,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       title: p.caseStudy.seoTitle,
       description: p.caseStudy.seoDescription,
-      ...(p.ogImage
-        ? { images: [{ url: p.ogImage, width: 1200, height: 627, type: "image/jpeg", alt: `${p.name}: ${p.type}` }] }
-        : {}),
+      images: [{ url: p.ogImage ?? site.ogImage.url, width: 1200, height: 627, type: "image/jpeg", alt: `${p.name}: ${p.type}` }],
     },
     twitter: {
       card: "summary_large_image",
       title: p.caseStudy.seoTitle,
       description: p.caseStudy.seoDescription,
-      ...(p.ogImage ? { images: [p.ogImage] } : {}),
+      images: [p.ogImage ?? site.ogImage.url],
     },
   };
 }

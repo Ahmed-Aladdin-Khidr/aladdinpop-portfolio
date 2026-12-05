@@ -10,6 +10,9 @@ const NOINDEX = { "X-Robots-Tag": "noindex, nofollow" };
  *  - `Authorization: Bearer <ADMIN_TOKEN>` while the ADMIN_TOKEN secret exists (fallback; delete it to disable).
  */
 export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
+  const hasAuth = (env.ADMIN_TOKEN && env.ADMIN_TOKEN.length >= 32) || (env.ACCESS_TEAM_DOMAIN && env.ACCESS_AUD);
+  if (!env.DB || !hasAuth) return json({ error: "not_configured" }, 503, NOINDEX);
+
   let allowed = false;
 
   const jwt = request.headers.get("Cf-Access-Jwt-Assertion");
@@ -25,7 +28,14 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
 
   if (!allowed) return json({ error: "unauthorized" }, 401, { ...NOINDEX, "WWW-Authenticate": "Bearer" });
 
-  const res = await next();
+  let res: Response;
+  try {
+    res = await next();
+  } catch (e) {
+    // Never leak stack traces / SQL errors (e.g. migrations not applied yet).
+    console.error("admin api error", e);
+    return json({ error: "server_error" }, 500, NOINDEX);
+  }
   const out = new Response(res.body, res);
   out.headers.set("X-Robots-Tag", NOINDEX["X-Robots-Tag"]);
   out.headers.set("Cache-Control", "no-store");

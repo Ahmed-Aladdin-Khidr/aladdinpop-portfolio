@@ -6,7 +6,7 @@ import { buttonClass } from "./ui";
 
 type Msg = { id: string; created_at: string; name: string; email: string; topic: string; message: string; status: string };
 type Tab = "new" | "all" | "archived" | "spam";
-type Load = { kind: "idle" } | { kind: "loading" } | { kind: "error" } | { kind: "signed-out" };
+type Load = { kind: "idle" } | { kind: "loading" } | { kind: "error" } | { kind: "signed-out" } | { kind: "not-configured" };
 
 const TOKEN_KEY = "admin-token";
 const TABS: { id: Tab; label: string }[] = [
@@ -59,6 +59,7 @@ export function AdminInbox() {
         if (append) q.set("cursor", append);
         const res = await api(`/api/admin/messages?${q}`);
         if (res.status === 401 || res.status === 403) return setLoad({ kind: "signed-out" });
+        if (res.status === 503) return setLoad({ kind: "not-configured" });
         if (!res.ok) return setLoad({ kind: "error" });
         const data = (await res.json()) as { messages: Msg[]; nextCursor: string | null; counts: Record<string, number> };
         setRows((r) => (append ? [...r, ...data.messages] : data.messages));
@@ -129,7 +130,26 @@ export function AdminInbox() {
     setLoad({ kind: "idle" });
   }
 
+  // Probe once while signed out so a fresh deploy (no D1 binding / token yet) says so instead of asking for a token.
+  useEffect(() => {
+    if (!ready || token) return;
+    fetch("/api/admin/messages?status=new")
+      .then((r) => r.status === 503 && setLoad({ kind: "not-configured" }))
+      .catch(() => {});
+  }, [ready, token]);
+
   if (!ready) return null;
+
+  if (load.kind === "not-configured") {
+    return (
+      <div role="alert" className="mt-8 max-w-md rounded-lg border border-border bg-surface p-4 text-sm">
+        <p className="font-medium">Inbox not configured yet.</p>
+        <p className="mt-1 text-muted">
+          Add the D1 binding (DB) and the ADMIN_TOKEN secret in Cloudflare Pages, then redeploy.
+        </p>
+      </div>
+    );
+  }
 
   if (!token || load.kind === "signed-out") {
     return (
