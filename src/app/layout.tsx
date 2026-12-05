@@ -1,25 +1,41 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { ThemeScript } from "@/components/ThemeScript";
+import { site } from "@/lib/site";
 import "./globals.css";
 
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+
 export const metadata: Metadata = {
-  title: "Ahmed Aladdin — Full-Stack Software Engineer",
-  description: "Laravel, React, Next.js and WordPress projects built and deployed in public.",
-  metadataBase: new URL("https://aladdinpop.com"),
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "https://aladdinpop.com",
-    title: "Ahmed Aladdin — Full-Stack Software Engineer",
-    description: "Laravel, React, Next.js and WordPress projects built and deployed in public.",
-  },
-  twitter: { card: "summary" },
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name} — ${site.headline}`, template: `%s · ${site.name}` },
+  description: site.description,
+  icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" },
+  openGraph: { type: "website", siteName: site.name, locale: "en" },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0d12" },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
-        {children}
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
+      <body className="flex min-h-screen flex-col antialiased">
+        <SiteHeader />
+        <main id="main" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </main>
+        <SiteFooter />
       </body>
     </html>
   );
