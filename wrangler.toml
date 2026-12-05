@@ -1,0 +1,15 @@
+# Cloudflare Pages project config (used by `wrangler pages dev` and `wrangler d1 migrations`).
+# Production bindings are also set in the Pages dashboard: Settings → Bindings (prod + preview).
+name = "aladdinpop-portfolio"
+pages_build_output_dir = "out"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aladdinpop-messages"
+# Paste the id printed by `npx wrangler d1 create aladdinpop-messages`.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Secrets (never in this file): IP_SALT, ADMIN_TOKEN  → `npx wrangler pages secret put <NAME>`
+# Optional, once Cloudflare Access exists: ACCESS_TEAM_DOMAIN, ACCESS_AUD
