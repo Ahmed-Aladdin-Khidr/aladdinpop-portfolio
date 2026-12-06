@@ -53,7 +53,7 @@ export default function Home() {
             <p className="mt-3 text-xl font-medium text-accent sm:text-2xl">{site.headline}</p>
             <p className="mt-5 text-lg text-muted">
               3+ years building fast, secure WordPress sites: custom plugins and block themes, WooCommerce,
-              React/Next.js, Laravel APIs, real-time data dashboards, Cloudflare and CI/CD.
+              React/Next.js, Laravel APIs, live data dashboards, Cloudflare and CI/CD.
             </p>
             <p className="mt-8 flex flex-wrap gap-3">
               <Link href="/#projects" className={buttonClass.primary}>
@@ -77,7 +77,7 @@ export default function Home() {
 
       <Section id="projects" title="Projects" className="border-t border-border">
         <FeaturedProject p={featured} />
-        <ul className="mt-6 grid gap-6 lg:grid-cols-3">
+        <ul className="mt-6 grid gap-6 md:grid-cols-2">
           {others.map((p) => (
             <li key={p.slug}>
               <ProjectCard p={p} />
