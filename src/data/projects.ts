@@ -83,6 +83,22 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "market-pulse",
+    name: "Market Pulse",
+    type: "Real-time web app",
+    blurb:
+      "Live market dashboard: prices for 6 pairs, a 5-minute chart, a 20-level order book, a trade tape and a paper-trading ticket, fed by one WebSocket and painted once per frame.",
+    stack: ["JavaScript", "WebSocket", "Canvas", "Market data APIs"],
+    repo: `${gh}/market-pulse`,
+    live: "https://ahmed-aladdin-khidr.github.io/market-pulse/",
+    screen: "market-pulse",
+    results: [
+      { label: "Streams on 1 socket", value: "13" },
+      { label: "Paint rate", value: "≤ 1 per frame" },
+    ],
+    demoNote: "Public market data, paper trading only: no real orders or accounts.",
+  },
+  {
     slug: "bookwell",
     name: "Bright Smile + Bookwell",
     type: "WordPress theme + plugin",

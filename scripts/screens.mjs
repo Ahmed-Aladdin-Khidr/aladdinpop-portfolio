@@ -7,6 +7,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const shots = [
+  // Live WebSocket feed: wait for prices, book and chart to fill.
+  { name: "market-pulse", url: "https://ahmed-aladdin-khidr.github.io/market-pulse/", wait: 15000 },
   // https://bloom.aladdinpop.com may show a cert warning; plain http is fine for a screenshot.
   { name: "bloom", url: process.env.BLOOM_URL ?? "http://bloom.aladdinpop.com/", wait: 2000 },
   // WordPress Playground boots in the browser, so give it time.
