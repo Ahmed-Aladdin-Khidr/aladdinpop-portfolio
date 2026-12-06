@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const skills = [
   { title: "WordPress", items: ["Custom plugins", "Block themes", "Gutenberg", "WooCommerce", "ACF", "WPML"] },
   { title: "Front-end", items: ["React", "Next.js", "TypeScript", "Accessibility", "Core Web Vitals"] },
-  { title: "Back-end & data", items: ["PHP", "Laravel", "Node.js", "MySQL", "Redis", "REST"] },
+  { title: "Back-end & data", items: ["PHP", "Laravel", "Node.js", "MySQL", "Redis", "REST & WebSocket APIs"] },
   { title: "Delivery", items: ["Cloudflare Workers", "Docker", "GitHub Actions CI/CD", "Linux", "Lighthouse gates"] },
 ];
 
@@ -46,14 +46,14 @@ export default function Home() {
       <section aria-labelledby="hero-title" className="py-16 sm:py-24">
         <div className="mx-auto max-w-[1120px] px-4">
           <div className="max-w-[680px]">
-            <p className="font-mono text-sm text-muted">WordPress · PHP · React · Cloudflare</p>
+            <p className="font-mono text-sm text-muted">WordPress · PHP · React · Real-time data</p>
             <h1 id="hero-title" className="mt-3 text-[clamp(2.25rem,5vw,3.25rem)] font-bold">
               {site.name}
             </h1>
             <p className="mt-3 text-xl font-medium text-accent sm:text-2xl">{site.headline}</p>
             <p className="mt-5 text-lg text-muted">
               3+ years building fast, secure WordPress sites: custom plugins and block themes, WooCommerce,
-              React/Next.js, Laravel APIs, Cloudflare and CI/CD.
+              React/Next.js, Laravel APIs, live data dashboards, Cloudflare and CI/CD.
             </p>
             <p className="mt-8 flex flex-wrap gap-3">
               <Link href="/#projects" className={buttonClass.primary}>
@@ -77,7 +77,7 @@ export default function Home() {
 
       <Section id="projects" title="Projects" className="border-t border-border">
         <FeaturedProject p={featured} />
-        <ul className="mt-6 grid gap-6 lg:grid-cols-3">
+        <ul className="mt-6 grid gap-6 md:grid-cols-2">
           {others.map((p) => (
             <li key={p.slug}>
               <ProjectCard p={p} />

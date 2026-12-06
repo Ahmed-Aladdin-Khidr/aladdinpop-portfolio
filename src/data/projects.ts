@@ -83,6 +83,54 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "market-pulse",
+    name: "Market Pulse",
+    type: "Real-time web app",
+    blurb:
+      "A live trading-style dashboard: prices update many times a second, with a price chart, order book (who wants to buy and sell, and at what price), recent trades and a practice buy/sell ticket.",
+    stack: ["JavaScript", "WebSocket", "Canvas", "Cloudflare"],
+    repo: `${gh}/market-pulse`,
+    live: "https://markets.aladdinpop.com",
+    screen: "market-pulse",
+    results: [
+      { label: "Live updates", value: "100+/sec" },
+      { label: "Smooth screen", value: "60 fps" },
+    ],
+    demoNote: "Uses free public crypto market data (it trades 24/7). Practice trades only: no money, no accounts.",
+    caseStudy: {
+      summary: "A web dashboard that shows live market prices second by second and stays smooth while hundreds of updates arrive.",
+      seoTitle: "Market Pulse — real-time market data dashboard",
+      seoDescription:
+        "Live market dashboard in JavaScript: WebSocket price streams, order book, trade tape and a practice buy/sell ticket at 60 fps.",
+      year: "2026",
+      problem: [
+        "Trading screens get new prices many times every second. If the page redraws on every update, it freezes, falls behind, and users see old prices.",
+        "The goal: show live prices, a chart, the order book and recent trades for 6 markets, and keep the page smooth on a normal laptop or phone.",
+      ],
+      built: [
+        "Price cards for 6 markets that flash green or red when the price moves.",
+        "A live 5-minute price chart.",
+        "An order book: the best 8 prices people are offering to buy and sell, with the gap (spread) between them.",
+        "A trade tape: every trade as it happens, marked BUY or SELL.",
+        "A practice buy/sell ticket that tracks your position and profit or loss at the live price.",
+        "A status bar with updates per second, delay from the exchange, and screen frame rate.",
+      ],
+      decisions: [
+        "One live connection (WebSocket) carries all 13 data feeds instead of opening one per market.",
+        "New data is saved in memory first and the screen is redrawn at most once per frame (60 times a second), so bursts of updates never freeze the page.",
+        "Only the cards that changed are redrawn; the chart is drawn on a canvas, which stays fast with thousands of points.",
+        "Changing the market switches the order-book feed on the same connection, with no reconnect.",
+        "If the connection drops, it reconnects by itself, waiting a little longer each try, with a backup server.",
+        "Every practice order has a unique id, so a double click or a retried request is filled only once.",
+      ],
+      results: [
+        "Handles 100–200+ live updates a second and stays at 60 frames per second.",
+        "A double-submitted order is filled once (checked in the live demo).",
+        "Plain JavaScript with no framework: loads instantly from Cloudflare.",
+      ],
+    },
+  },
+  {
     slug: "bookwell",
     name: "Bright Smile + Bookwell",
     type: "WordPress theme + plugin",
