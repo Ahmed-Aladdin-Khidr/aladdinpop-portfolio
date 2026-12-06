@@ -56,7 +56,7 @@ export const projects: Project[] = [
     demoNote: "Demo shop: Bloom & Root, a fictional plant studio.",
     caseStudy: {
       summary: "A WordPress plugin that turns speed and security tuning into a few clear switches with live scores.",
-      seoTitle: "Speed & Security Toolkit — WordPress plugin",
+      seoTitle: "Speed & Security Toolkit for WordPress",
       seoDescription:
         "WordPress plugin for speed and hardening: live scores, one-click setup, security headers and a log of blocked attacks.",
       year: "2026",
@@ -100,7 +100,7 @@ export const projects: Project[] = [
     demoNote: "Uses free public crypto market data (it trades 24/7). Practice trades only: no money, no accounts.",
     caseStudy: {
       summary: "A web dashboard that shows live market prices second by second and stays smooth while hundreds of updates arrive.",
-      seoTitle: "Market Pulse — real-time market data dashboard",
+      seoTitle: "Market Pulse — Live Market Data Dashboard",
       seoDescription:
         "Live market dashboard in JavaScript: WebSocket price streams, order book, trade tape and a practice buy/sell ticket at 60 fps.",
       year: "2026",
@@ -144,7 +144,7 @@ export const projects: Project[] = [
     ogImage: "/og/bookwell.jpg",
     caseStudy: {
       summary: "A custom block theme and a booking plugin, built from scratch and running as a live WordPress demo.",
-      seoTitle: "Bright Smile + Bookwell — WordPress booking plugin & block theme",
+      seoTitle: "Bookwell — WordPress Booking Plugin",
       seoDescription:
         "Custom block theme and appointment booking plugin with REST API and HTML emails; Lighthouse 100 accessibility and SEO.",
       year: "2026",
@@ -173,6 +173,37 @@ export const projects: Project[] = [
     blurb: "High-concurrency checkout with stock holds, no overselling and idempotent payment webhooks.",
     stack: ["Laravel 12", "PHP", "Redis", "Docker"],
     repo: `${gh}/flash-sale`,
+    ogImage: "/og/flash-sale.jpg",
+    caseStudy: {
+      summary: "A checkout API that keeps selling correctly when many buyers hit the same limited stock at once.",
+      seoTitle: "Flash Sale Checkout API — Laravel & Redis",
+      seoDescription:
+        "Laravel 12 checkout API for flash sales: stock holds, Redis atomic stock, row locks, no overselling and idempotent payment webhooks.",
+      year: "2025",
+      problem: [
+        "In a flash sale, many buyers try to buy the last few items in the same second. A naive checkout sells more than exists (overselling) or charges twice when a payment webhook is retried.",
+        "The goal: an API that always shows true stock, reserves items for a short time while the buyer pays, and handles payment callbacks safely even if they arrive twice or out of order.",
+      ],
+      built: [
+        "GET /api/products/{id}: the real available stock right now.",
+        "POST /api/holds: reserves items for about 2 minutes while the buyer checks out.",
+        "POST /api/orders: turns a valid, unexpired hold into an order.",
+        "POST /api/payments/webhook: payment results, processed once even when sent again or out of order.",
+        "Background jobs that release expired holds and reconcile late webhooks.",
+      ],
+      decisions: [
+        "Stock lives in Redis and changes with atomic DECRBY, so two buyers can never take the same last item.",
+        "MySQL row locks (lockForUpdate) guard the order step, with automatic retry on deadlocks.",
+        "Every webhook carries a unique key; a key seen before is ignored, so nobody is charged or fulfilled twice.",
+        "If Redis fails, the API falls back to MySQL (circuit breaker), and jobs keep Redis and MySQL in sync.",
+        "Docker Compose runs MySQL, Redis, the queue worker and Horizon for a one-command setup.",
+      ],
+      results: [
+        "No overselling under concurrent orders.",
+        "Duplicate and out-of-order payment webhooks are handled once.",
+        "Expired holds return their stock automatically.",
+      ],
+    },
   },
   {
     slug: "dentmaster",
@@ -181,6 +212,34 @@ export const projects: Project[] = [
     blurb: "Local-first dental practice desktop app with backups and password protection.",
     stack: ["Flutter", "Dart", "SQLite"],
     repo: `${gh}/dentmaster`,
+    ogImage: "/og/dentmaster.jpg",
+    caseStudy: {
+      summary: "A Windows desktop app for small dental clinics that keeps every patient record on the clinic's own computer.",
+      seoTitle: "DentMaster — Dental Clinic Desktop App",
+      seoDescription:
+        "Local-first Flutter desktop app for dental practices: patients, visit history, clinical images, ZIP backups and password protection. No cloud.",
+      year: "2026",
+      problem: [
+        "Small clinics often keep patient notes on paper or in scattered files, and many don't want patient data sent to a cloud service.",
+        "The goal: a simple desktop app that works fully offline, keeps data on the clinic's computer, and can be backed up and restored easily.",
+      ],
+      built: [
+        "Patients: search by name or phone, add, edit and delete.",
+        "Visit history per patient: complaint, diagnosis, treatment notes and follow-up reminders.",
+        "Clinical images: attach from disk, compare original and compressed side by side, keep the chosen one.",
+        "Full backup to one ZIP file (database and images) and restore from any backup.",
+        "A password on every launch, stored as a bcrypt hash.",
+      ],
+      decisions: [
+        "Local-first: no accounts, no network calls, all data in a local SQLite database (Drift).",
+        "Clean Architecture: domain, data and presentation layers kept apart, with BLoC for state.",
+        "Image compression in pure Dart, so there is nothing extra to install.",
+      ],
+      results: [
+        "Runs fully offline on Windows.",
+        "One-file backup and restore for moving to a new computer.",
+      ],
+    },
   },
 ];
 
