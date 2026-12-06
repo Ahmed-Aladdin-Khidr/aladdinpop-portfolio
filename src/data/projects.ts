@@ -92,6 +92,7 @@ export const projects: Project[] = [
     repo: `${gh}/market-pulse`,
     live: "https://markets.aladdinpop.com",
     screen: "market-pulse",
+    ogImage: "/og/market-pulse.jpg",
     results: [
       { label: "Live updates", value: "100+/sec" },
       { label: "Smooth screen", value: "60 fps" },
