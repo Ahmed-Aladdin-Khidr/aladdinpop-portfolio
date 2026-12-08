@@ -102,6 +102,7 @@ export function ContactForm() {
         try {
           sessionStorage.removeItem(STORE_KEY);
         } catch {}
+        (window as unknown as { track?: (e: string, p?: object) => void }).track?.("generate_lead", { form: "contact" });
         setStatus({ kind: "success", ref: data.ref, name: payload.name.trim() });
       } else if (res.status === 400) {
         const data = (await res.json().catch(() => ({}))) as { errors?: ContactErrors };

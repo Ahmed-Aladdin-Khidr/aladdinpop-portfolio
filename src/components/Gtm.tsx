@@ -1,18 +1,33 @@
-// GTM + GA4 with consent mode v2 (analytics granted, ads denied). Set NEXT_PUBLIC_GTM_ID at build; nothing renders without it.
-const id = process.env.NEXT_PUBLIC_GTM_ID ?? "";
-const ok = /^GTM-[A-Z0-9]+$/.test(id);
+// GA4 via gtag.js (or GTM if NEXT_PUBLIC_GTM_ID is set), consent mode v2: analytics granted, ads denied.
+// Custom events go through dataLayer pushes so GTM can replace gtag later without code changes.
+const ga = process.env.NEXT_PUBLIC_GA_ID ?? "G-EHXT2SKFGH";
+const gtm = process.env.NEXT_PUBLIC_GTM_ID ?? "";
+const okGa = /^G-[A-Z0-9]+$/.test(ga);
+const okGtm = /^GTM-[A-Z0-9]+$/.test(gtm);
+
+const base = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+window.track=function(e,p){${okGtm ? "p=p||{};p.event=e;dataLayer.push(p);" : "gtag('event',e,p||{});"}};
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var a=t.closest('[data-cta]');if(a)track('cta_click',{cta_text:(a.getAttribute('data-cta')||a.textContent||'').trim().slice(0,60),link_url:a.href||''});if(t.closest('a[href^="mailto:"]'))track('generate_lead',{form:'mailto'});});`;
 
 export function GtmHead() {
-  if (!ok) return null;
-  const js = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cta]');if(a)dataLayer.push({event:'cta_click',cta_text:(a.getAttribute('data-cta')||a.textContent||'').trim().slice(0,60),link_url:a.href||''});var m=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(m)dataLayer.push({event:'generate_lead',form:'mailto'});});(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');`;
-  return <script dangerouslySetInnerHTML={{ __html: js }} />;
+  if (okGtm) {
+    const js = `${base}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');`;
+    return <script dangerouslySetInnerHTML={{ __html: js }} />;
+  }
+  if (!okGa) return null;
+  return (
+    <>
+      <script dangerouslySetInnerHTML={{ __html: `${base}gtag('js',new Date());gtag('config','${ga}');` }} />
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} />
+    </>
+  );
 }
 
 export function GtmBody() {
-  if (!ok) return null;
+  if (!okGtm) return null;
   return (
     <noscript>
-      <iframe src={`https://www.googletagmanager.com/ns.html?id=${id}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
+      <iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
     </noscript>
   );
 }

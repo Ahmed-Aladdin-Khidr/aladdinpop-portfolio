@@ -22,7 +22,7 @@ const linkCls = "inline-flex min-h-11 items-center gap-1 font-medium text-accent
 /** External link: same tab, arrow icon hidden from screen readers. */
 export function ExternalLink({ href, children, className = linkCls }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <a href={href} className={className}>
+    <a href={href} className={className} data-cta>
       {children}
       <span aria-hidden="true">↗</span>
     </a>
