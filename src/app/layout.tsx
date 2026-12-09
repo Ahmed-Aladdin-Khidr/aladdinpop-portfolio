@@ -3,10 +3,17 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { GtmBody, GtmHead } from "@/components/Gtm";
 import { Sprite } from "@/components/Sprite";
+import fs from "node:fs";
+import path from "node:path";
 import { site } from "@/lib/site";
 import "./globals.css";
 
 const UI = "/aladdin-ui/v1";
+// aladdin-ui CSS is inlined (critical, ~5 KB compressed) to save two render-blocking requests; font/cursor URLs are made absolute.
+const uiCss = ["tokens.css", "components.css"]
+  .map((f) => fs.readFileSync(path.join(process.cwd(), "node_modules/aladdin-ui/v1", f), "utf8"))
+  .join("\n")
+  .replace(/url\((fonts\/[^)]+|cursor[^)]*\.svg)\)/g, `url(${UI}/$1)`);
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -33,8 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GtmHead />
         <link rel="preload" href={`${UI}/fonts/cinzel-latin-700-normal.woff2`} as="font" type="font/woff2" crossOrigin="" />
         <link rel="preload" href={`${UI}/fonts/inter-latin-400-normal.woff2`} as="font" type="font/woff2" crossOrigin="" />
-        <link rel="stylesheet" href={`${UI}/tokens.css`} />
-        <link rel="stylesheet" href={`${UI}/components.css`} />
+        <style dangerouslySetInnerHTML={{ __html: uiCss }} />
         <script defer src={`${UI}/motion.js`} />
       </head>
       <body>
