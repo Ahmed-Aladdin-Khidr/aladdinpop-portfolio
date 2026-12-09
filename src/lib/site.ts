@@ -8,7 +8,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab",
   repo: "https://github.com/Ahmed-Aladdin-Khidr/aladdinpop-portfolio",
   contactEndpoint: "https://contact.aladdinpop.com/",
-  ogImage: { url: "/og/page-home.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "Ahmed Aladdin: WordPress & Full-Stack Developer" },
+  ogImage: { url: "/og/brand-v2.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "Ahmed Aladdin: WordPress & Full-Stack Developer" },
 };
 
 export const personId = `${site.url}/#person`;
