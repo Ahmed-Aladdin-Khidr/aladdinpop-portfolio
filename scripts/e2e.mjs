@@ -49,7 +49,7 @@ async function fill(page, { name = "Test Person", email = "test@example.com", to
   await page.goto(BASE + "/");
   check("home: one h1", (await page.locator("h1").count()) === 1);
   const titles = await page.locator("#projects article h3").allTextContents();
-  check("home: exactly 4 projects, featured first", titles.length === 4 && titles[0] === "Speed & Security Toolkit", titles.join(" | "));
+  check("home: 6 projects, featured first", titles.length === 6 && titles[0] === "Speed & Security Toolkit", titles.join(" | "));
   check("home: live demo link to bloom", (await page.locator('#projects article >> nth=0 >> a[href="https://bloom.aladdinpop.com"]').count()) === 1);
   check("home: result row 0 → 5 / 97 → 98", (await page.locator("#projects dl").textContent()).includes("0 → 5"));
   const font = await page.evaluate(() => getComputedStyle(document.body).fontFamily);

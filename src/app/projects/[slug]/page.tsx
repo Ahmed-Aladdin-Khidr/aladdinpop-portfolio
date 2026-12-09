@@ -120,7 +120,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <p className="mt-6 flex flex-wrap gap-3">
           {p.live && (
             <a href={p.live} className={buttonClass.primary}>
-              Open the live demo <span aria-hidden="true">↗</span>
+              {p.liveLabel ?? "Open the live demo"} <span aria-hidden="true">↗</span>
             </a>
           )}
           <a href={p.repo} className={buttonClass.secondary}>
@@ -147,7 +147,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <div>
           <dt className="text-muted">Links</dt>
           <dd className="flex flex-wrap gap-x-4">
-            {p.live && <ExternalLink href={p.live}>Live demo</ExternalLink>}
+            {p.live && <ExternalLink href={p.live}>{p.liveLabel ?? "Live demo"}</ExternalLink>}
             <ExternalLink href={p.repo}>Code</ExternalLink>
           </dd>
         </div>
@@ -167,7 +167,7 @@ export default async function CaseStudyPage({ params }: Props) {
             Links
           </h2>
           <p className="mt-2 flex flex-wrap gap-x-6">
-            {p.live && <ExternalLink href={p.live}>Live demo</ExternalLink>}
+            {p.live && <ExternalLink href={p.live}>{p.liveLabel ?? "Live demo"}</ExternalLink>}
             <ExternalLink href={p.repo}>Source code on GitHub</ExternalLink>
           </p>
           {p.demoNote && <p className="text-sm text-muted">{p.demoNote}</p>}
