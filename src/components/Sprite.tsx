@@ -11,7 +11,7 @@ export function Sprite() {
 export function Icon({ id, className, size = 24 }: { id: string; className?: string; size?: number }) {
   return (
     <svg className={className} width={size} height={size} aria-hidden="true" focusable="false">
-      <use href={`#${id}`} />
+      <use href={`/aladdin-ui/v1/sprite.svg#${id}`} />
     </svg>
   );
 }

@@ -73,7 +73,7 @@ export function Hero() {
           <div className="au-carpet-wrap pf-carpet" aria-hidden="true">
             <i className="au-wind" />
             <svg className="au-carpet au-carpet-wave" viewBox="0 0 200 60">
-              <use href="#carpet" />
+              <use href="/aladdin-ui/v1/sprite.svg#carpet" />
             </svg>
           </div>
           <div className="pf-summons" data-qa-ignore>
