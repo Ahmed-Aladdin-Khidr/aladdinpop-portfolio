@@ -6,7 +6,7 @@ import { Chips, ExternalLink, InternalLink } from "./ui";
 function Links({ p }: { p: Project }) {
   return (
     <p className="flex flex-wrap gap-x-5 text-sm">
-      {p.live && <ExternalLink href={p.live}>Live demo</ExternalLink>}
+      {p.live && <ExternalLink href={p.live}>{p.liveLabel ?? "Live demo"}</ExternalLink>}
       <ExternalLink href={p.repo}>Code</ExternalLink>
       {p.caseStudy && <InternalLink href={`/projects/${p.slug}/`}>Case study</InternalLink>}
     </p>

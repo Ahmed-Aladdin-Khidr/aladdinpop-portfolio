@@ -21,6 +21,8 @@ export type Project = {
   stack: string[];
   repo: string;
   live?: string;
+  /** Label for the live link (default "Live demo"). */
+  liveLabel?: string;
   featured?: boolean;
   /** Screenshot base name in /public/screens (without width/extension). Absent = code card. */
   screen?: string;
@@ -80,6 +82,41 @@ export const projects: Project[] = [
         "Security headers on the demo site: 0 → 5.",
         "Mobile Lighthouse performance: 97 → 98. Small, because the site was already fast; the security change is the big one.",
       ],
+    },
+  },
+  {
+    slug: "aladdin-secure",
+    name: "Aladdin Secure",
+    type: "WordPress site + scanner",
+    blurb:
+      "A WordPress security service as a real site: a free passive scanner (12 check areas, A–F grade, top 5 fixes), plans, signup and contact, on a custom block theme. Business idea: the scan is free; audits, hardening and monthly care are the paid part.",
+    stack: ["WordPress", "PHP", "Block theme", "ACF", "Cloudflare Workers", "Node test"],
+    repo: `${gh}/wp-secure`,
+    live: "https://wp-secure.freedev.app/?utm_source=portfolio&utm_medium=crosslink&utm_campaign=aladdin-secure",
+    liveLabel: "Try the free scan",
+    screen: "aladdin-secure",
+    ogImage: "/og/aladdin-secure.jpg",
+    caseStudy: {
+      summary: "A WordPress security business site with a free passive scanner that grades any site and lists the fixes.",
+      seoTitle: "Aladdin Secure: WordPress security scanner and service",
+      seoDescription:
+        "Custom WordPress site with a free passive security scanner (A–F grade, top fixes), plans, signup and contact.",
+      year: "2026",
+      problem: [
+        "Small business WordPress sites are usually hacked through simple, visible gaps: old versions, exposed files, open user lists, missing headers.",
+        "Owners rarely know which of these apply to them, or what to fix first.",
+      ],
+      built: [
+        "A scanner on a Cloudflare Worker: 12 passive check areas (HTTPS/TLS, headers, cookies, core and plugin versions, exposed files, users, login and XML-RPC, info leaks, email DNS, reputation, WAF), at most 40 requests per scan, severity, evidence and a fix for each finding.",
+        "A WordPress plugin around it: consent, per-IP quotas, saved scans for accounts, a printable report, and admin-only storage of every scan.",
+        "A custom block theme with ACF plans, a blog with original art, signup with double opt-in and a contact form.",
+      ],
+      decisions: [
+        "Passive only: GET/HEAD requests a normal visitor makes; anything that cannot be checked says so instead of passing.",
+        "SSRF-safe target handling: public IPs only, no redirects followed, ports 80/443.",
+        "Unit tests with fixtures from real sites; a crawl QA and Lighthouse on every page before release.",
+      ],
+      results: ["Mobile Lighthouse: Performance 94–100, Accessibility 96–100, Best practices 100."],
     },
   },
   {
