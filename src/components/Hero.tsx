@@ -43,7 +43,7 @@ export function Hero() {
         <div className="pf-art">
           <div className="au-halo" aria-hidden="true" />
           <figure className="au-portrait pf-me" aria-hidden="true">
-            <img src="/img/ahmed-240.webp" srcSet="/img/ahmed-240.webp 240w, /img/ahmed-460.webp 460w" sizes="220px" width={220} height={220} alt="" fetchPriority="high" />
+            <img src="/img/ahmed-240.webp" srcSet="/img/ahmed-240.webp 240w, /img/ahmed-460.webp 460w" sizes="220px" width={220} height={220} alt="" decoding="async" />
           </figure>
           <svg aria-hidden="true" className="pf-smoke" viewBox="0 0 400 400" fill="none">
             <defs>
