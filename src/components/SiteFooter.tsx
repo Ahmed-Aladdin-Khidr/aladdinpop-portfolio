@@ -1,16 +1,51 @@
-import { site } from "@/lib/site";
+import Link from "next/link";
+import { site, sites } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-[1120px] flex-col gap-2 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>© {new Date().getFullYear()} {site.name}</p>
-        <p>
-          Built with Next.js, deployed on Cloudflare Pages ·{" "}
-          <a className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-text" href={site.repo}>
-            Source
-          </a>
-        </p>
+    <footer className="au-footer">
+      <div className="au-band" aria-hidden="true" />
+      <div className="au-wrap">
+        <div className="au-foot-grid">
+          <div>
+            <h2>Ahmed Aladdin</h2>
+            <p>WordPress & full-stack developer. Every project here is live, with its code on GitHub.</p>
+            <p>
+              <Link href="/contact/" data-cta="footer contact">
+                Send a message
+              </Link>
+            </p>
+          </div>
+          <div>
+            <h2>More from Aladdin</h2>
+            <ul className="au-more">
+              {sites.map((s) => (
+                <li key={s.name}>
+                  <a href={s.href} data-cta={`footer ${s.name}`}>
+                    <span className={`au-gem ${s.gem}`} aria-hidden="true" />
+                    <span>
+                      {s.name} <small>· {s.note}</small>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2>Elsewhere</h2>
+            <ul className="au-more">
+              <li><a href={site.linkedin} data-cta="footer linkedin">LinkedIn</a></li>
+              <li><a href={site.github} data-cta="footer github">GitHub</a></li>
+              <li><a href={site.repo}>This site&apos;s code</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="au-built">
+          <span>
+            Built by Ahmed Aladdin · <a href={site.linkedin}>LinkedIn</a> · <a href="https://aladdinpop.com/">aladdinpop.com</a>
+          </span>
+          <span>Design system: aladdin-ui v1</span>
+        </div>
       </div>
     </footer>
   );

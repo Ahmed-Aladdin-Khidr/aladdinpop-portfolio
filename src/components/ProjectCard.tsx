@@ -1,73 +1,55 @@
 import Link from "next/link";
-import type { Project } from "@/data/projects";
-import { ProjectMedia } from "./ProjectMedia";
-import { Chips, ExternalLink, InternalLink } from "./ui";
+import { Icon } from "@/components/Sprite";
+import { liveUrl, type Project } from "@/data/projects";
 
-function Links({ p }: { p: Project }) {
+export function Mockup({ p, eager = false, sizes = "(min-width: 1180px) 360px, (min-width: 760px) 45vw, 92vw" }: { p: Project; eager?: boolean; sizes?: string }) {
+  if (!p.mockup) return null;
   return (
-    <p className="flex flex-wrap gap-x-5 text-sm">
-      {p.live && <ExternalLink href={p.live}>{p.liveLabel ?? "Live demo"}</ExternalLink>}
-      <ExternalLink href={p.repo}>Code</ExternalLink>
-      {p.caseStudy && <InternalLink href={`/projects/${p.slug}/`}>Case study</InternalLink>}
-    </p>
-  );
-}
-
-function Title({ p, className }: { p: Project; className: string }) {
-  return (
-    <h3 className={className}>
-      {p.caseStudy ? (
-        <Link href={`/projects/${p.slug}/`} className="hover:text-accent">
-          {p.name}
-        </Link>
-      ) : (
-        p.name
-      )}
-    </h3>
-  );
-}
-
-const badge = "inline-block rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-muted";
-
-export function FeaturedProject({ p }: { p: Project }) {
-  return (
-    <article className="grid gap-6 rounded-[14px] border border-border bg-surface p-4 hover:border-accent sm:p-6 lg:grid-cols-2 lg:gap-8">
-      <ProjectMedia project={p} sizes="(min-width: 1024px) 520px, 100vw" />
-      <div className="flex flex-col gap-4">
-        <span className={`${badge} self-start`}>{p.type}</span>
-        <Title p={p} className="text-2xl font-bold" />
-        <p className="max-w-[68ch] text-muted">{p.blurb}</p>
-        {p.results && (
-          <div>
-            <dl className="flex flex-wrap gap-3 font-mono text-sm">
-              {p.results.map((r) => (
-                <div key={r.label} className="rounded-lg border border-border bg-bg px-3 py-2">
-                  <dt className="text-muted">{r.label}</dt>
-                  <dd className="font-semibold">{r.value}</dd>
-                </div>
-              ))}
-            </dl>
-            {p.resultsNote && <p className="mt-2 text-sm text-muted">{p.resultsNote}</p>}
-          </div>
-        )}
-        <Chips items={p.stack} />
-        <Links p={p} />
-        {p.demoNote && <p className="-mt-2 text-sm text-muted">{p.demoNote}</p>}
-      </div>
-    </article>
+    <img
+      src={`/mockups/${p.mockup}-800.webp`}
+      srcSet={`/mockups/${p.mockup}-800.webp 800w, /mockups/${p.mockup}-1600.webp 1600w`}
+      sizes={sizes}
+      width={1600}
+      height={1000}
+      alt={`${p.name} shown on a laptop`}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      {...(eager ? { fetchPriority: "high" as const } : {})}
+    />
   );
 }
 
 export function ProjectCard({ p }: { p: Project }) {
+  const live = liveUrl(p);
   return (
-    <article className="flex h-full flex-col gap-3 rounded-[14px] border border-border bg-surface p-4 hover:border-accent">
-      <ProjectMedia project={p} sizes="(min-width: 1024px) 340px, 100vw" />
-      <span className={`${badge} mt-1 self-start`}>{p.type}</span>
-      <Title p={p} className="text-lg font-semibold" />
-      <p className="line-clamp-3 text-sm text-muted">{p.blurb}</p>
-      <Chips items={p.stack} />
-      <div className="mt-auto">
-        <Links p={p} />
+    <article className="au-card pf-project" data-qa-card>
+      <Link href={`/projects/${p.slug}/`} className="au-media" tabIndex={-1} aria-hidden="true">
+        <Mockup p={p} />
+      </Link>
+      <p className="pf-type">{p.type}</p>
+      <h3>
+        <Link href={`/projects/${p.slug}/`}>{p.name}</Link>
+      </h3>
+      <p className="pf-idea">
+        <strong>Business idea:</strong> {p.idea}
+      </p>
+      <ul className="au-tags" aria-label="Stack">
+        {p.stack.slice(0, 4).map((s) => (
+          <li key={s}>{s}</li>
+        ))}
+      </ul>
+      <div className="au-card-foot">
+        <Link className="au-btn au-btn--sm" href={`/projects/${p.slug}/`} data-cta={`case ${p.slug}`}>
+          Case study
+        </Link>
+        {live && (
+          <a className="pf-link" href={live} data-cta={`live ${p.slug}`}>
+            Live site <Icon id="external" size={16} />
+          </a>
+        )}
+        <a className="pf-link" href={p.repo} data-cta={`github ${p.slug}`}>
+          GitHub <Icon id="github" size={16} />
+        </a>
       </div>
     </article>
   );

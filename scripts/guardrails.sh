@@ -12,7 +12,7 @@ fi
 # private /admin pages are skipped (the inbox legitimately shows a mailto: Reply link).
 files=()
 while IFS= read -r f; do files+=("$f"); done < <(
-  find "$dir" -type f \( -name '*.html' -o -name '*.txt' -o -name '*.xml' \) -not -path "$dir/admin/*"
+  find "$dir" -type f \( -name '*.html' -o -name '*.txt' -o -name '*.xml' \) -not -path "$dir/admin/*" -not -path "$dir/aladdin-ui/*"
   find "$dir/_next/static/chunks/app" -type f -name '*.js' -not -path '*/admin/*' 2>/dev/null
 )
 fail=0

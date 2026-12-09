@@ -1,32 +1,31 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
+import { PageHero } from "@/components/PageHero";
 import { site } from "@/lib/site";
+
+const description = "Send Ahmed Aladdin a note about a WordPress build, speed or security work, or a project on this site.";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Send a question or collaboration note to Ahmed Aladdin.",
+  description,
   alternates: { canonical: "/contact/" },
-  openGraph: { url: "/contact/", title: `Contact · ${site.name}`, description: "Send a question or collaboration note to Ahmed Aladdin.", images: [site.ogImage] },
+  openGraph: { url: "/contact/", title: `Contact · ${site.name}`, description, images: [site.ogImage] },
 };
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-[1120px] px-4 py-16 sm:py-24">
-      <div className="max-w-[640px]">
-        <h1 className="text-[clamp(2.25rem,5vw,3.25rem)] font-bold">Say hello</h1>
-        <p className="mb-8 mt-4 text-muted">
-          Questions about a project, a collaboration idea, or something you saw here — send a note. Or find me on{" "}
-          <a className="font-medium text-accent underline underline-offset-4" href={site.github}>
-            GitHub
-          </a>{" "}
-          and{" "}
-          <a className="font-medium text-accent underline underline-offset-4" href={site.linkedin}>
-            LinkedIn
-          </a>
-          .
-        </p>
-        <ContactForm />
-      </div>
-    </div>
+    <>
+      <PageHero kicker="Contact" title={<>Rub the lamp, <span className="au-gt">send a wish</span></>} lead="A site to build, speed up or secure, or a question about a project here. I reply by e-mail." />
+      <section className="au-sec" aria-label="Contact form">
+        <div className="au-wrap pf-contact">
+          <ContactForm />
+          <aside className="pf-contact-side">
+            <h2 className="au-sep">Or find me on</h2>
+            <p><a href={site.linkedin} data-cta="contact linkedin">LinkedIn</a></p>
+            <p><a href={site.github} data-cta="contact github">GitHub</a></p>
+          </aside>
+        </div>
+      </section>
+    </>
   );
 }
