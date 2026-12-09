@@ -95,7 +95,7 @@ export default async function CaseStudyPage({ params }: Props) {
             <p className="au-lead">{cs.summary}</p>
             {p.idea && (
               <p className="pf-idea-hero">
-                <strong>Business idea:</strong> {p.idea}
+                <strong>Business case:</strong> {p.idea}
               </p>
             )}
             <p className="pf-cta">

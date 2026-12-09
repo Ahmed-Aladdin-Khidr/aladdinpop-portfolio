@@ -14,20 +14,21 @@ export function Hero() {
       <div className="au-tent-bottom" aria-hidden="true" />
       <div className="au-wrap pf-hero-grid">
         <div className="pf-hero-text">
-          <span className="au-kicker">✦ WordPress & full-stack developer</span>
+          <span className="au-kicker">✦ Ahmed Aladdin</span>
           <h1 id="hero-h">
-            Aladdin found the genie. <span className="au-gt">I found AI.</span>
+            WordPress & <span className="au-gt">full&#8209;stack developer</span>
           </h1>
           <p className="au-lead">
-            I&apos;m Ahmed Aladdin. I rub the lamp with my AI tools, and real WordPress sites, plugins and web apps come out:
-            each one live, with its code on GitHub.
+            I build and run production WordPress sites, plugins and web apps, using AI tools to ship faster. Every project
+            here is live, with its code on GitHub.
           </p>
+          <p className="pf-tagline">Aladdin found the genie; I found AI.</p>
           <p className="pf-cta">
             <Link className="au-btn" href="/#projects" data-cta="hero projects">
-              See the magic
+              View projects
             </Link>
             <Link className="au-btn au-btn--ghost" href="/contact/" data-cta="hero contact">
-              Say hello
+              Get in touch
             </Link>
           </p>
           <ul className="pf-tools" aria-label="AI tools I build with">

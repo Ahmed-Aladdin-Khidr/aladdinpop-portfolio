@@ -31,7 +31,7 @@ export function ProjectCard({ p }: { p: Project }) {
         <Link href={`/projects/${p.slug}/`}>{p.name}</Link>
       </h3>
       <p className="pf-idea">
-        <strong>Business idea:</strong> {p.idea}
+        <strong>Business case:</strong> {p.idea}
       </p>
       <ul className="au-tags" aria-label="Stack">
         {p.stack.slice(0, 4).map((s) => (

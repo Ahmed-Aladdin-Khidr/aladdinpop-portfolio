@@ -24,7 +24,7 @@ export default function About() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <PageHero kicker="About" title={<>The engineer <span className="au-gt">who rubbed the lamp</span></>} />
+      <PageHero kicker="About" title={<>About <span className="au-gt">Ahmed Aladdin</span></>} />
       <section className="au-sec" aria-label="About Ahmed">
         <div className="au-wrap pf-about pf-about--light">
           <figure className="au-portrait">
@@ -38,7 +38,7 @@ export default function About() {
               secure and up to date.
             </p>
             <p>
-              Like Aladdin with his lamp, I found AI. I build with {aiTools.slice(0, -1).join(", ")} and {aiTools.at(-1)}. They
+              I build with {aiTools.slice(0, -1).join(", ")} and {aiTools.at(-1)}. They
               write a lot of first drafts; I decide the design of the code, review every change, and keep tests, CI and a QA
               scan between the idea and the live site.
             </p>

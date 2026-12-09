@@ -157,3 +157,4 @@ html:not(.au-ready) .pf-summon:not(.m-in){animation-play-state:paused}
 @media (min-width:761px){.au-footer .au-foot-grid{grid-template-columns:1.2fr 1.5fr .8fr}}
 @media (min-width:901px) and (max-width:1100px){.pf-lamp{top:59%}.pf-carpet{top:81%}}
 .pf-carpet .au-wind{height:12%;top:46%;opacity:.35;border-radius:99px}
+.pf-tagline{margin:var(--au-s3) 0 0;font:400 .95rem var(--au-display);letter-spacing:.04em;color:var(--au-gold-2)!important}
