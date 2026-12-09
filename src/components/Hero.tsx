@@ -43,7 +43,7 @@ export function Hero() {
         <div className="pf-art">
           <div className="au-halo" aria-hidden="true" />
           <figure className="au-portrait pf-me" aria-hidden="true">
-            <img src="/img/ahmed-240.webp" srcSet="/img/ahmed-240.webp 240w, /img/ahmed-460.webp 460w" sizes="220px" width={220} height={220} alt="" fetchPriority="high" />
+            <img src="/img/ahmed-240.webp" srcSet="/img/ahmed-240.webp 240w, /img/ahmed-460.webp 460w" sizes="220px" width={220} height={220} alt="" decoding="async" />
           </figure>
           <svg aria-hidden="true" className="pf-smoke" viewBox="0 0 400 400" fill="none">
             <defs>
@@ -52,8 +52,8 @@ export function Hero() {
                 <stop offset="1" stopColor="#f6d58a" />
               </linearGradient>
             </defs>
-            <path className="au-smoke" d="M168 262c30-8 44-34 26-56s-4-52 30-62 34-30 20-70" stroke="url(#pf-sm)" strokeWidth="6" strokeLinecap="round" />
-            <path className="au-smoke s2" d="M172 268c40-4 56-30 42-56s4-50 26-62" stroke="url(#pf-sm)" strokeWidth="3" strokeLinecap="round" opacity=".7" />
+            <path className="au-smoke" d="M190 262c30-8 44-34 26-56s-4-52 30-62 30-30 18-70" stroke="url(#pf-sm)" strokeWidth="6" strokeLinecap="round" />
+            <path className="au-smoke s2" d="M194 268c36-4 50-30 38-56s4-50 24-62" stroke="url(#pf-sm)" strokeWidth="3" strokeLinecap="round" opacity=".7" />
           </svg>
           <svg aria-hidden="true" className="pf-lamp" viewBox="12 35 40 19">
             <defs>
@@ -70,9 +70,12 @@ export function Hero() {
           <i className="pf-rub r1" aria-hidden="true" />
           <i className="pf-rub r2" aria-hidden="true" />
           <i className="pf-rub r3" aria-hidden="true" />
-          <svg aria-hidden="true" className="pf-carpet au-carpet-fly" viewBox="0 0 200 60">
-            <use href="#carpet" />
-          </svg>
+          <div className="au-carpet-wrap pf-carpet" aria-hidden="true">
+            <i className="au-wind" />
+            <svg className="au-carpet au-carpet-wave" viewBox="0 0 200 60">
+              <use href="/aladdin-ui/v1/sprite.svg#carpet" />
+            </svg>
+          </div>
           <div className="pf-summons" data-qa-ignore>
           {summoned.map((p, i) => (
             <Link

@@ -34,7 +34,7 @@ export function SiteHeader() {
         <details className="au-menu">
           <summary aria-label="Menu">
             <svg width="22" height="22" aria-hidden="true">
-              <use href="#menu" />
+              <use href="/aladdin-ui/v1/sprite.svg#menu" />
             </svg>
           </summary>
           <Nav label="Mobile" path={path} />
