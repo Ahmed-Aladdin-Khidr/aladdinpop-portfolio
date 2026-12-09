@@ -73,6 +73,7 @@ export function Hero() {
           <svg aria-hidden="true" className="pf-carpet au-carpet-fly" viewBox="0 0 200 60">
             <use href="#carpet" />
           </svg>
+          <div className="pf-summons" data-qa-ignore>
           {summoned.map((p, i) => (
             <Link
               key={p.slug}
@@ -86,6 +87,7 @@ export function Hero() {
               <span>{p.name}</span>
             </Link>
           ))}
+          </div>
         </div>
       </div>
     </section>
