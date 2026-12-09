@@ -1,12 +1,12 @@
 // GA4 via gtag.js (or GTM if NEXT_PUBLIC_GTM_ID is set), consent mode v2: analytics granted, ads denied.
 // Custom events go through dataLayer pushes so GTM can replace gtag later without code changes.
 const ga = process.env.NEXT_PUBLIC_GA_ID ?? "G-EHXT2SKFGH";
-const gtm = process.env.NEXT_PUBLIC_GTM_ID ?? "";
+const gtm = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-NXKZS4X2";
 const okGa = /^G-[A-Z0-9]+$/.test(ga);
 const okGtm = /^GTM-[A-Z0-9]+$/.test(gtm);
 
 const base = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});try{var c=(location.search.match(/[?&]utm_content=(c\\d{1,5})(?:&|\$)/i)||[])[1];if(c)localStorage.setItem('ap_cid',c.toLowerCase());c=localStorage.getItem('ap_cid');if(c)gtag('set','user_properties',{contact_id:c});}catch(e){}
-window.track=function(e,p){${okGtm ? "p=p||{};p.event=e;dataLayer.push(p);" : "gtag('event',e,p||{});"}};
+window.track=function(e,p){gtag('event',e,p||{});};
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var a=t.closest('[data-cta]');if(a)track('cta_click',{cta_text:(a.getAttribute('data-cta')||a.textContent||'').trim().slice(0,60),link_url:a.href||''});if(t.closest('a[href^="mailto:"]'))track('generate_lead',{form:'mailto'});});`;
 
 export function GtmHead() {
