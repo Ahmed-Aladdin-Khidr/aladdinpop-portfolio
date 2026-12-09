@@ -92,7 +92,7 @@ export const projects: Project[] = [
       "A WordPress security service as a real site: a free passive scanner (12 check areas, A–F grade, top 5 fixes), plans, signup and contact, on a custom block theme. Business idea: the scan is free; audits, hardening and monthly care are the paid part.",
     stack: ["WordPress", "PHP", "Block theme", "ACF", "Cloudflare Workers", "Node test"],
     repo: `${gh}/wp-secure`,
-    live: "https://wp-secure.freedev.app/?utm_source=portfolio&utm_medium=crosslink&utm_campaign=aladdin-secure",
+    live: "https://secure.aladdinpop.com/?utm_source=portfolio&utm_medium=crosslink&utm_campaign=aladdin-secure",
     liveLabel: "Try the free scan",
     screen: "aladdin-secure",
     ogImage: "/og/aladdin-secure.jpg",
