@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Mockup } from "@/components/ProjectCard";
 import { Icon } from "@/components/Sprite";
 import { caseStudies, getProject, liveUrl } from "@/data/projects";
-import { personId, site } from "@/lib/site";
+import { personId, site, social } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,19 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: `${p.caseStudy.seoTitle} · ${site.name}` },
     description: p.caseStudy.seoDescription,
     alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      url,
-      title: p.caseStudy.seoTitle,
-      description: p.caseStudy.seoDescription,
-      images: [{ url: p.ogImage ?? site.ogImage.url, width: 1200, height: 630, type: "image/jpeg", alt: `${p.name}: ${p.type}` }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: p.caseStudy.seoTitle,
-      description: p.caseStudy.seoDescription,
-      images: [p.ogImage ?? site.ogImage.url],
-    },
+    ...social(url, p.caseStudy.seoTitle, p.caseStudy.seoDescription, `/og/case-${p.slug}.jpg`, `${p.name}: ${p.type}`, "article"),
   };
 }
 

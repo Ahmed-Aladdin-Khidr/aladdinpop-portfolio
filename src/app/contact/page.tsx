@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero } from "@/components/PageHero";
-import { site } from "@/lib/site";
+import { site, social } from "@/lib/site";
 
 const description = "Send Ahmed Aladdin a note about a WordPress build, speed or security work, or a project on this site.";
 
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description,
   alternates: { canonical: "/contact/" },
-  openGraph: { url: "/contact/", title: `Contact · ${site.name}`, description, images: [site.ogImage] },
+  ...social("/contact/", `Contact · ${site.name}`, description, "/og/page-contact.jpg", "Contact Ahmed Aladdin"),
 };
 
 export default function ContactPage() {
