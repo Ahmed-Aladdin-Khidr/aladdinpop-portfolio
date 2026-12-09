@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { aiTools, personId, site } from "@/lib/site";
+import { aiTools, personId, site, social } from "@/lib/site";
 
 const description = "About Ahmed Aladdin: WordPress and full-stack developer who builds with AI tools and ships every project live with its code public.";
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "About",
   description,
   alternates: { canonical: "/about/" },
-  openGraph: { url: "/about/", type: "profile", title: `About · ${site.name}`, description, images: [site.ogImage] },
+  ...social("/about/", `About · ${site.name}`, description, "/og/page-about.jpg", "Ahmed Aladdin", "profile"),
 };
 
 const jsonLd = {

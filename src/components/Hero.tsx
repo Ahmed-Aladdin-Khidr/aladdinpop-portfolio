@@ -52,8 +52,8 @@ export function Hero() {
                 <stop offset="1" stopColor="#f6d58a" />
               </linearGradient>
             </defs>
-            <path className="au-smoke" d="M250 330c40-10 50-50 20-70s-10-60 30-70 60-50 40-90" stroke="url(#pf-sm)" strokeWidth="6" strokeLinecap="round" />
-            <path className="au-smoke s2" d="M258 336c60-6 80-44 56-74s0-60 36-74" stroke="url(#pf-sm)" strokeWidth="3" strokeLinecap="round" opacity=".7" />
+            <path className="au-smoke" d="M168 262c30-8 44-34 26-56s-4-52 30-62 34-30 20-70" stroke="url(#pf-sm)" strokeWidth="6" strokeLinecap="round" />
+            <path className="au-smoke s2" d="M172 268c40-4 56-30 42-56s4-50 26-62" stroke="url(#pf-sm)" strokeWidth="3" strokeLinecap="round" opacity=".7" />
           </svg>
           <svg aria-hidden="true" className="pf-lamp" viewBox="12 35 40 19">
             <defs>
@@ -73,6 +73,7 @@ export function Hero() {
           <svg aria-hidden="true" className="pf-carpet au-carpet-fly" viewBox="0 0 200 60">
             <use href="#carpet" />
           </svg>
+          <div className="pf-summons" data-qa-ignore>
           {summoned.map((p, i) => (
             <Link
               key={p.slug}
@@ -86,6 +87,7 @@ export function Hero() {
               <span>{p.name}</span>
             </Link>
           ))}
+          </div>
         </div>
       </div>
     </section>

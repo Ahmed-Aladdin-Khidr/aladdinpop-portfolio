@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Icon } from "@/components/Sprite";
 import { services } from "@/data/services";
-import { personId, site } from "@/lib/site";
+import { personId, site, social } from "@/lib/site";
 
 const title = "WordPress & full-stack services";
 const description = "Custom WordPress themes and plugins, WooCommerce, multisite and WPML, performance, security hardening, maintenance and AI-assisted full-stack work.";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "Services",
   description,
   alternates: { canonical: "/services/" },
-  openGraph: { url: "/services/", title: `${title} · ${site.name}`, description, images: [site.ogImage] },
+  ...social("/services/", `${title} · ${site.name}`, description, "/og/page-services.jpg", "Services by Ahmed Aladdin"),
 };
 
 const jsonLd = {

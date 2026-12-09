@@ -17,7 +17,7 @@ while IFS= read -r f; do files+=("$f"); done < <(
 )
 fail=0
 for t in "${terms[@]}"; do
-  hits=$(grep -ilF -- "$t" "${files[@]}" || true)
+  hits=$(grep -ilE -- "(^|[^a-z])$t" "${files[@]}" || true)  # word start, so "sapphire" is not "hire"
   if [[ -n "$hits" ]]; then
     echo "BANNED: \"$t\" found in:"; echo "$hits" | sed 's/^/  /'; fail=1
   fi

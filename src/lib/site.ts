@@ -8,7 +8,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab",
   repo: "https://github.com/Ahmed-Aladdin-Khidr/aladdinpop-portfolio",
   contactEndpoint: "https://contact.aladdinpop.com/",
-  ogImage: { url: "/og/home.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "Ahmed Aladdin: WordPress & Full-Stack Developer" },
+  ogImage: { url: "/og/page-home.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "Ahmed Aladdin: WordPress & Full-Stack Developer" },
 };
 
 export const personId = `${site.url}/#person`;
@@ -25,3 +25,12 @@ export const sites = [
   { name: "Market Pulse", note: "Live market dashboard", href: x("https://markets.aladdinpop.com/", "market-pulse"), gem: "amber" },
   { name: "aladdin-ui", note: "Shared design system", href: x("https://ui.aladdinpop.com/", "aladdin-ui"), gem: "gold" },
 ];
+
+/** Open Graph + Twitter tags for a page (1200x630 themed JPG in /public/og). */
+export function social(url: string, title: string, description: string, image: string, alt: string, type: "website" | "article" | "profile" = "website") {
+  const img = { url: image, width: 1200, height: 630, type: "image/jpeg", alt };
+  return {
+    openGraph: { type, url, title, description, siteName: site.name, locale: "en", images: [img] },
+    twitter: { card: "summary_large_image" as const, title, description, images: [{ url: image, alt }] },
+  };
+}

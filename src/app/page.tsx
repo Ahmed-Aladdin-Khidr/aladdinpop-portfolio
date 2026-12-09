@@ -6,13 +6,13 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { Icon } from "@/components/Sprite";
 import { mainProjects, moreProjects, liveUrl } from "@/data/projects";
 import { services } from "@/data/services";
-import { personId, site } from "@/lib/site";
+import { personId, site, social } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name}: ${site.headline}` },
   description: site.description,
   alternates: { canonical: "/" },
-  openGraph: { url: "/", title: `${site.name}: ${site.headline}`, description: site.description, images: [site.ogImage] },
+  ...social("/", `${site.name}: ${site.headline}`, site.description, "/og/page-home.jpg", "Ahmed Aladdin: Aladdin found the genie, I found AI"),
 };
 
 const jsonLd = {
