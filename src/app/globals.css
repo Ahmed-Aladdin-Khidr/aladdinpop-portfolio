@@ -75,10 +75,26 @@ main{outline:none;display:block}
 .pf-rub.r1{left:24%;top:60%}.pf-rub.r2{left:38%;top:57%;animation-delay:.8s}.pf-rub.r3{left:31%;top:66%;animation-delay:1.6s}
 @keyframes pf-rub{0%,100%{opacity:0;scale:.4}40%{opacity:1;scale:1.2}70%{opacity:.4;scale:.8}}
 html:not(.au-ready) .pf-rub{animation-play-state:paused}
-.pf-summon{position:absolute;width:42%;border-radius:12px;overflow:hidden;background:var(--au-night);border:1px solid #e7b54a80;box-shadow:0 20px 40px -18px #000,0 0 30px -10px #2dd4bf88;z-index:2;translate:calc(var(--px) * -18px) calc(var(--py) * -14px);transition:translate .3s ease-out}
-.pf-summon img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
-.pf-summon span{display:block;padding:.3rem .6rem;font:700 .8rem var(--au-display);color:var(--au-gold-2)}
-.pf-summon.s1{right:0;top:0}.pf-summon.s2{right:6%;top:33%}.pf-summon.s3{right:-2%;top:64%}
+/* summoned project cards (Ahmed 9 Dec: keep; float + tilt, clickable, no overlap) */
+.au-card.pf-summon{position:absolute;right:0;width:40%;padding:0;display:block;text-decoration:none;border-radius:12px;background:var(--au-night);border:1px solid #e7b54a80;box-shadow:0 20px 40px -18px #000,0 0 30px -10px #2dd4bf88;z-index:2}
+.au-card.pf-summon::before{top:-5px}
+.au-card.pf-summon img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px 12px 0 0}
+.au-card.pf-summon span{display:block;padding:.35rem .7rem;font:700 .82rem var(--au-display);color:var(--au-gold-2)}
+.au-card.pf-summon:hover span{color:#fff}
+.au-card.pf-summon.s1{top:0}.au-card.pf-summon.s2{top:34%}.au-card.pf-summon.s3{top:68%}
+@media (prefers-reduced-motion:no-preference){
+ .pf-summon{animation:au-idle 6.5s ease-in-out infinite;animation-delay:calc(var(--i,0) * -1.1s)}
+ .au-js .au-card.pf-summon.m-in{animation:au-in-summon 1s cubic-bezier(.2,.9,.25,1) both,au-idle 6.5s ease-in-out infinite;animation-delay:var(--d,0ms),calc(1.2s + var(--i,0) * -1.1s)}
+}
+html:not(.au-ready) .pf-summon:not(.m-in){animation-play-state:paused}
+@media (max-width:900px){
+ .pf-art{aspect-ratio:1/1.32}
+ .pf-me{top:4%}
+ .pf-lamp{top:44%}.pf-carpet{top:54%}.pf-rub.r1{top:46%}.pf-rub.r2{top:43%}.pf-rub.r3{top:51%}
+ .au-card.pf-summon{width:31%;top:auto;bottom:0}
+ .au-card.pf-summon.s1{left:0;right:auto;top:auto}.au-card.pf-summon.s2{left:34.5%;right:auto;top:auto}.au-card.pf-summon.s3{right:0;top:auto}
+ .au-card.pf-summon span{font-size:.7rem;padding:.3rem .45rem;min-height:3.2em}
+}
 @media (max-width:900px){.pf-hero-grid{grid-template-columns:1fr;gap:var(--au-s6)}.pf-art{max-width:440px}}
 
 /* project + service cards */

@@ -40,12 +40,12 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="pf-art" aria-hidden="true">
-          <div className="au-halo" />
-          <figure className="au-portrait pf-me">
+        <div className="pf-art">
+          <div className="au-halo" aria-hidden="true" />
+          <figure className="au-portrait pf-me" aria-hidden="true">
             <img src="/img/ahmed-240.webp" srcSet="/img/ahmed-240.webp 240w, /img/ahmed-460.webp 460w" sizes="220px" width={220} height={220} alt="" fetchPriority="high" />
           </figure>
-          <svg className="pf-smoke" viewBox="0 0 400 400" fill="none">
+          <svg aria-hidden="true" className="pf-smoke" viewBox="0 0 400 400" fill="none">
             <defs>
               <linearGradient id="pf-sm" x1="0" y1="1" x2="1" y2="0">
                 <stop offset="0" stopColor="#2dd4bf" />
@@ -55,7 +55,7 @@ export function Hero() {
             <path className="au-smoke" d="M250 330c40-10 50-50 20-70s-10-60 30-70 60-50 40-90" stroke="url(#pf-sm)" strokeWidth="6" strokeLinecap="round" />
             <path className="au-smoke s2" d="M258 336c60-6 80-44 56-74s0-60 36-74" stroke="url(#pf-sm)" strokeWidth="3" strokeLinecap="round" opacity=".7" />
           </svg>
-          <svg className="pf-lamp" viewBox="12 35 40 19">
+          <svg aria-hidden="true" className="pf-lamp" viewBox="12 35 40 19">
             <defs>
               <linearGradient id="pf-g" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stopColor="#fff1c4" />
@@ -67,17 +67,24 @@ export function Hero() {
             <path d="M27 42c0-2 3-3 6-3s5 1 5 3" stroke="url(#pf-g)" strokeWidth="2" />
             <rect x="26" y="48" width="12" height="3" rx="1.5" fill="url(#pf-g)" />
           </svg>
-          <i className="pf-rub r1" />
-          <i className="pf-rub r2" />
-          <i className="pf-rub r3" />
-          <svg className="pf-carpet au-carpet-fly" viewBox="0 0 200 60">
+          <i className="pf-rub r1" aria-hidden="true" />
+          <i className="pf-rub r2" aria-hidden="true" />
+          <i className="pf-rub r3" aria-hidden="true" />
+          <svg aria-hidden="true" className="pf-carpet au-carpet-fly" viewBox="0 0 200 60">
             <use href="#carpet" />
           </svg>
           {summoned.map((p, i) => (
-            <div key={p.slug} className={`pf-summon s${i + 1}`} data-m="summon" style={{ ["--d" as string]: `${600 + i * 250}ms` }}>
+            <Link
+              key={p.slug}
+              href={`/projects/${p.slug}/`}
+              className={`au-card pf-summon s${i + 1}`}
+              data-m="summon"
+              data-cta={`hero card ${p.slug}`}
+              style={{ ["--d" as string]: `${600 + i * 250}ms`, ["--i" as string]: i }}
+            >
               <img src={`/mockups/${p.mockup}-800.webp`} width={160} height={100} alt="" loading="lazy" decoding="async" />
               <span>{p.name}</span>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
