@@ -44,3 +44,4 @@ out/
 .dev.vars
 .wrangler/
 .claude/
+public/aladdin-ui

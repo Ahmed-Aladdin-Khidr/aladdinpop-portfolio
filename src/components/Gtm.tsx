@@ -6,6 +6,7 @@ const okGa = /^G-[A-Z0-9]+$/.test(ga);
 const okGtm = /^GTM-[A-Z0-9]+$/.test(gtm);
 
 const base = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});try{var c=(location.search.match(/[?&]utm_content=(c\\d{1,5})(?:&|\$)/i)||[])[1];if(c)localStorage.setItem('ap_cid',c.toLowerCase());c=localStorage.getItem('ap_cid');if(c)gtag('set','user_properties',{contact_id:c});}catch(e){}
+try{if(/utm_/.test(location.search))sessionStorage.setItem('ap_utm',location.search);}catch(e){}
 window.track=function(e,p){gtag('event',e,p||{});};
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var a=t.closest('[data-cta]');if(a)track('cta_click',{cta_text:(a.getAttribute('data-cta')||a.textContent||'').trim().slice(0,60),link_url:a.href||''});if(t.closest('a[href^="'+'mail'+'to:"]'))track('generate_lead',{form:'mailto'});});`;
 

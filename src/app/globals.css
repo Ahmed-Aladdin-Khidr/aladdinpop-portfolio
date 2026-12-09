@@ -44,81 +44,99 @@
   --color-success: var(--success);
   --color-danger: var(--danger);
   --color-focus: var(--focus);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--au-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-html {
-  scroll-padding-top: 80px;
-  scroll-behavior: smooth;
-}
+.spinner{width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:999px;animation:spin 700ms linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  line-height: 1.6;
-}
+/* ===== Portfolio page layout only. Everything visual comes from aladdin-ui v1. ===== */
+html{scroll-padding-top:84px}
+main{outline:none;display:block}
+.pf-center{text-align:center}
+.pf-cta{display:flex;flex-wrap:wrap;gap:var(--au-s3);align-items:center;margin:var(--au-s5) 0 0}
+.pf-center .pf-cta,.pf-cta.pf-center{justify-content:center}
 
-h1,
-h2,
-h3 {
-  line-height: 1.15;
-}
+/* home hero: engineer + lamp + genie smoke + summoned cards */
+.au-hero.pf-hero{padding-top:var(--au-s7)}
+.pf-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--au-s7);align-items:center}
+.pf-hero-text{position:relative;z-index:2}
+.pf-tools{list-style:none;padding:0;margin:var(--au-s5) 0 0;display:flex;flex-wrap:wrap;gap:var(--au-s2)}
+.pf-art{position:relative;width:100%;max-width:520px;aspect-ratio:1/1;margin-inline:auto;--px:0;--py:0}
+.pf-art .au-halo{left:6%;top:14%;width:62%;height:62%}
+.au-portrait.pf-me{position:absolute;left:6%;top:6%;width:min(236px,46%);padding:6% 4% 4%}
+.au-portrait.pf-me img{width:100%;height:auto;aspect-ratio:1}
+.pf-lamp{position:absolute;left:12%;top:58%;width:44%;height:auto;overflow:visible;filter:drop-shadow(0 0 24px #e7b54a88) drop-shadow(0 14px 18px #000a);z-index:2}
+.pf-carpet{position:absolute;left:6%;top:72%;width:58%;height:auto;z-index:1;filter:drop-shadow(0 14px 14px #0008)}
+.pf-smoke{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.pf-smoke .s2{animation-delay:-1.6s}
+.pf-rub{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--au-gold-2);box-shadow:0 0 10px var(--au-gold-2),0 0 18px var(--au-teal);z-index:3;opacity:0;animation:pf-rub 2.4s ease-in-out infinite}
+.pf-rub.r1{left:24%;top:60%}.pf-rub.r2{left:38%;top:57%;animation-delay:.8s}.pf-rub.r3{left:31%;top:66%;animation-delay:1.6s}
+@keyframes pf-rub{0%,100%{opacity:0;scale:.4}40%{opacity:1;scale:1.2}70%{opacity:.4;scale:.8}}
+html:not(.au-ready) .pf-rub{animation-play-state:paused}
+.pf-summon{position:absolute;width:42%;border-radius:12px;overflow:hidden;background:var(--au-night);border:1px solid #e7b54a80;box-shadow:0 20px 40px -18px #000,0 0 30px -10px #2dd4bf88;z-index:2;translate:calc(var(--px) * -18px) calc(var(--py) * -14px);transition:translate .3s ease-out}
+.pf-summon img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.pf-summon span{display:block;padding:.3rem .6rem;font:700 .8rem var(--au-display);color:var(--au-gold-2)}
+.pf-summon.s1{right:0;top:0}.pf-summon.s2{right:6%;top:33%}.pf-summon.s3{right:-2%;top:64%}
+@media (max-width:900px){.pf-hero-grid{grid-template-columns:1fr;gap:var(--au-s6)}.pf-art{max-width:440px}}
 
-h1,
-h2 {
-  letter-spacing: -0.02em;
-}
+/* project + service cards */
+.au-grid.pf-projects,.au-grid.pf-services{display:flex;flex-wrap:wrap;justify-content:center}
+.au-grid.pf-projects>.au-card{flex:0 1 calc((100% - 2 * var(--au-gutter)) / 3);min-width:min(100%,300px)}
+@media (max-width:1060px){.au-grid.pf-projects>.au-card{flex-basis:calc((100% - var(--au-gutter)) / 2)}}
+.pf-type{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--au-gold-ink)}
+.pf-project h3 a{color:inherit;text-decoration:none}
+.pf-project h3 a:hover{color:var(--au-teal-ink)}
+.pf-idea{font-size:.95rem}
+.pf-idea strong{color:var(--au-ink)}
+.pf-link{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;font-weight:600;color:var(--au-teal-ink);text-decoration:none}
+.pf-link:hover{text-decoration:underline}
+.pf-more-h{text-align:center;margin:var(--au-s7) 0 var(--au-s3)}
+.pf-more{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--au-s2) var(--au-s5)}
+.pf-more li{display:flex;gap:.4rem;align-items:center}
+.pf-more a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.pf-more span{color:var(--au-muted)}
+.au-grid.pf-services>.au-card{flex:0 1 calc((100% - 3 * var(--au-gutter)) / 4);min-width:min(100%,250px)}
+@media (max-width:1100px){.au-grid.pf-services>.au-card{flex-basis:calc((100% - var(--au-gutter)) / 2)}}
+.au-grid+.pf-center{margin-top:var(--au-s7)}
+.pf-card-h{font-size:var(--au-fs-h3);margin:.6rem 0 .4rem}
 
-a,
-button,
-input,
-select,
-textarea {
-  transition: color 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
-}
+/* about */
+.pf-about{display:grid;grid-template-columns:auto 1fr;gap:var(--au-s7);align-items:center}
+.pf-about p{color:var(--au-on-dark-2)}
+.pf-about--light p{color:var(--au-ink)}
+@media (max-width:760px){.pf-about{grid-template-columns:1fr;justify-items:center}}
+.pf-prose{max-width:68ch}
 
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
+/* inner page hero + case study */
+.au-hero.pf-page-hero{padding-bottom:calc(var(--au-s9) + 8px)}
+.pf-crumbs{font-size:.9rem;margin-bottom:var(--au-s4);color:var(--au-on-dark-2)}
+.pf-crumbs a{color:var(--au-on-dark);display:inline-flex;min-height:44px;align-items:center}
+.pf-case-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--au-s7);align-items:center}
+@media (max-width:900px){.pf-case-grid{grid-template-columns:1fr}}
+.pf-case-shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #e7b54a66;box-shadow:0 30px 60px -30px #000}
+.pf-code-shot{display:grid;place-items:center;aspect-ratio:16/10;border-radius:14px;border:1px solid #e7b54a66;color:var(--au-gold-2);background:var(--au-night) var(--au-girih)}
+.pf-idea-hero{color:var(--au-on-dark)!important}
+.pf-idea-hero strong{color:var(--au-gold-2)}
+.pf-case{display:grid;grid-template-columns:260px 1fr;gap:var(--au-s7);align-items:start}
+@media (max-width:900px){.pf-case{grid-template-columns:1fr}}
+.pf-facts{margin:0;display:grid;gap:var(--au-s4);background:var(--au-card);border:1px solid var(--au-line);border-radius:var(--au-khaima);padding:2.2rem 1.4rem 1.4rem;box-shadow:var(--au-sh)}
+.pf-facts dt{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--au-gold-ink)}
+.pf-facts dd{margin:.2rem 0 0}
+.pf-block{margin-bottom:var(--au-s7)}
+.pf-list{padding-left:1.2rem;margin:0}
+.pf-list li{margin:.4rem 0}
+.pf-list li::marker{color:var(--au-gold)}
+.pf-note{color:var(--au-muted);font-size:.95rem}
 
-.visually-hidden {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.spinner {
-  width: 1em;
-  height: 1em;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 999px;
-  animation: spin 700ms linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
+/* contact */
+.pf-contact{display:grid;grid-template-columns:minmax(0,640px) 1fr;gap:var(--au-s7);align-items:start}
+@media (max-width:900px){.pf-contact{grid-template-columns:1fr}}
+.pf-contact-side a{display:inline-flex;min-height:44px;align-items:center;font-weight:600}
+.cf-note{margin:0;font-size:.9rem;color:var(--au-muted)}
+.au-hero.pf-hero .au-moon{right:auto;left:47%;top:28px}
+@media (max-width:640px){.au-grid.pf-projects>.au-card,.au-grid.pf-services>.au-card{flex-basis:100%}}
+.au-hero .au-kicker+h1{margin-top:var(--au-s4)}
+@media (max-width:900px){.au-hero.pf-hero .au-moon{left:auto;right:5%;top:auto;bottom:38%}}
+@media (min-width:761px){.au-footer .au-foot-grid{grid-template-columns:1.2fr 1.5fr .8fr}}

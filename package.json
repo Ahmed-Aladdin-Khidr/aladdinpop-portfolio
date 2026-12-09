@@ -12,7 +12,9 @@
     "db:migrate:local": "wrangler d1 migrations apply aladdinpop-messages --local",
     "screens": "node scripts/screens.mjs",
     "guardrails": "bash scripts/guardrails.sh out",
-    "test:e2e": "node scripts/e2e.mjs"
+    "test:e2e": "node scripts/e2e.mjs",
+    "prebuild": "node scripts/vendor-ui.mjs",
+    "predev": "node scripts/vendor-ui.mjs"
   },
   "dependencies": {
     "next": "15.5.4",
@@ -27,6 +29,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "aladdin-ui": "github:Ahmed-Aladdin-Khidr/aladdin-ui#v1.0.2",
     "eslint": "^9",
     "eslint-config-next": "15.5.4",
     "playwright": "^1.65.2",

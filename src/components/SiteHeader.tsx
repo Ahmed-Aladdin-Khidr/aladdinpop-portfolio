@@ -1,41 +1,46 @@
+"use client";
 import Link from "next/link";
-import { ThemeToggle } from "./ThemeToggle";
+import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/#projects", label: "Projects" },
-  { href: "/#about", label: "About" },
-  { href: "/contact/", label: "Contact" },
+  { href: "/#projects", label: "Projects", match: "/projects/" },
+  { href: "/services/", label: "Services", match: "/services/" },
+  { href: "/about/", label: "About", match: "/about/" },
+  { href: "/contact/", label: "Contact", match: "/contact/" },
 ];
 
-export function SiteHeader() {
+function Nav({ label, path }: { label: string; path: string }) {
   return (
-    <header className="sticky top-0 z-20 h-16 border-b border-border bg-bg">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-30 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg"
-      >
-        Skip to content
-      </a>
-      <div className="mx-auto flex h-full max-w-[1120px] items-center gap-3 px-4">
-        <Link href="/" className="shrink-0 font-semibold tracking-tight hover:text-accent">
+    <nav className="au-nav" aria-label={label}>
+      {links.map((l) => (
+        <Link key={l.href} href={l.href} aria-current={path.startsWith(l.match) ? "page" : undefined}>
+          {l.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+export function SiteHeader() {
+  const path = usePathname() || "/";
+  return (
+    <header className="au-header">
+      <div className="au-wrap au-header-in">
+        <Link className="au-logo" href="/" aria-label="Ahmed Aladdin, home">
+          <img src="/favicon.svg" alt="" width={34} height={34} />
           Ahmed Aladdin
         </Link>
-        <nav aria-label="Main" className="ml-auto min-w-0 overflow-x-auto">
-          <ul className="flex items-center">
-            {links.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-muted hover:text-text sm:px-3"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <ThemeToggle />
+        <Nav label="Main" path={path} />
+        <details className="au-menu">
+          <summary aria-label="Menu">
+            <svg width="22" height="22" aria-hidden="true">
+              <use href="#menu" />
+            </svg>
+          </summary>
+          <Nav label="Mobile" path={path} />
+        </details>
       </div>
+      <div className="au-carpet-band" aria-hidden="true" />
     </header>
   );
 }

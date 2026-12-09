@@ -1,0 +1,86 @@
+import Link from "next/link";
+import { mainProjects } from "@/data/projects";
+import { aiTools } from "@/lib/site";
+
+const gems = ["emerald", "ruby", "amber", "gold", "emerald"];
+const summoned = mainProjects.slice(0, 3);
+
+export function Hero() {
+  return (
+    <section className="au-hero pf-hero" aria-labelledby="hero-h">
+      <div className="au-stars" />
+      <div className="au-stars s2" />
+      <div className="au-moon" />
+      <div className="au-tent-bottom" aria-hidden="true" />
+      <div className="au-wrap pf-hero-grid">
+        <div className="pf-hero-text">
+          <span className="au-kicker">✦ WordPress & full-stack developer</span>
+          <h1 id="hero-h">
+            Aladdin found the genie. <span className="au-gt">I found AI.</span>
+          </h1>
+          <p className="au-lead">
+            I&apos;m Ahmed Aladdin. I rub the lamp with my AI tools, and real WordPress sites, plugins and web apps come out:
+            each one live, with its code on GitHub.
+          </p>
+          <p className="pf-cta">
+            <Link className="au-btn" href="/#projects" data-cta="hero projects">
+              See the magic
+            </Link>
+            <Link className="au-btn au-btn--ghost" href="/contact/" data-cta="hero contact">
+              Say hello
+            </Link>
+          </p>
+          <ul className="pf-tools" aria-label="AI tools I build with">
+            {aiTools.map((t, i) => (
+              <li key={t} className="au-chip au-glass">
+                <span className={`au-gem ${gems[i]}`} aria-hidden="true" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="pf-art" aria-hidden="true">
+          <div className="au-halo" />
+          <figure className="au-portrait pf-me">
+            <img src="/img/ahmed-240.webp" srcSet="/img/ahmed-240.webp 240w, /img/ahmed-460.webp 460w" sizes="220px" width={220} height={220} alt="" fetchPriority="high" />
+          </figure>
+          <svg className="pf-smoke" viewBox="0 0 400 400" fill="none">
+            <defs>
+              <linearGradient id="pf-sm" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stopColor="#2dd4bf" />
+                <stop offset="1" stopColor="#f6d58a" />
+              </linearGradient>
+            </defs>
+            <path className="au-smoke" d="M250 330c40-10 50-50 20-70s-10-60 30-70 60-50 40-90" stroke="url(#pf-sm)" strokeWidth="6" strokeLinecap="round" />
+            <path className="au-smoke s2" d="M258 336c60-6 80-44 56-74s0-60 36-74" stroke="url(#pf-sm)" strokeWidth="3" strokeLinecap="round" opacity=".7" />
+          </svg>
+          <svg className="pf-lamp" viewBox="12 35 40 19">
+            <defs>
+              <linearGradient id="pf-g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#fff1c4" />
+                <stop offset=".45" stopColor="#e7b54a" />
+                <stop offset="1" stopColor="#a8721a" />
+              </linearGradient>
+            </defs>
+            <path d="M17 44c3 0 5-2 9-2h13c2 0 3-2 6-3 2-.6 3 .5 2 1.6L44 44c-1 2-3 4-6 4H28c-3 0-4-1-6-1h-3c-1.5 0-3-.8-2-3z" fill="url(#pf-g)" />
+            <path d="M27 42c0-2 3-3 6-3s5 1 5 3" stroke="url(#pf-g)" strokeWidth="2" />
+            <rect x="26" y="48" width="12" height="3" rx="1.5" fill="url(#pf-g)" />
+          </svg>
+          <i className="pf-rub r1" />
+          <i className="pf-rub r2" />
+          <i className="pf-rub r3" />
+          <svg className="pf-carpet au-carpet-fly" viewBox="0 0 200 60">
+            <use href="#carpet" />
+          </svg>
+          {summoned.map((p, i) => (
+            <div key={p.slug} className={`pf-summon s${i + 1}`} data-m="summon" style={{ ["--d" as string]: `${600 + i * 250}ms` }}>
+              <img src={`/mockups/${p.mockup}-800.webp`} width={160} height={100} alt="" loading="lazy" decoding="async" />
+              <span>{p.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

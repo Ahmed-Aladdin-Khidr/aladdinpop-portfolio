@@ -3,12 +3,25 @@ export const site = {
   headline: "WordPress & Full-Stack Developer",
   url: "https://aladdinpop.com",
   description:
-    "WordPress & full-stack developer: fast, secure plugins and block themes, real-time web apps and APIs with PHP, React, Next.js, Laravel and Cloudflare.",
+    "Ahmed Aladdin, WordPress & full-stack developer who builds with AI: custom themes and plugins, WooCommerce, performance, security and real-time web apps, each one live on aladdinpop.com.",
   github: "https://github.com/Ahmed-Aladdin-Khidr",
   linkedin: "https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab",
   repo: "https://github.com/Ahmed-Aladdin-Khidr/aladdinpop-portfolio",
-  // Real .jpg files (not extensionless metadata routes) so crawlers like LinkedIn get image/jpeg.
-  ogImage: { url: "/og/home.jpg", width: 1200, height: 627, type: "image/jpeg", alt: "Ahmed Aladdin — WordPress & Full-Stack Developer" },
+  contactEndpoint: "https://contact.aladdinpop.com/",
+  ogImage: { url: "/og/home.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "Ahmed Aladdin: WordPress & Full-Stack Developer" },
 };
 
 export const personId = `${site.url}/#person`;
+
+/** The AI tools Ahmed builds with (the lamp). */
+export const aiTools = ["Claude Code", "Codex", "Cursor", "Copilot", "Gemini"];
+
+const x = (u: string, c: string) => `${u}?utm_source=portfolio&utm_medium=crosslink&utm_campaign=${c}`;
+/** "More from Aladdin": every public site we own. */
+export const sites = [
+  { name: "Aladdin Secure", note: "WordPress security scanner", href: x("https://secure.aladdinpop.com/", "wp-secure"), gem: "emerald" },
+  { name: "BookWell", note: "Booking plugin demo", href: x("https://booking.aladdinpop.com/", "booking"), gem: "gold" },
+  { name: "Bloom & Root", note: "Small-shop WordPress demo", href: x("https://bloom.aladdinpop.com/", "bloom"), gem: "ruby" },
+  { name: "Market Pulse", note: "Live market dashboard", href: x("https://markets.aladdinpop.com/", "market-pulse"), gem: "amber" },
+  { name: "aladdin-ui", note: "Shared design system", href: x("https://ui.aladdinpop.com/", "aladdin-ui"), gem: "gold" },
+];

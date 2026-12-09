@@ -30,8 +30,16 @@ export type Project = {
   resultsNote?: string;
   demoNote?: string;
   caseStudy?: CaseStudy;
-  /** Static 1200x627 JPG in /public used as og:image instead of the generated PNG. */
+  /** Static 1200x630 JPG in /public used as og:image. */
   ogImage?: string;
+  /** One-line business idea: who it is for and how it makes money. */
+  idea?: string;
+  /** Showcase mockup base name in /public/mockups (-800/-1600.webp). */
+  mockup?: string;
+  /** utm_campaign for crosslinks to the live site. */
+  campaign?: string;
+  /** Show on the home page as a main project. */
+  main?: boolean;
 };
 
 const gh = "https://github.com/Ahmed-Aladdin-Khidr";
@@ -39,6 +47,10 @@ const gh = "https://github.com/Ahmed-Aladdin-Khidr";
 export const projects: Project[] = [
   {
     slug: "speed-security-toolkit",
+    main: true,
+    mockup: "speed-security",
+    campaign: "speed-security",
+    idea: "Free plugin core; agencies running many WordPress sites pay for setup and monthly care.",
     name: "Speed & Security Toolkit",
     type: "WordPress plugin",
     featured: true,
@@ -48,7 +60,7 @@ export const projects: Project[] = [
     repo: `${gh}/wp-speed-security`,
     live: "https://bloom.aladdinpop.com",
     screen: "bloom",
-    ogImage: "/og/speed-security-toolkit.jpg",
+    ogImage: "/og/speed-security-mockup.jpg",
     results: [
       { label: "Security headers", value: "0 → 5" },
       { label: "Lighthouse", value: "97 → 98" },
@@ -86,16 +98,20 @@ export const projects: Project[] = [
   },
   {
     slug: "aladdin-secure",
+    main: true,
+    mockup: "aladdin-secure",
+    campaign: "wp-secure",
+    idea: "The scan is free and brings owners in; audits, hardening and monthly care are the paid plans.",
     name: "Aladdin Secure",
     type: "WordPress site + scanner",
     blurb:
       "A WordPress security service as a real site: a free passive scanner (12 check areas, A–F grade, top 5 fixes), plans, signup and contact, on a custom block theme. Business idea: the scan is free; audits, hardening and monthly care are the paid part.",
     stack: ["WordPress", "PHP", "Block theme", "ACF", "Cloudflare Workers", "Node test"],
     repo: `${gh}/wp-secure`,
-    live: "https://secure.aladdinpop.com/?utm_source=portfolio&utm_medium=crosslink&utm_campaign=aladdin-secure",
+    live: "https://secure.aladdinpop.com/",
     liveLabel: "Try the free scan",
     screen: "aladdin-secure",
-    ogImage: "/og/aladdin-secure.jpg",
+    ogImage: "/og/aladdin-secure-mockup.jpg",
     caseStudy: {
       summary: "A WordPress security business site with a free passive scanner that grades any site and lists the fixes.",
       seoTitle: "Aladdin Secure: WordPress security scanner and service",
@@ -121,6 +137,10 @@ export const projects: Project[] = [
   },
   {
     slug: "market-pulse",
+    main: true,
+    mockup: "market-pulse",
+    campaign: "market-pulse",
+    idea: "A real-time dashboard engine that trading and fintech teams can license or have customised.",
     name: "Market Pulse",
     type: "Real-time web app",
     blurb:
@@ -129,7 +149,7 @@ export const projects: Project[] = [
     repo: `${gh}/market-pulse`,
     live: "https://markets.aladdinpop.com",
     screen: "market-pulse",
-    ogImage: "/og/market-pulse.jpg",
+    ogImage: "/og/market-pulse-mockup.jpg",
     results: [
       { label: "Live updates", value: "100+/sec" },
       { label: "Smooth screen", value: "60 fps" },
@@ -170,7 +190,11 @@ export const projects: Project[] = [
   },
   {
     slug: "bookwell",
-    name: "Bright Smile + Bookwell",
+    main: true,
+    mockup: "bookwell",
+    campaign: "booking",
+    idea: "Clinics and studios pay once for theme + booking plugin instead of a monthly booking-SaaS fee.",
+    name: "BookWell",
     type: "WordPress theme + plugin",
     blurb:
       "A complete WordPress site for a fictional dental studio: custom block theme and appointment booking plugin (slots, REST API, HTML emails). Lighthouse 100 for accessibility and SEO.",
@@ -178,7 +202,7 @@ export const projects: Project[] = [
     repo: `${gh}/bookwell`,
     live: "https://booking.aladdinpop.com",
     screen: "bookwell",
-    ogImage: "/og/bookwell.jpg",
+    ogImage: "/og/bookwell-mockup.jpg",
     caseStudy: {
       summary: "A custom block theme and a booking plugin, built from scratch and running as a live WordPress demo.",
       seoTitle: "Bookwell — WordPress Booking Plugin",
@@ -201,6 +225,42 @@ export const projects: Project[] = [
         "CI runs lint, WordPress Coding Standards and PHPUnit on PHP 8.1 and 8.3 for every PR; merges deploy the demo to Cloudflare Pages.",
       ],
       results: ["Mobile Lighthouse on every page: Performance 98–99, Accessibility 100, Best practices 100, SEO 100."],
+    },
+  },
+  {
+    slug: "bloom-and-root",
+    name: "Bloom & Root",
+    type: "WordPress demo site",
+    main: true,
+    mockup: "bloom",
+    campaign: "bloom",
+    idea: "A ready small-shop site (catalogue, workshops, enquiries, journal) sold as setup plus a monthly care plan.",
+    blurb:
+      "A fictional plant studio built as a real small-business WordPress site: plants, workshops, a journal and an enquiry form with its own admin inbox. It is also the live test bed for the Speed & Security Toolkit.",
+    stack: ["WordPress", "PHP", "Custom post type", "SEO", "Speed & Security Toolkit"],
+    repo: `${gh}/wp-speed-security/tree/main/plugin/bloom-demo-content`,
+    live: "https://bloom.aladdinpop.com/",
+    ogImage: "/og/bloom-mockup.jpg",
+    caseStudy: {
+      summary: "A small-business WordPress site, seeded by a demo-content plugin, that shows the toolkit working on a real-looking shop.",
+      seoTitle: "Bloom & Root: WordPress small-business demo site",
+      seoDescription:
+        "Fictional plant studio on WordPress: plants, workshops, journal and an enquiry form with an admin inbox, running the Speed & Security Toolkit.",
+      year: "2026",
+      problem: [
+        "A plugin demo on an empty site proves little. Speed and security changes need a site with real pages, images, forms and posts to measure against.",
+      ],
+      built: [
+        "A demo-content plugin that creates the pages, posts and menu of a fictional plant studio (Plants, Workshops, Journal, About, Contact).",
+        "Workshops and an enquiry form that saves requests as a private post type, with an admin inbox, e-mail notice and scheduled cleanup.",
+        "Per-page SEO tags and Open Graph images.",
+        "A clean uninstall that removes enquiries, options and the cron job.",
+      ],
+      decisions: [
+        "Seeded content instead of a hand-built site, so the demo can be rebuilt on any host in minutes.",
+        "Images from the default WordPress theme only, so every asset is licensed.",
+      ],
+      results: ["Live on bloom.aladdinpop.com with the Speed & Security Toolkit active."],
     },
   },
   {
@@ -280,7 +340,11 @@ export const projects: Project[] = [
   },
 ];
 
-export const featured = projects.find((p) => p.featured)!;
-export const others = projects.filter((p) => !p.featured);
+const order = ["aladdin-secure", "bookwell", "bloom-and-root", "speed-security-toolkit", "market-pulse"];
+export const mainProjects = order.map((s) => projects.find((p) => p.slug === s)!);
+export const moreProjects = projects.filter((p) => !p.main);
+/** Live link with the portfolio crosslink UTM. */
+export const liveUrl = (p: Project) =>
+  p.live ? `${p.live}${p.live.includes("?") ? "&" : "?"}utm_source=portfolio&utm_medium=crosslink&utm_campaign=${p.campaign ?? p.slug}` : undefined;
 export const caseStudies = projects.filter((p) => p.caseStudy);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
