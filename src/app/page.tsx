@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: { absolute: `${site.name}: ${site.headline}` },
   description: site.description,
   alternates: { canonical: "/" },
-  ...social("/", `${site.name}: ${site.headline}`, site.description, "/og/page-home.jpg", "Ahmed Aladdin: Aladdin found the genie, I found AI"),
+  ...social("/", `${site.name}: ${site.headline}`, site.description, "/og/brand-v2.jpg", "Ahmed Aladdin, WordPress & full-stack developer"),
 };
 
 const jsonLd = {
