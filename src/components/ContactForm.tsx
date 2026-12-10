@@ -33,7 +33,7 @@ export function ContactForm() {
       page: location.pathname,
       ...utm(),
     };
-    setSt({ kind: "sending", msg: "Rubbing the lamp…" });
+    setSt({ kind: "sending", msg: "Sending…" });
     try {
       const r = await fetch(site.contactEndpoint, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string };
@@ -43,7 +43,7 @@ export function ContactForm() {
       const b = form.querySelector("button")?.getBoundingClientRect();
       if (b && w.auBurst) w.auBurst(b.left + b.width / 2, b.top + b.height / 2, 14, 50);
       form.reset();
-      setSt({ kind: "ok", msg: "Wish received. Thanks, I will reply by e-mail soon." });
+      setSt({ kind: "ok", msg: "Thanks, your message was sent. I will reply by e-mail soon." });
     } catch (err) {
       setSt({ kind: "err", msg: err instanceof Error ? err.message : "Something went wrong. Please try again." });
     }

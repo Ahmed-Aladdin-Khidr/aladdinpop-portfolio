@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHero kicker="Contact" title={<>Rub the lamp, <span className="au-gt">send a wish</span></>} lead="A site to build, speed up or secure, or a question about a project here. I reply by e-mail." />
+      <PageHero kicker="Contact" title={<>Get <span className="au-gt">in touch</span></>} lead="A site to build, speed up or secure, or a question about a project here. I reply by e-mail." />
       <section className="au-sec" aria-label="Contact form">
         <div className="au-wrap pf-contact">
           <ContactForm />

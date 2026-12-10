@@ -5,7 +5,7 @@ export const metadata = { title: "Page not found", robots: { index: false } };
 
 export default function NotFound() {
   return (
-    <PageHero kicker="404" title={<>This wish <span className="au-gt">flew away</span></>} lead="That page does not exist, or it moved.">
+    <PageHero kicker="404" title={<>Page <span className="au-gt">not found</span></>} lead="That page does not exist, or it moved.">
       <p className="pf-cta">
         <Link className="au-btn" href="/">Back to home</Link>
       </p>

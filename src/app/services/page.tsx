@@ -25,7 +25,7 @@ export default function Services() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <PageHero kicker="Services" title={<>Seven wishes, <span className="au-gt">one engineer</span></>} lead="WordPress production work first: built, sped up, secured and cared for. Full-stack builds when a project needs more than WordPress." />
+      <PageHero kicker="Services" title={<>WordPress & <span className="au-gt">full-stack services</span></>} lead="WordPress production work first: built, sped up, secured and cared for. Full-stack builds when a project needs more than WordPress." />
       <section className="au-sec" aria-label="Services">
         <div className="au-wrap">
           <div className="au-grid pf-services" data-qa-group>

@@ -59,8 +59,8 @@ export default function Home() {
         <div className="au-wrap">
           <div className="au-sec-title">
             <div className="au-orn"><i /></div>
-            <h2 id="projects-h">Summoned from the lamp</h2>
-            <p>Five live projects. Each is a real business idea, running on its own subdomain, with the code on GitHub.</p>
+            <h2 id="projects-h">Projects</h2>
+            <p>Five live projects, each built around a real business case, running on its own subdomain with public code.</p>
           </div>
           <div className="au-grid pf-projects" data-qa-group>
             {mainProjects.map((p) => (
@@ -83,7 +83,7 @@ export default function Home() {
         <div className="au-wrap">
           <div className="au-sec-title">
             <div className="au-orn"><i /></div>
-            <h2 id="services-h">Wishes I grant</h2>
+            <h2 id="services-h">Services</h2>
             <p>WordPress production work first, plus full-stack builds with AI in the loop.</p>
           </div>
           <div className="au-grid pf-services" data-qa-group>
@@ -111,7 +111,7 @@ export default function Home() {
             <img src="/img/ahmed-240.webp" srcSet="/img/ahmed-240.webp 240w, /img/ahmed-460.webp 460w" sizes="220px" width={220} height={220} alt="Ahmed Aladdin" loading="lazy" />
           </figure>
           <div>
-            <h2 id="about-h" className="au-sep">The engineer behind the lamp</h2>
+            <h2 id="about-h" className="au-sep">About</h2>
             <p>
               I build and run WordPress in production: custom themes and plugins, WooCommerce, multisite and WPML, speed and
               security. AI tools make me faster; tests, CI and a QA pass on every page keep the result honest.
@@ -129,11 +129,11 @@ export default function Home() {
         <div className="au-wrap pf-center">
           <div className="au-sec-title">
             <div className="au-orn"><i /></div>
-            <h2 id="contact-h">Have a wish?</h2>
-            <p>A WordPress site to build, speed up or secure, or a question about a project here.</p>
+            <h2 id="contact-h">Contact</h2>
+            <p>Need a WordPress site built, sped up or secured? Send a short brief and I will reply by e-mail.</p>
           </div>
           <Link className="au-btn" href="/contact/" data-cta="home contact">
-            Rub the lamp
+            Get in touch
           </Link>
         </div>
       </section>
