@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { Icon } from "@/components/Sprite";
+import { servicePages } from "@/data/service-pages";
 import { services } from "@/data/services";
 import { personId, site, social } from "@/lib/site";
 
@@ -10,7 +11,7 @@ const title = "WordPress & full-stack services";
 const description = "Custom WordPress themes and plugins, WooCommerce, multisite and WPML, performance, security hardening, maintenance and AI-assisted full-stack work.";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "WordPress development, speed & security",
   description,
   alternates: { canonical: "/services/" },
   ...social("/services/", `${title} · ${site.name}`, description, "/og/page-services.jpg", "Services by Ahmed Aladdin"),
@@ -41,6 +42,10 @@ export default function Services() {
           </div>
         </div>
       </section>
+      <section className="au-sec" aria-labelledby="specialist-services"><div className="au-wrap">
+        <h2 id="specialist-services">WordPress services in detail</h2>
+        <ul className="pf-list">{servicePages.map(s => <li key={s.slug}><Link href={`/services/${s.slug}/`}>{s.title}</Link><p>{s.description}</p></li>)}</ul>
+      </div></section>
       <section className="au-sec au-sec--sand au-arch" aria-labelledby="proof-h">
         <div className="au-wrap pf-center">
           <div className="au-sec-title">
