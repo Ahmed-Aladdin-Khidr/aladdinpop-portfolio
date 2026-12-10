@@ -1,16 +1,17 @@
 import type { MetadataRoute } from "next";
+import { servicePages } from "@/data/service-pages";
 import { caseStudies } from "@/data/projects";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
   return [
-    { url: `${site.url}/`, lastModified, priority: 1 },
-    { url: `${site.url}/services/`, lastModified, priority: 0.7 },
-    { url: `${site.url}/about/`, lastModified, priority: 0.6 },
-    { url: `${site.url}/contact/`, lastModified, priority: 0.5 },
-    ...caseStudies.map((p) => ({ url: `${site.url}/projects/${p.slug}/`, lastModified, priority: 0.8 })),
+    { url: `${site.url}/`, priority: 1 },
+    { url: `${site.url}/services/`, priority: 0.7 },
+    { url: `${site.url}/about/`, priority: 0.6 },
+    { url: `${site.url}/contact/`, priority: 0.5 },
+    ...servicePages.map((s) => ({ url: `${site.url}/services/${s.slug}/`, priority: 0.8 })),
+    ...caseStudies.map((p) => ({ url: `${site.url}/projects/${p.slug}/`, priority: 0.8 })),
   ];
 }
