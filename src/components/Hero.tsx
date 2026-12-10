@@ -87,7 +87,7 @@ export function Hero() {
               data-cta={`hero card ${p.slug}`}
               style={{ ["--d" as string]: `${600 + i * 250}ms`, ["--i" as string]: i }}
             >
-              <img src={`/mockups/${p.mockup}-800.webp`} width={160} height={100} alt="" loading="lazy" decoding="async" />
+              <img src={`/mockups/${p.mockup}-320.webp`} width={160} height={100} alt="" loading="lazy" decoding="async" />
               <span>{p.name}</span>
             </Link>
           ))}

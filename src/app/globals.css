@@ -158,3 +158,6 @@ html:not(.au-ready) .pf-summon:not(.m-in){animation-play-state:paused}
 @media (min-width:901px) and (max-width:1100px){.pf-lamp{top:59%}.pf-carpet{top:81%}}
 .pf-carpet .au-wind{height:12%;top:46%;opacity:.35;border-radius:99px}
 .pf-tagline{margin:var(--au-s3) 0 0;font:400 .95rem var(--au-display);letter-spacing:.04em;color:var(--au-gold-2)!important}
+/* Perf: decorative loops wait for html.au-ready (motion.js adds it 1.2 s after load), so they don't compete with first paint. */
+html:not(.au-ready) :is(.au-stars,.au-halo,.au-carpet-fly,.au-smoke,.au-carpet-wave,.au-wind,.pf-rub,.pf-summon:not(.m-in)){animation-play-state:paused}
+html.au-js:not(.au-ready) :is(.au-grid>.au-card[data-m].m-in,.au-card.pf-summon.m-in){animation-play-state:running,paused}
