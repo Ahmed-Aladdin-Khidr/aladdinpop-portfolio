@@ -13,7 +13,11 @@ const session = `(function(){try{var q=location.search.match(/[?&]ap_internal=([
 // Explicit first-party event defaults; source: linkedin tools/analytics/ap-gtag-bridge.js
 const bridge = `(function(){var send=window.gtag,defaults={};if(typeof send!=='function')return;window.gtag=function(){var a=Array.prototype.slice.call(arguments);if(a[0]==='set'&&a[1]&&typeof a[1]==='object'&&a[1].ap_sid)defaults=a[1];if(a[0]==='event')a[2]=Object.assign({},defaults,a[2]||{});return send.apply(this,a);};gtag('set','send_page_view',false);})();`;
 
-const base = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});try{var c=(location.search.match(/[?&]utm_content=(c\\d{1,5})(?:&|\$)/i)||[])[1];if(c)localStorage.setItem('ap_cid',c.toLowerCase());c=localStorage.getItem('ap_cid');if(c)gtag('set','user_properties',{contact_id:c});}catch(e){}
+// One-year opt-out gate; source: linkedin tools/analytics/ap-tracking-preference.js
+const preference = String.raw`(function(){var key='ap_tracking',now=Date.now(),year=365*24*60*60*1000;var parse=function(v){var m=/^([01])\.(\d+)$/.exec(v||'');return m&&+m[2]>now?{allow:m[1]==='1',until:+m[2]}:null;};var q=/(?:^|[?&])ap_notrack=([01])(?:&|$)/.exec(location.search),saved=null,cookie=null;try{var m=document.cookie.match(/(?:^|;\s*)ap_tracking=([01]\.\d+)(?:;|$)/);cookie=parse(m&&m[1]);}catch(e){}try{saved=parse(localStorage.getItem(key));}catch(e){}var preference=cookie||saved;if(q){preference={allow:q[1]==='0',until:now+year};var value=(preference.allow?'1':'0')+'.'+preference.until;try{localStorage.setItem(key,value);}catch(e){}var own=/^(?:www\.|secure\.|bloom\.|booking\.|markets\.|ui\.)?aladdinpop\.com$/i.test(location.hostname);try{document.cookie=key+'='+value+'; Max-Age=31536000; Path=/; SameSite=Lax'+(own?'; Domain=aladdinpop.com':'')+(location.protocol==='https:'?'; Secure':'');}catch(e){}}else if(cookie){try{localStorage.setItem(key,(cookie.allow?'1':'0')+'.'+cookie.until);}catch(e){}}else if(!saved){try{localStorage.removeItem(key);}catch(e){}}window.apTrackingDisabled=!!preference&&!preference.allow;if(window.apTrackingDisabled){window.gtag=window.track=window.wpsTrack=function(){};}})();`;
+const gated = (js: string) => `(function(){${preference}if(window.apTrackingDisabled)return;${js}})();`;
+
+const base = `window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});try{var c=(location.search.match(/[?&]utm_content=(c\\d{1,5})(?:&|\$)/i)||[])[1];if(c)localStorage.setItem('ap_cid',c.toLowerCase());c=localStorage.getItem('ap_cid');if(c)gtag('set','user_properties',{contact_id:c});}catch(e){}
 try{if(/utm_/.test(location.search))sessionStorage.setItem('ap_utm',location.search);}catch(e){}
 window.track=function(e,p){gtag('event',e,p||{});};
 ${okGa ? bridge : ""}
@@ -23,23 +27,15 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.closest)retur
 
 export function GtmHead() {
   if (okGtm) {
-    const js = `${base}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});function go(){var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}var t=0;function soon(){if(!t)t=setTimeout(go,0);}['pointerdown','keydown','scroll'].forEach(function(e){w.addEventListener(e,soon,{once:true,passive:true});});w.addEventListener('load',function(){setTimeout(soon,3000);});})(window,document,'script','dataLayer','${gtm}');`;
-    return <script dangerouslySetInnerHTML={{ __html: js }} />;
+    const js = `${base}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});function go(){if(window.apTrackingDisabled)return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}var t=0;function soon(){if(!t)t=setTimeout(go,0);}['pointerdown','keydown','scroll'].forEach(function(e){w.addEventListener(e,soon,{once:true,passive:true});});w.addEventListener('load',function(){setTimeout(soon,3000);});})(window,document,'script','dataLayer','${gtm}');`;
+    return <script dangerouslySetInnerHTML={{ __html: gated(js) }} />;
   }
   if (!okGa) return null;
-  return (
-    <>
-      <script dangerouslySetInnerHTML={{ __html: `${base}gtag('js',new Date());gtag('config','${ga}');` }} />
-      <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} />
-    </>
-  );
+  const js = `${base}gtag('js',new Date());gtag('config','${ga}');var loader=document.createElement('script');loader.async=true;loader.src='https://www.googletagmanager.com/gtag/js?id=${ga}';document.head.appendChild(loader);`;
+  return <script dangerouslySetInnerHTML={{ __html: gated(js) }} />;
 }
 
+// GA4 requires JavaScript. No noscript loader: it cannot honor browser opt-out.
 export function GtmBody() {
-  if (!okGtm) return null;
-  return (
-    <noscript>
-      <iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
-    </noscript>
-  );
+  return null;
 }

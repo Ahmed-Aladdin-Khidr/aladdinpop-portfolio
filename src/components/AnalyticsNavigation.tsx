@@ -17,6 +17,13 @@ export function AnalyticsNavigation() {
     if (previous.current === url) return;
     const referrer = previous.current;
     previous.current = url;
+    // Preference changes on a client-side navigation require a fresh document
+    // so an already loaded tag cannot continue running in the opted-out page.
+    if (referrer && /[?&]ap_notrack=[01](?:&|$)/.test(window.location.search)) {
+      window.location.reload();
+      return;
+    }
+    if ((window as Window & { apTrackingDisabled?: boolean }).apTrackingDisabled) return;
     if (!referrer || !/^G-[A-Z0-9]+$/.test(ga)) return;
     const timer = window.setTimeout(() => {
       const trackedWindow = window as Window & {
