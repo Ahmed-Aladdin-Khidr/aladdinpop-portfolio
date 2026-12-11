@@ -366,7 +366,7 @@ export const projects: Project[] = [
     "live": "https://aladdinpop.com/",
     "liveLabel": "Open the portfolio",
     "image": {
-      "src": "/project-images/portfolio.png",
+      "src": "/project-images/portfolio.webp",
       "width": 1600,
       "height": 1000,
       "alt": "The aladdinpop.com portfolio homepage"
@@ -412,7 +412,7 @@ export const projects: Project[] = [
     "live": "https://ui.aladdinpop.com/",
     "liveLabel": "Read the docs",
     "image": {
-      "src": "/project-images/aladdin-ui.png",
+      "src": "/project-images/aladdin-ui.webp",
       "width": 1600,
       "height": 1000,
       "alt": "Aladdin UI documentation with design tokens and reusable components"
@@ -456,7 +456,7 @@ export const projects: Project[] = [
     ],
     "repo": "https://github.com/Ahmed-Aladdin-Khidr/aladdin-contact",
     "image": {
-      "src": "/project-images/aladdin-contact.png",
+      "src": "/project-images/aladdin-contact.webp",
       "width": 1600,
       "height": 1000,
       "alt": "Architecture overview: site form to validation and rate limiting to Cloudflare KV"
@@ -502,7 +502,7 @@ export const projects: Project[] = [
     ],
     "repo": "https://github.com/Ahmed-Aladdin-Khidr/social-network-react-demo-app",
     "image": {
-      "src": "/project-images/social-network.png",
+      "src": "/project-images/social-network.webp",
       "width": 1600,
       "height": 1000,
       "alt": "Social Network architecture: React and Router, Express REST API and MongoDB"
@@ -548,7 +548,7 @@ export const projects: Project[] = [
     ],
     "repo": "https://github.com/Ahmed-Aladdin-Khidr/Laravel-job-board",
     "image": {
-      "src": "/project-images/job-board.png",
+      "src": "/project-images/job-board.webp",
       "width": 1600,
       "height": 1000,
       "alt": "Job Board architecture: Blade and Tailwind, Laravel routes and Eloquent with MySQL; in development"

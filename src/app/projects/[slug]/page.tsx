@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: `${p.caseStudy.seoTitle} · ${site.name}` },
     description: p.caseStudy.seoDescription,
     alternates: { canonical: url },
-    ...social(url, p.caseStudy.seoTitle, p.caseStudy.seoDescription, p.ogImage ?? "/og/brand-v2.jpg", `${p.name}: ${p.type}`, "article", p.image && p.ogImage === p.image.src ? { width: p.image.width, height: p.image.height } : undefined),
+    ...social(url, p.caseStudy.seoTitle, p.caseStudy.seoDescription, p.ogImage ?? "/og/brand-v2.jpg", `${p.name}: ${p.type}`, "article", p.image ? { width: p.image.width, height: p.image.height } : undefined),
   };
 }
 
