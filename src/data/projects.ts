@@ -207,17 +207,17 @@ export const projects: Project[] = [
     name: "BookWell",
     type: "WordPress theme + plugin",
     blurb:
-      "A complete WordPress site for a fictional dental studio: custom block theme and appointment booking plugin (slots, REST API, HTML emails). Lighthouse 100 for accessibility and SEO.",
+      "A server-hosted WordPress site for a fictional dental studio: custom block theme, booking plugin, shared hardening and a separate real project enquiry flow. Mobile and desktop checks run before deployment.",
     stack: ["WordPress", "PHP", "Block theme", "REST API", "PHPUnit"],
     repo: `${gh}/bookwell`,
     live: "https://booking.aladdinpop.com",
     screen: "bookwell",
     ogImage: "/og/bookwell-mockup.jpg",
     caseStudy: {
-      summary: "A custom block theme and a booking plugin, built from scratch and running as a live WordPress demo.",
+      summary: "A custom block theme and booking plugin, built from scratch and running on WordPress/PHP/MySQL hosting with tested GitHub deployments.",
       seoTitle: "Bookwell — WordPress Booking Plugin",
       seoDescription:
-        "Custom block theme and appointment booking plugin with REST API and HTML emails; Lighthouse 100 accessibility and SEO.",
+        "Server-hosted WordPress booking demo: custom plugin and block theme, real MySQL concurrency checks, mobile-first contact, SEO and shared security hardening.",
       year: "2026",
       problem: [
         "Small clinics need a fast site and a simple way to book a time slot, without double bookings and without a heavy third-party booking service.",
@@ -226,15 +226,15 @@ export const projects: Project[] = [
         "Bright Smile, a block theme (theme.json v3): palette, fluid type and spacing, self-hosted font, templates for home, pages, services and 404, and block patterns for every section.",
         "Bookwell, a booking plugin: services with duration and price, opening hours per weekday, and a free-slot engine that respects closing time, existing bookings and past times.",
         "REST API (GET services, GET slots, POST bookings with a nonce), a three-step accessible booking form in vanilla JS, and a confirmation screen with an add-to-calendar file.",
-        "HTML emails to the customer and the business with a plain-text fallback and a preview screen in wp-admin.",
+        "HTML booking-email support with a plain-text fallback and an admin preview. The public fictional demo suppresses booking mail; real project enquiries use the shared Brevo-backed contact service and are retained separately.",
       ],
       decisions: [
         "No double booking: each booking re-checks its slot inside a per-day MySQL lock (GET_LOCK).",
         "The slot engine is pure PHP with unit tests, so the hardest logic is tested without WordPress.",
         "Vanilla JS for the booking form, no jQuery, to keep the front end light.",
-        "CI runs lint, WordPress Coding Standards and PHPUnit on PHP 8.1 and 8.3 for every PR; merges deploy the demo to Cloudflare Pages.",
+        "CI runs PHP 8.1/8.3 lint, coding standards, unit tests, real WordPress/MySQL browser tests and independent mobile/desktop Lighthouse gates. Merges deploy the tested plugin/theme artifact to an isolated WordPress hosting directory, with checksum and rollback evidence.",
       ],
-      results: ["Mobile Lighthouse on every page: Performance 98–99, Accessibility 100, Best practices 100, SEO 100."],
+      results: ["Public hosted pages and booking flow verified, including simultaneous requests with one confirmed booking and one duplicate rejection.", "Measured cache/rewrite repairs preserve dynamic booking data; the shared security toolkit is tested against real header and public-user-list checks.", "Mobile and desktop performance are checked independently; controlled lab scores are kept separate from regional public tests and any crawler/security restrictions."],
     },
   },
   {
