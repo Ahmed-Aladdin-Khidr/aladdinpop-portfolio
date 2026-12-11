@@ -19,8 +19,8 @@ export function Hero() {
             WordPress & <span className="au-gt">full&#8209;stack developer</span>
           </h1>
           <p className="au-lead">
-            I build and run production WordPress sites, plugins and web apps, using AI tools to ship faster. Every project
-            here is live, with its code on GitHub.
+            I build and run production WordPress sites, plugins and web apps, using AI tools to ship faster. Explore the case studies,
+            public code and live demos below.
           </p>
           <p className="pf-tagline">Aladdin found the genie; I found AI.</p>
           <p className="pf-cta">

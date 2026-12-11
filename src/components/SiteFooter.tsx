@@ -9,7 +9,7 @@ export function SiteFooter() {
         <div className="au-foot-grid">
           <div>
             <h2>Ahmed Aladdin</h2>
-            <p>WordPress & full-stack developer. Every project here is live, with its code on GitHub.</p>
+            <p>WordPress & full-stack developer. Personal projects, case studies and public code on GitHub.</p>
             <p>
               <Link href="/contact/" data-cta="footer contact">
                 Send a message

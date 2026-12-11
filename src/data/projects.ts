@@ -20,6 +20,7 @@ export type Project = {
   blurb: string;
   stack: string[];
   repo: string;
+  additionalRepos?: { label: string; url: string }[];
   live?: string;
   /** Label for the live link (default "Live demo"). */
   liveLabel?: string;
@@ -40,6 +41,11 @@ export type Project = {
   campaign?: string;
   /** Show on the home page as a main project. */
   main?: boolean;
+  /** Order within the featured selection; derived from these same project records. */
+  homeOrder?: number;
+  status?: string;
+  /** Real screenshot, diagram or cover used when no laptop mockup exists. */
+  image?: { src: string; width: number; height: number; alt: string };
 };
 
 const gh = "https://github.com/Ahmed-Aladdin-Khidr";
@@ -47,6 +53,7 @@ const gh = "https://github.com/Ahmed-Aladdin-Khidr";
 export const projects: Project[] = [
   {
     slug: "speed-security-toolkit",
+    homeOrder: 4,
     main: true,
     mockup: "speed-security",
     campaign: "speed-security",
@@ -98,6 +105,7 @@ export const projects: Project[] = [
   },
   {
     slug: "aladdin-secure",
+    homeOrder: 1,
     main: true,
     mockup: "aladdin-secure",
     campaign: "wp-secure",
@@ -137,6 +145,7 @@ export const projects: Project[] = [
   },
   {
     slug: "market-pulse",
+    homeOrder: 5,
     main: true,
     mockup: "market-pulse",
     campaign: "market-pulse",
@@ -190,6 +199,7 @@ export const projects: Project[] = [
   },
   {
     slug: "bookwell",
+    homeOrder: 2,
     main: true,
     mockup: "bookwell",
     campaign: "booking",
@@ -229,6 +239,7 @@ export const projects: Project[] = [
   },
   {
     slug: "bloom-and-root",
+    homeOrder: 3,
     name: "Bloom & Root",
     type: "WordPress demo site",
     main: true,
@@ -265,6 +276,7 @@ export const projects: Project[] = [
   },
   {
     slug: "flash-sale",
+    image: {"src": "/og/case-flash-sale.jpg", "width": 1200, "height": 630, "alt": "Flash Sale Checkout API case study cover"},
     name: "Flash Sale Checkout API",
     type: "Laravel API",
     blurb: "High-concurrency checkout with stock holds, no overselling and idempotent payment webhooks.",
@@ -304,6 +316,7 @@ export const projects: Project[] = [
   },
   {
     slug: "dentmaster",
+    image: {"src": "/og/case-dentmaster.jpg", "width": 1200, "height": 630, "alt": "DentMaster case study cover"},
     name: "DentMaster",
     type: "Desktop app",
     blurb: "Local-first dental practice desktop app with backups and password protection.",
@@ -338,11 +351,240 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    "slug": "portfolio",
+    "name": "aladdinpop.com",
+    "type": "Developer portfolio",
+    "blurb": "A Next.js portfolio with project case studies, focused service pages and a shared contact endpoint.",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Cloudflare Pages"
+    ],
+    "repo": "https://github.com/Ahmed-Aladdin-Khidr/aladdinpop-portfolio",
+    "live": "https://aladdinpop.com/",
+    "liveLabel": "Open the portfolio",
+    "image": {
+      "src": "/project-images/portfolio.png",
+      "width": 1600,
+      "height": 1000,
+      "alt": "The aladdinpop.com portfolio homepage"
+    },
+    "ogImage": "/project-images/portfolio.png",
+    "caseStudy": {
+      "summary": "A static Next.js portfolio that brings my personal projects, case studies and services together.",
+      "seoTitle": "aladdinpop.com: Next.js developer portfolio",
+      "seoDescription": "Personal Next.js portfolio with project case studies, service pages, shared design components and a Cloudflare Worker contact form.",
+      "year": "2026",
+      "problem": [
+        "Personal projects need more than repository links: visitors need to see what each project does, how it was built and where to try it."
+      ],
+      "built": [
+        "A Next.js App Router site with static project case studies and focused service pages.",
+        "Responsive layouts built with the shared Aladdin UI design system.",
+        "Per-page metadata, structured data and a sitemap derived from the case-study records.",
+        "A contact form connected to the shared Aladdin Contact Worker."
+      ],
+      "decisions": [
+        "Static export to Cloudflare Pages keeps the public site simple to deploy.",
+        "One project data file drives cards, routes and sitemap entries so new case studies appear together.",
+        "Real screenshots and documented implementation details provide the project evidence."
+      ],
+      "results": [
+        "The portfolio presents personal projects with source links and live demos where available.",
+        "Each case study has its own static URL and metadata."
+      ]
+    }
+  },
+  {
+    "slug": "aladdin-ui",
+    "name": "Aladdin UI",
+    "type": "Shared design system",
+    "blurb": "CSS tokens, components, icons and motion shared across my personal sites, with reduced-motion support and versioned assets.",
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG",
+      "Responsive design"
+    ],
+    "repo": "https://github.com/Ahmed-Aladdin-Khidr/aladdin-ui",
+    "live": "https://ui.aladdinpop.com/",
+    "liveLabel": "Read the docs",
+    "image": {
+      "src": "/project-images/aladdin-ui.png",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Aladdin UI documentation with design tokens and reusable components"
+    },
+    "ogImage": "/project-images/aladdin-ui.png",
+    "caseStudy": {
+      "summary": "A shared design system that gives my personal sites a consistent visual language without copying styles between projects.",
+      "seoTitle": "Aladdin UI: shared CSS design system",
+      "seoDescription": "Versioned CSS tokens, reusable components, SVG icons, self-hosted fonts and motion for the Aladdin family of personal sites.",
+      "year": "2026",
+      "problem": [
+        "Maintaining the same visual language across WordPress, Next.js and static sites becomes difficult when each site owns a separate copy of the styles."
+      ],
+      "built": [
+        "CSS tokens for colour, typography, spacing and shapes.",
+        "Reusable navigation, cards, forms, decorative patterns and an SVG icon sprite.",
+        "Self-hosted fonts and a JavaScript motion module for entrances, card effects and navigation.",
+        "A public documentation site and versioned assets that sites can load directly or vendor."
+      ],
+      "decisions": [
+        "Prefixed classes and CSS variables reduce collisions with host-site styles.",
+        "Reduced-motion preferences disable animation; touch devices avoid cursor and tilt effects.",
+        "Versioned assets allow shared improvements while sites that need an exact release can pin it."
+      ],
+      "results": [
+        "The same component system is used by the portfolio and personal WordPress sites.",
+        "Documentation and public source make the design system reusable across different site stacks."
+      ]
+    }
+  },
+  {
+    "slug": "aladdin-contact",
+    "name": "Aladdin Contact",
+    "type": "Cloudflare Worker API",
+    "blurb": "A shared contact endpoint with input validation, origin controls, rate limiting and lead storage in Cloudflare KV.",
+    "stack": [
+      "JavaScript",
+      "Cloudflare Workers",
+      "KV",
+      "REST API"
+    ],
+    "repo": "https://github.com/Ahmed-Aladdin-Khidr/aladdin-contact",
+    "image": {
+      "src": "/project-images/aladdin-contact.png",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Architecture overview: site form to validation and rate limiting to Cloudflare KV"
+    },
+    "ogImage": "/project-images/aladdin-contact.png",
+    "demoNote": "This is an API, with no standalone visual demo. Brevo email delivery requires the sender and API key to be configured.",
+    "caseStudy": {
+      "summary": "One contact endpoint for my personal sites, with validation, basic abuse controls and lead storage.",
+      "seoTitle": "Aladdin Contact: shared Cloudflare Worker contact API",
+      "seoDescription": "JavaScript contact API on Cloudflare Workers with origin controls, honeypot, rate limiting, Cloudflare KV lead storage and optional Brevo email.",
+      "year": "2026",
+      "problem": [
+        "Separate contact handlers duplicate validation and make it harder to keep the source site and campaign details with each enquiry."
+      ],
+      "built": [
+        "A Worker endpoint that accepts form or JSON submissions.",
+        "Input validation, an origin allowlist, a honeypot and per-IP rate limiting.",
+        "Cloudflare KV lead records containing the source site, page and campaign attribution.",
+        "Brevo transactional email and an acknowledgement when the mail credentials and sender are configured."
+      ],
+      "decisions": [
+        "Keep one endpoint for multiple personal sites instead of duplicating a handler in each site.",
+        "Store leads even when email is not configured, and report the queued state honestly.",
+        "Store mail credentials as Worker secrets rather than in public source."
+      ],
+      "results": [
+        "The portfolio contact form uses the shared endpoint.",
+        "The implementation separates stored leads from optional email delivery."
+      ]
+    }
+  },
+  {
+    "slug": "social-network",
+    additionalRepos: [{ label: "Backend on GitHub", url: "https://github.com/Ahmed-Aladdin-Khidr/Social-Network-Demo-Node.Js" }],
+    "name": "Social Network",
+    "type": "React + Node.js demo",
+    "blurb": "A React single-page app with an Express REST API, MongoDB, JWT authentication and image uploads.",
+    "stack": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB"
+    ],
+    "repo": "https://github.com/Ahmed-Aladdin-Khidr/social-network-react-demo-app",
+    "image": {
+      "src": "/project-images/social-network.png",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Social Network architecture: React and Router, Express REST API and MongoDB"
+    },
+    "ogImage": "/project-images/social-network.png",
+    "demoNote": "Personal demo project. Frontend and backend source are in separate public repositories; no hosted live demo is claimed.",
+    "caseStudy": {
+      "summary": "A personal social-network demo connecting a React interface to a Node.js and Express REST API.",
+      "seoTitle": "Social Network: React and Express demo",
+      "seoDescription": "Personal React and Node.js social-network demo with Express REST APIs, MongoDB, JWT authentication, password hashing and image uploads.",
+      "year": "2026",
+      "problem": [
+        "A full-stack learning project needs the frontend and API to work together, including account authentication, validation and uploaded files."
+      ],
+      "built": [
+        "A React single-page app with React Router consuming the API.",
+        "An Express REST API organised into routes, controllers, models and middleware.",
+        "MongoDB models with Mongoose, JWT authentication, bcrypt password hashing and express-validator validation.",
+        "Image uploads using Multer."
+      ],
+      "decisions": [
+        "Keep the frontend and API in separate public repositories.",
+        "Use middleware for shared API concerns such as authentication and validation.",
+        "Use a diagram to explain the implementation without implying there is a hosted live demo."
+      ],
+      "results": [
+        "Public frontend source: github.com/Ahmed-Aladdin-Khidr/social-network-react-demo-app.",
+        "Public backend source: github.com/Ahmed-Aladdin-Khidr/Social-Network-Demo-Node.Js."
+      ]
+    }
+  },
+  {
+    "slug": "job-board",
+    "name": "Job Board",
+    "type": "Laravel learning app",
+    "status": "In development",
+    "blurb": "Laravel 12 job listings and detail pages with reusable Blade components, Tailwind CSS and an Eloquent data model. Still in development.",
+    "stack": [
+      "Laravel 12",
+      "PHP",
+      "Blade",
+      "MySQL"
+    ],
+    "repo": "https://github.com/Ahmed-Aladdin-Khidr/Laravel-job-board",
+    "image": {
+      "src": "/project-images/job-board.png",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Job Board architecture: Blade and Tailwind, Laravel routes and Eloquent with MySQL; in development"
+    },
+    "ogImage": "/project-images/job-board.png",
+    "demoNote": "In development. Authentication, posting forms, search/filtering and application management are planned, not completed features.",
+    "caseStudy": {
+      "summary": "An incremental Laravel learning project with job listings, detail pages and a relational data model.",
+      "seoTitle": "Job Board: Laravel 12 learning project",
+      "seoDescription": "Laravel 12 job-board project in development: job listings, detail pages, reusable Blade components, Tailwind CSS and Eloquent employer relationships.",
+      "year": "2026",
+      "problem": [
+        "A job-board learning project needs a useful listing interface and a clear data model before account and application workflows are added."
+      ],
+      "built": [
+        "Job-posting migrations, an Eloquent model and relationships linking postings to employers.",
+        "Factories for sample postings with salary, location, category, experience level, job type and status.",
+        "Job listing and detail pages using reusable Blade layout, card, button and tag components.",
+        "Responsive styling with Tailwind CSS."
+      ],
+      "decisions": [
+        "Build incrementally and distinguish implemented screens from planned account and application workflows.",
+        "Use model relationships and factories to exercise the interface with sample data.",
+        "Share Blade components across listing and detail pages."
+      ],
+      "results": [
+        "The current implementation includes listing and detail views and the supporting data model.",
+        "Authentication, posting forms, search/filtering and application management remain planned."
+      ]
+    }
+  },
 ];
 
-const order = ["aladdin-secure", "bookwell", "bloom-and-root", "speed-security-toolkit", "market-pulse"];
-export const mainProjects = order.map((s) => projects.find((p) => p.slug === s)!);
+export const mainProjects = projects.filter((p) => p.main).sort((a, b) => (a.homeOrder ?? 999) - (b.homeOrder ?? 999));
 export const moreProjects = projects.filter((p) => !p.main);
+export const displayedProjects = [...mainProjects, ...moreProjects];
 /** Live link with the portfolio crosslink UTM. */
 export const liveUrl = (p: Project) =>
   p.live ? `${p.live}${p.live.includes("?") ? "&" : "?"}utm_source=portfolio&utm_medium=crosslink&utm_campaign=${p.campaign ?? p.slug}` : undefined;

@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { aiTools, personId, site, social } from "@/lib/site";
 
-const description = "About Ahmed Aladdin: WordPress and full-stack developer who builds with AI tools and ships every project live with its code public.";
+const description = "About Ahmed Aladdin: WordPress and full-stack developer who builds with AI tools and shares personal projects, case studies and public code.";
 
 export const metadata: Metadata = {
   title: "About",
