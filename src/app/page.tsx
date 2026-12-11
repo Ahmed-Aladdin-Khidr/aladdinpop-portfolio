@@ -4,7 +4,7 @@ import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Icon } from "@/components/Sprite";
-import { mainProjects, moreProjects, liveUrl } from "@/data/projects";
+import { displayedProjects } from "@/data/projects";
 import { services } from "@/data/services";
 import { personId, site, social } from "@/lib/site";
 
@@ -32,13 +32,13 @@ const jsonLd = {
     {
       "@type": "ItemList",
       name: "Projects",
-      itemListElement: mainProjects.map((p, i) => ({
+      itemListElement: displayedProjects.map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
         item: {
           "@type": "CreativeWork",
           name: p.name,
-          description: p.idea,
+          description: p.idea ?? p.blurb,
           url: `${site.url}/projects/${p.slug}/`,
           image: `${site.url}${p.ogImage}`,
           creator: { "@id": personId },
@@ -60,22 +60,14 @@ export default function Home() {
           <div className="au-sec-title">
             <div className="au-orn"><i /></div>
             <h2 id="projects-h">Projects</h2>
-            <p>Five live projects, each built around a real business case, running on its own subdomain with public code.</p>
+            <p>{displayedProjects.length} personal projects: WordPress products, web apps and shared tools, each with a case study and public code.</p>
           </div>
           <div className="au-grid pf-projects" data-qa-group>
-            {mainProjects.map((p) => (
+            {displayedProjects.map((p) => (
               <ProjectCard key={p.slug} p={p} />
             ))}
           </div>
-          <h3 className="pf-more-h">More code</h3>
-          <ul className="pf-more">
-            {moreProjects.map((p) => (
-              <li key={p.slug}>
-                <Link href={`/projects/${p.slug}/`}>{p.name}</Link> <span>· {p.type}</span>
-                {liveUrl(p) && <a href={liveUrl(p)}>live</a>}
-              </li>
-            ))}
-          </ul>
+
         </div>
       </section>
 

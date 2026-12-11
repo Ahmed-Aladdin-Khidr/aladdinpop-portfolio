@@ -161,3 +161,6 @@ html:not(.au-ready) .pf-summon:not(.m-in){animation-play-state:paused}
 /* Perf: decorative loops wait for html.au-ready (motion.js adds it 1.2 s after load), so they don't compete with first paint. */
 html:not(.au-ready) :is(.au-stars,.au-halo,.au-carpet-fly,.au-smoke,.au-carpet-wave,.au-wind,.pf-rub,.pf-summon:not(.m-in)){animation-play-state:paused}
 html.au-js:not(.au-ready) :is(.au-grid>.au-card[data-m].m-in,.au-card.pf-summon.m-in){animation-play-state:running,paused}
+
+/* Preserve the full title on wider case-study covers in project cards. */
+.pf-project .au-media img.pf-project-image{object-fit:contain;background:#0b0927}

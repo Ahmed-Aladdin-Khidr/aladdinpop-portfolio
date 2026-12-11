@@ -3,6 +3,10 @@ import { Icon } from "@/components/Sprite";
 import { liveUrl, type Project } from "@/data/projects";
 
 export function Mockup({ p, eager = false, sizes = "(min-width: 1180px) 360px, (min-width: 760px) 45vw, 92vw" }: { p: Project; eager?: boolean; sizes?: string }) {
+  if (p.image) return (
+    <img className="pf-project-image" src={p.image.src} width={p.image.width} height={p.image.height} alt={p.image.alt}
+      loading={eager ? "eager" : "lazy"} decoding="async" {...(eager ? { fetchPriority: "high" as const } : {})} />
+  );
   if (!p.mockup) return null;
   return (
     <img
@@ -26,12 +30,12 @@ export function ProjectCard({ p }: { p: Project }) {
       <Link href={`/projects/${p.slug}/`} className="au-media" tabIndex={-1} aria-hidden="true">
         <Mockup p={p} />
       </Link>
-      <p className="pf-type">{p.type}</p>
+      <p className="pf-type">{p.type}{p.status && <> · {p.status}</>}</p>
       <h3>
         <Link href={`/projects/${p.slug}/`}>{p.name}</Link>
       </h3>
       <p className="pf-idea">
-        <strong>Business case:</strong> {p.idea}
+        {p.idea ? <><strong>Business case:</strong> {p.idea}</> : p.blurb}
       </p>
       <ul className="au-tags" aria-label="Stack">
         {p.stack.slice(0, 4).map((s) => (

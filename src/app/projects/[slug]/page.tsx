@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: `${p.caseStudy.seoTitle} · ${site.name}` },
     description: p.caseStudy.seoDescription,
     alternates: { canonical: url },
-    ...social(url, p.caseStudy.seoTitle, p.caseStudy.seoDescription, `/og/case-${p.slug}.jpg`, `${p.name}: ${p.type}`, "article"),
+    ...social(url, p.caseStudy.seoTitle, p.caseStudy.seoDescription, p.ogImage ?? "/og/brand-v2.jpg", `${p.name}: ${p.type}`, "article", p.image ? { width: p.image.width, height: p.image.height } : undefined),
   };
 }
 
@@ -60,7 +60,6 @@ export default async function CaseStudyPage({ params }: Props) {
         name: p.name,
         description: cs.seoDescription,
         codeRepository: p.repo,
-        programmingLanguage: "PHP",
         author: { "@type": "Person", "@id": personId, name: site.name },
         ...(p.live ? { url: p.live } : {}),
       },
@@ -90,7 +89,7 @@ export default async function CaseStudyPage({ params }: Props) {
               <Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/#projects">Projects</Link> <span aria-hidden="true">/</span>{" "}
               <span aria-current="page">{p.name}</span>
             </nav>
-            <span className="au-kicker">✦ {p.type}</span>
+            <span className="au-kicker">✦ {p.type}{p.status && <> · {p.status}</>}</span>
             <h1>{p.name}</h1>
             <p className="au-lead">{cs.summary}</p>
             {p.idea && (
@@ -107,10 +106,13 @@ export default async function CaseStudyPage({ params }: Props) {
               <a className="au-btn au-btn--ghost" href={p.repo} data-cta={`case github ${p.slug}`}>
                 Code on GitHub
               </a>
+              {p.additionalRepos?.map((repo) => (
+                <a key={repo.url} className="pf-link" href={repo.url}>{repo.label}</a>
+              ))}
             </p>
           </div>
           <div className="pf-case-shot">
-            {p.mockup ? <Mockup p={p} eager sizes="(min-width: 900px) 540px, 92vw" /> : <div className="pf-code-shot"><Icon id="code" size={80} /></div>}
+            {p.mockup || p.image ? <Mockup p={p} eager sizes="(min-width: 900px) 540px, 92vw" /> : <div className="pf-code-shot"><Icon id="code" size={80} /></div>}
           </div>
         </div>
       </section>
