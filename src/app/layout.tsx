@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
+import { AnalyticsNavigation } from "@/components/AnalyticsNavigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { GtmBody, GtmHead } from "@/components/Gtm";
@@ -39,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <GtmBody />
+        <Suspense fallback={null}><AnalyticsNavigation /></Suspense>
         <a className="au-skip" href="#main">
           Skip to content
         </a>
