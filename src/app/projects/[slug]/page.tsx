@@ -6,6 +6,7 @@ import { Mockup } from "@/components/ProjectCard";
 import { Icon } from "@/components/Sprite";
 import { caseStudies, getProject, liveUrl } from "@/data/projects";
 import { personId, site, social } from "@/lib/site";
+import { domains } from "@/data/domains";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -69,7 +70,7 @@ export default async function CaseStudyPage({ params }: Props) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
-          { "@type": "ListItem", position: 2, name: "Projects", item: `${site.url}/#projects` },
+          { "@type": "ListItem", position: 2, name: "Projects", item: `${site.url}/projects/` },
           { "@type": "ListItem", position: 3, name: p.name, item: pageUrl },
         ],
       },
@@ -88,7 +89,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <div className="au-wrap pf-case-grid">
           <div>
             <nav aria-label="Breadcrumb" className="pf-crumbs">
-              <Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/#projects">Projects</Link> <span aria-hidden="true">/</span>{" "}
+              <Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/projects/">Projects</Link> <span aria-hidden="true">/</span>{" "}
               <span aria-current="page">{p.name}</span>
             </nav>
             <span className="au-kicker">✦ {p.type}{p.status && <> · {p.status}</>}</span>
@@ -131,10 +132,11 @@ export default async function CaseStudyPage({ params }: Props) {
             <Block title="Technical decisions" items={cs.decisions} />
             <Block title="Results" items={cs.results} />
             {p.demoNote && <p className="pf-note">{p.demoNote}</p>}
+            {domains.filter(domain => domain.projectSlugs.includes(p.slug)).map(domain => <p key={domain.slug}><Link className="pf-link" href={`/domains/${domain.slug}/`}>More in {domain.name}</Link></p>)}
             <p className="pf-cta">
               {live && <a className="au-btn" href={live}>Live site</a>}
               <a className="au-btn au-btn--ghost is-light" href={p.repo}>GitHub</a>
-              <Link className="au-btn au-btn--ghost is-light" href="/#projects">All projects</Link>
+              <Link className="au-btn au-btn--ghost is-light" href="/projects/">All projects</Link>
             </p>
           </div>
         </div>
