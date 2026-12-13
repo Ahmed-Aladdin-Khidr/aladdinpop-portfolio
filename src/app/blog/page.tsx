@@ -22,6 +22,7 @@ export default function BlogPage() {
         <div className="au-wrap pf-articles">
           {articles.map((a) => (
             <article key={a.slug} className="pf-facts">
+              <img className="pf-article-img" src={a.image} alt="" width={1200} height={630} />
               <p className="pf-type"><time dateTime={a.date}>{formatDate(a.date)}</time></p>
               <h2 className="pf-card-h"><Link href={`/blog/${a.slug}/`}>{a.title}</Link></h2>
               <p>{a.description}</p>

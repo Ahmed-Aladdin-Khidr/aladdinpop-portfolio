@@ -12,6 +12,8 @@ export type Article = {
   related: { href: string; label: string; note: string }[];
   /** 1200x630 JPG in /public/og. */
   ogImage: string;
+  /** Card illustration, 1200x630. */
+  image: string;
 };
 
 export const articles: Article[] = [
@@ -70,6 +72,7 @@ export const articles: Article[] = [
       { href: "https://secure.aladdinpop.com/scanner/?utm_source=portfolio&utm_medium=crosslink&utm_campaign=wp-secure", label: "Free WordPress security scanner", note: "from the Aladdin Secure project" },
       { href: "/#projects", label: "All projects", note: "case studies with public code" },
     ],
+    image: "/img/blog-wp-large-sites.svg",
     ogImage: "/og/blog-wordpress-large-sites.jpg",
   },
 ];
