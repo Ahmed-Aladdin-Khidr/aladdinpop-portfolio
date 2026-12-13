@@ -27,7 +27,7 @@ const jsonLd = {
       url: `${site.url}/`,
       image: `${site.url}/img/ahmed-460.webp`,
       sameAs: [site.github, site.linkedin],
-      knowsAbout: ["WordPress", "WooCommerce", "PHP", "WPML", "Web performance", "WordPress security", "Next.js", "Cloudflare Workers"],
+      knowsAbout: ["WordPress", "WooCommerce", "PHP", "WPML", "Web performance", "WordPress security", "Next.js", "Cloudflare Workers", "Full-stack web development", "Flutter"],
     },
     {
       "@type": "ItemList",
@@ -76,7 +76,7 @@ export default function Home() {
           <div className="au-sec-title">
             <div className="au-orn"><i /></div>
             <h2 id="services-h">Services</h2>
-            <p>WordPress production work first, plus full-stack builds with AI in the loop.</p>
+            <p>WordPress websites, full-stack web solutions and Flutter apps for mobile and desktop, with AI tools supporting the work.</p>
           </div>
           <div className="au-grid pf-services" data-qa-group>
             {services.map((s) => (
@@ -105,9 +105,10 @@ export default function Home() {
           <div>
             <h2 id="about-h" className="au-sep">About</h2>
             <p>
-              I build and run WordPress in production: custom themes and plugins, WooCommerce, multisite and WPML, speed and
-              security. AI tools make me faster; tests, CI and a QA pass on every page keep the result honest.
+              My strongest production experience is WordPress: custom themes and plugins, WooCommerce, multisite and WPML,
+              speed and security. I also develop full-stack web solutions and Flutter apps. AI tools support the work; I review and test the changes.
             </p>
+            <p>I&apos;ve worked on many live production projects. This portfolio showcases my own projects, products and work I can share; NDA-covered names and private details stay confidential.</p>
             <p className="pf-cta">
               <Link className="au-btn" href="/about/" data-cta="home about">About me</Link>
               <a className="au-btn au-btn--ghost" href={site.linkedin} data-cta="home linkedin">LinkedIn</a>
@@ -122,7 +123,7 @@ export default function Home() {
           <div className="au-sec-title">
             <div className="au-orn"><i /></div>
             <h2 id="contact-h">Contact</h2>
-            <p>Need a WordPress site built, sped up or secured? Send a short brief and I will reply by e-mail.</p>
+            <p>Need a WordPress website, a web solution or a Flutter app? Send a short brief and I will reply by e-mail.</p>
           </div>
           <Link className="au-btn" href="/contact/" data-cta="home contact">
             Get in touch

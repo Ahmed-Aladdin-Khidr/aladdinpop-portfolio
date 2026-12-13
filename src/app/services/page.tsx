@@ -7,11 +7,11 @@ import { servicePages } from "@/data/service-pages";
 import { services } from "@/data/services";
 import { personId, site, social } from "@/lib/site";
 
-const title = "WordPress & full-stack services";
-const description = "Custom WordPress themes and plugins, WooCommerce, multisite and WPML, performance, security hardening, maintenance and AI-assisted full-stack work.";
+const title = "WordPress, web & app development";
+const description = "WordPress websites, themes and plugins, full-stack web solutions and Flutter mobile and desktop apps, with AI-assisted development and hands-on review.";
 
 export const metadata: Metadata = {
-  title: "WordPress development, speed & security",
+  title: "WordPress, full-stack web & Flutter apps",
   description,
   alternates: { canonical: "/services/" },
   ...social("/services/", `${title} · ${site.name}`, description, "/og/page-services.jpg", "Services by Ahmed Aladdin"),
@@ -26,7 +26,7 @@ export default function Services() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <PageHero kicker="Services" title={<>WordPress & <span className="au-gt">full-stack services</span></>} lead="WordPress production work first: built, sped up, secured and cared for. Full-stack builds when a project needs more than WordPress." />
+      <PageHero kicker="Services" title={<>WordPress, web & <span className="au-gt">app development</span></>} lead="Production WordPress experience, full-stack web solutions and Flutter apps for mobile and desktop. Project scope follows the platforms and workflows you need." />
       <section className="au-sec" aria-label="Services">
         <div className="au-wrap">
           <div className="au-grid pf-services" data-qa-group>
@@ -50,7 +50,7 @@ export default function Services() {
         <div className="au-wrap pf-center">
           <div className="au-sec-title">
             <h2 id="proof-h">See it working first</h2>
-            <p>Every service above has a live project behind it, with its code on GitHub.</p>
+            <p>Explore personal projects and public code. Each case study shows its implementation, recorded results and release status.</p>
           </div>
           <p className="pf-cta pf-center">
             <Link className="au-btn" href="/#projects" data-cta="services projects">See the projects</Link>

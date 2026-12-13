@@ -68,6 +68,7 @@ export const articles: Article[] = [
       },
     ],
     related: [
+      { href: "/services/wordpress-speed-optimization/", label: "WordPress speed optimization", note: "measurement, diagnosis and verification for an existing site" },
       { href: "/projects/speed-security-toolkit/", label: "Speed & Security Toolkit", note: "a WordPress plugin for speed and hardening settings" },
       { href: "https://secure.aladdinpop.com/scanner/?utm_source=portfolio&utm_medium=crosslink&utm_campaign=wp-secure", label: "Free WordPress security scanner", note: "from the Aladdin Secure project" },
       { href: "/#projects", label: "All projects", note: "case studies with public code" },
