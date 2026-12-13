@@ -4,7 +4,9 @@ import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Icon } from "@/components/Sprite";
-import { displayedProjects } from "@/data/projects";
+import { DomainShowcase } from "@/components/DomainShowcase";
+import { domains, workGroups } from "@/data/domains";
+import { mainProjects } from "@/data/projects";
 import { services } from "@/data/services";
 import { personId, site, social } from "@/lib/site";
 
@@ -32,7 +34,7 @@ const jsonLd = {
     {
       "@type": "ItemList",
       name: "Projects",
-      itemListElement: displayedProjects.map((p, i) => ({
+      itemListElement: mainProjects.map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
         item: {
@@ -55,18 +57,30 @@ export default function Home() {
       <JsonLd data={jsonLd} />
       <Hero />
 
+      <section id="domains" className="au-sec" aria-labelledby="domains-h"><div className="au-wrap">
+        <div className="au-sec-title"><h2 id="domains-h">Solutions by domain</h2><p>Explore what I can build for your field, with named owned projects and a brief view of relevant experience.</p></div>
+        <DomainShowcase slides={domains.map(domain => {
+          const scenes: Record<string, { image: string; imageAlt: string; imageLabel: string; headline: string }> = {
+            "clinics-healthcare": { image: "/mockups/bookwell-800.webp", imageAlt: "Owned BookWell fictional studio booking demo", imageLabel: "Owned project · BookWell WordPress studio demo", headline: "From the first visit to a clearer booking journey" },
+            "finance-data": { image: "/mockups/market-pulse-800.webp", imageAlt: "Owned Market Pulse live market dashboard", imageLabel: "Owned project · Market Pulse · public data and practice trades", headline: "Live data, made useful on screen" },
+            "commerce-retail": { image: "/mockups/bloom-800.webp", imageAlt: "Owned Bloom and Root fictional shop website", imageLabel: "Owned project · Bloom & Root fictional shop demo", headline: "From the storefront to the systems behind it" },
+            "education-training": { image: "/domain-scenes/education.svg", imageAlt: "Illustration of courses, quizzes and learner progress", imageLabel: "Capability illustration · production experience summarized anonymously", headline: "Learning journeys across web and mobile" },
+            "property-real-estate": { image: "/domain-scenes/property.svg", imageAlt: "Illustration of property content, search and enquiries", imageLabel: "Capability illustration · production experience summarized anonymously", headline: "Property content with a practical path to enquiry" },
+            "communities-hiring": { image: "/project-images/social-network.webp", imageAlt: "Owned social network demo architecture", imageLabel: "Owned project · Social Network frontend and API demo", headline: "Connect people with useful content and roles" },
+          };
+          return { slug: domain.slug, name: domain.name, description: domain.description, ...scenes[domain.slug], examples: workGroups.find(group => group.href === `/domains/${domain.slug}/`)?.projects.map(project => ({ name: project.name, href: `/projects/${project.slug}/` })) ?? [] };
+        })} />
+      </div></section>
+
       <section id="projects" className="au-sec au-arch" aria-labelledby="projects-h">
         <div className="au-wrap">
           <div className="au-sec-title">
             <div className="au-orn"><i /></div>
-            <h2 id="projects-h">Projects</h2>
-            <p>{displayedProjects.length} personal projects: WordPress products, web apps and shared tools, each with a case study and public code.</p>
+            <h2 id="projects-h">Featured projects</h2>
+            <p>A selection of my owned projects, with case studies, public code and clear release status.</p>
           </div>
-          <div className="au-grid pf-projects" data-qa-group>
-            {displayedProjects.map((p) => (
-              <ProjectCard key={p.slug} p={p} />
-            ))}
-          </div>
+          <div className="au-grid pf-projects" data-qa-group>{mainProjects.map(project => <ProjectCard key={project.slug} p={project} />)}</div>
+          <p className="pf-cta"><Link className="au-btn au-btn--ghost" href="/projects/">Browse all projects</Link></p>
 
         </div>
       </section>

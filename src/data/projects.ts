@@ -145,6 +145,7 @@ export const projects: Project[] = [
   },
   {
     slug: "market-pulse",
+    status: "Live market-data demo",
     homeOrder: 5,
     main: true,
     mockup: "market-pulse",
@@ -199,6 +200,7 @@ export const projects: Project[] = [
   },
   {
     slug: "bookwell",
+    status: "Fictional studio demo",
     homeOrder: 2,
     main: true,
     mockup: "bookwell",
@@ -239,6 +241,7 @@ export const projects: Project[] = [
   },
   {
     slug: "bloom-and-root",
+    status: "Fictional shop demo",
     homeOrder: 3,
     name: "Bloom & Root",
     type: "WordPress demo site",
@@ -276,6 +279,7 @@ export const projects: Project[] = [
   },
   {
     slug: "flash-sale",
+    status: "API source project",
     image: {"src": "/og/case-flash-sale.jpg", "width": 1200, "height": 630, "alt": "Flash Sale Checkout API case study cover"},
     name: "Flash Sale Checkout API",
     type: "Laravel API",
@@ -316,6 +320,7 @@ export const projects: Project[] = [
   },
   {
     slug: "dentmaster",
+    status: "Desktop source project",
     image: {"src": "/og/case-dentmaster.jpg", "width": 1200, "height": 630, "alt": "DentMaster case study cover"},
     name: "DentMaster",
     type: "Desktop app",

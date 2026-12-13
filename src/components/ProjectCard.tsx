@@ -23,17 +23,18 @@ export function Mockup({ p, eager = false, sizes = "(min-width: 1180px) 360px, (
   );
 }
 
-export function ProjectCard({ p }: { p: Project }) {
+export function ProjectCard({ p, headingLevel = 3 }: { p: Project; headingLevel?: 3 | 4 }) {
   const live = liveUrl(p);
+  const Heading = headingLevel === 4 ? "h4" : "h3";
   return (
     <article className="au-card pf-project" data-qa-card>
       <Link href={`/projects/${p.slug}/`} className="au-media" tabIndex={-1} aria-hidden="true">
         <Mockup p={p} />
       </Link>
       <p className="pf-type">{p.type}{p.status && <> · {p.status}</>}</p>
-      <h3>
+      <Heading>
         <Link href={`/projects/${p.slug}/`}>{p.name}</Link>
-      </h3>
+      </Heading>
       <p className="pf-idea">
         {p.idea ? <><strong>Business case:</strong> {p.idea}</> : p.blurb}
       </p>

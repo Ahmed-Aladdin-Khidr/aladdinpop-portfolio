@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+<defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#24245a"/><stop offset="1" stop-color="#0b0b2b"/></linearGradient><linearGradient id="g"><stop stop-color="#f6d58a"/><stop offset="1" stop-color="#b68b32"/></linearGradient></defs>
+<rect width="1200" height="750" fill="url(#b)"/><path d="m1040-90 210 210-210 210-210-210z" fill="none" stroke="#e7b54a" opacity=".18"/><path d="m1040-35 155 155-155 155-155-155z" fill="none" stroke="#e7b54a" opacity=".18"/>
+<text x="75" y="105" fill="#f6d58a" font-family="Georgia,serif" font-size="44">Property &amp; real estate</text><text x="75" y="151" fill="#ddd9ec" font-family="Arial,sans-serif" font-size="24">Clear content. Useful discovery. Relevant enquiries.</text>
+<g fill="#fbf7ea" stroke="#e7b54a" stroke-width="2"><rect x="75" y="250" width="260" height="285" rx="24"/><rect x="470" y="225" width="260" height="335" rx="24"/><rect x="865" y="250" width="260" height="285" rx="24"/></g>
+<g stroke="url(#g)" stroke-width="3"><path d="M335 385h135m260 0h135"/></g>
+<g fill="none" stroke="#24245a" stroke-width="7" stroke-linejoin="round"><path d="m143 355 62-49 62 49v57H143zm47 57v-45h30v45"/><circle cx="590" cy="345" r="44"/><path d="m622 377 41 41"/><rect x="937" y="315" width="116" height="82" rx="12"/><path d="m940 320 55 39 55-39"/></g>
+<g fill="#24245a" font-family="Arial,sans-serif" text-anchor="middle"><text x="205" y="470" font-size="29">Listings</text><text x="600" y="480" font-size="29">Search</text><text x="995" y="470" font-size="29">Enquiries</text></g>
+<path d="M175 637h850" stroke="url(#g)" stroke-width="3"/><text x="600" y="686" fill="#ddd9ec" font-family="Arial,sans-serif" font-size="22" text-anchor="middle">Capability illustration</text>
+</svg>

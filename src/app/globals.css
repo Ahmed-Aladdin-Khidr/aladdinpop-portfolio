@@ -101,8 +101,8 @@ html:not(.au-ready) .pf-summon:not(.m-in){animation-play-state:paused}
 .au-grid.pf-projects>.au-card{flex:0 1 calc((100% - 2 * var(--au-gutter)) / 3);min-width:min(100%,300px)}
 @media (max-width:1060px){.au-grid.pf-projects>.au-card{flex-basis:calc((100% - var(--au-gutter)) / 2)}}
 .pf-type{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--au-gold-ink)}
-.pf-project h3 a{color:inherit;text-decoration:none}
-.pf-project h3 a:hover{color:var(--au-teal-ink)}
+.pf-project :is(h3,h4) a{color:inherit;text-decoration:none}
+.pf-project :is(h3,h4) a:hover{color:var(--au-teal-ink)}
 .pf-idea{font-size:.95rem}
 .pf-idea strong{color:var(--au-ink)}
 .pf-link{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;font-weight:600;color:var(--au-teal-ink);text-decoration:none}
@@ -176,3 +176,80 @@ html.au-js:not(.au-ready) :is(.au-grid>.au-card[data-m].m-in,.au-card.pf-summon.
 .pf-articles{display:grid;gap:var(--au-s5);max-width:760px}
 .pf-articles .pf-card-h a{display:inline-block;min-height:44px;color:inherit;text-decoration:none}
 .pf-articles .pf-card-h a:hover{color:var(--au-teal-ink)}
+
+/* Domain browsing keeps owned examples prominent and background notes quieter. */
+.pf-domains>.pf-domain-card{display:flex;flex-direction:column}
+.pf-domain-card .au-card-foot{margin-top:auto;padding-top:var(--au-s4)}
+.pf-domain-card .pf-card-h a{color:inherit;display:inline-flex;min-height:44px;align-items:center}
+.pf-domain-intro{max-width:70ch;margin:0 0 var(--au-s6);font-size:1.06rem}
+.pf-domain-examples,.pf-work-group{margin-top:var(--au-s7)}
+.pf-domain-background{margin-block:var(--au-s7);padding-inline-start:var(--au-s4);border-inline-start:2px solid var(--au-gold)}
+.pf-domain-background h2{font:600 1rem var(--au-sans);margin:0 0 var(--au-s2)}
+.pf-domain-background p{margin:0;font-size:1rem}
+.pf-domain-menu{position:relative}
+.pf-domain-menu>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;gap:.4rem;padding:.45rem .6rem;list-style:none;font-weight:600;font-size:.95rem}
+.pf-domain-menu>summary::-webkit-details-marker{display:none}
+.pf-domain-menu>summary::after{content:"▾";font-size:.8em}
+.pf-domain-menu>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.pf-domain-links{position:absolute;top:100%;inset-inline-start:0;width:250px;padding:.5rem;background:#0b0b2b;color:#fff6e0;border:1px solid #e7b54a;border-radius:12px;box-shadow:0 12px 30px #0004;z-index:100}
+.pf-domain-links a{display:flex!important;align-items:center;min-height:44px;padding:.55rem .8rem;text-decoration:none;white-space:normal}
+.pf-domain-links a:hover,.pf-domain-links a:focus-visible{background:#24245a;border-radius:6px}
+.pf-domain-menu .is-current,.pf-domain-links a[aria-current=page]{color:#f6d58a}
+.au-menu .pf-domain-links{position:static;width:auto;box-shadow:none;margin:.25rem .5rem;border-color:#e7b54a66}
+.au-menu .pf-domain-menu>summary{padding:.6rem 1rem;width:100%;height:auto;box-sizing:border-box;justify-content:space-between;border:none}
+.au-menu[open]>.au-nav{max-height:calc(100dvh - 100px);overflow-y:auto;width:min(320px,calc(100vw - 40px));box-sizing:border-box}
+@media(max-width:640px){.au-grid.pf-domains>.au-card{flex-basis:100%}}
+
+/* The domain stage: one image-led Aladdin scene at a time, with native swipe. */
+.pf-domain-showcase{min-width:0;position:relative;display:grid;grid-template-columns:210px minmax(0,1fr);column-gap:24px}
+.pf-domain-classification{grid-column:1;grid-row:1/3;min-width:0;align-self:center}
+.pf-domain-classification-head{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:.2rem 1rem;margin-bottom:.6rem;font-size:.8rem;color:#625a70}
+.pf-domain-classification-head>a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;color:#24213d;font-weight:600;text-underline-offset:4px;gap:.3rem}
+.pf-domain-compass{display:grid;gap:.4rem;position:relative;min-width:0}
+.pf-domain-compass button{display:flex;align-items:center;gap:.65rem;min-height:64px;width:100%;padding:.65rem .75rem;border:1px solid transparent;border-radius:12px;background:transparent;color:#27243f;font:600 .95rem var(--au-sans);cursor:pointer;text-align:left;box-sizing:border-box;transition:background .18s,color .18s}
+.pf-domain-compass button:hover{background:#e7b54a18}
+.pf-domain-compass button[aria-current=true]{background:#0b0b2b;color:#fff6e0;border-color:#c7a15a;box-shadow:inset 3px 0 0 #e7b54a}
+.pf-domain-glyph{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:9px;background:#e7b54a16;color:#8b651f}
+.pf-domain-compass button[aria-current=true] .pf-domain-glyph{color:#f6d58a;background:#e7b54a18}
+.pf-domain-field-name{line-height:1.35;flex:1}
+.pf-domain-field-arrow{font-size:1rem;opacity:0}
+.pf-domain-compass button[aria-current=true] .pf-domain-field-arrow{opacity:1;color:#f6d58a}
+.pf-domain-compass button:focus-visible{outline:2px solid #0b0b2b;outline-offset:3px}
+.pf-domain-track{grid-column:2;grid-row:1;display:flex;gap:1.25rem;min-width:0;position:relative;isolation:isolate;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#b68b32 #e9dfc8;border-radius:24px 24px 0 0;overscroll-behavior-x:contain}
+.is-enhanced .pf-domain-track{grid-column:2;grid-row:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#b68b32 #e9dfc8;border-radius:24px 24px 0 0;overscroll-behavior-x:contain}
+.pf-domain-slide{position:relative;flex:0 0 100%;min-width:0;box-sizing:border-box;scroll-snap-align:start;display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:center;padding:2.5rem;border:1px solid #d5ac53;border-radius:24px 24px 0 0;border-bottom:0;background:radial-gradient(ellipse at 80% 25%,#34325a 0,transparent 55%),#0b0b2b;color:#fff6e0;overflow:hidden}
+.pf-domain-slide::before{content:"";position:absolute;width:220px;height:220px;inset-inline-end:-120px;top:-130px;border:1px solid #e7b54a66;border-radius:50%;box-shadow:0 0 0 25px #e7b54a08,0 0 0 50px #e7b54a05;pointer-events:none}
+.pf-domain-story{position:relative;z-index:1;min-width:0}
+.pf-domain-story h3{font-size:clamp(1.5rem,2.8vw,2.35rem);line-height:1.2;margin:1.1rem 0;color:#fff6e0}
+.pf-domain-story>p{color:#ddd9ec;line-height:1.7}
+.pf-domain-project-links{list-style:none;padding:0;display:flex;gap:.4rem 1rem;flex-wrap:wrap;margin:1rem 0}
+.pf-domain-project-links a{display:inline-flex;align-items:center;min-height:44px;color:#f6d58a;font-weight:600;text-underline-offset:4px;gap:.4rem}
+.pf-domain-scene{position:relative;margin:0;min-width:0;padding:1.3rem 0 2.8rem}
+.pf-domain-scene::before{content:"";position:absolute;inset:8% 4% 13%;border-radius:50%;background:radial-gradient(ellipse,#e7b54a35,transparent 65%);filter:blur(12px);pointer-events:none}
+.pf-domain-image-frame{position:relative;border-radius:16px;overflow:hidden;border:1px solid #e7b54a55;box-shadow:0 18px 45px #0006;background:#14132d;aspect-ratio:16/10}
+.pf-domain-image-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.pf-domain-scene figcaption{position:relative;color:#ddd9ec;font-size:.82rem;line-height:1.5;text-align:center;margin-top:.8rem;padding-inline:.4rem}
+.pf-domain-lamp{position:absolute;bottom:0;inset-inline-start:calc(50% - 35px);width:70px;height:34px;color:#f6d58a;filter:drop-shadow(0 4px 12px #e7b54a44)}
+.is-active .pf-domain-image-frame{animation:pf-domain-summon .65s ease-out both}
+@keyframes pf-domain-summon{from{opacity:.25;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.pf-domain-controls{grid-column:2;grid-row:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;padding:.8rem 1.3rem;border:1px solid #d5ac53;border-top-color:#e7b54a33;border-radius:0 0 24px 24px;background:#0b0b2b;color:#f6d58a;margin-top:-1px;min-width:0}
+.pf-domain-control-buttons{grid-column:3;grid-row:1;display:flex;align-items:center;gap:.4rem}
+.pf-domain-control{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;border:1px solid #f6d58a66;background:transparent;color:#f6d58a;cursor:pointer;transition:background .18s}
+.pf-domain-control:hover{background:#e7b54a20}
+.pf-domain-control:focus-visible{outline:2px solid #f6d58a;outline-offset:3px}
+.pf-domain-control:disabled{opacity:.5;cursor:default}
+.pf-domain-play{background:#f6d58a;color:#0b0b2b;border-color:#f6d58a}
+.pf-domain-play:hover{background:#e7b54a}
+.pf-domain-position{grid-column:1;grid-row:1;font-variant-numeric:tabular-nums;font-size:1rem;letter-spacing:.04em;white-space:nowrap}
+.pf-domain-position>span{color:#b9b3cc;font-size:.8rem}
+.pf-domain-meter{grid-column:2;grid-row:1;display:flex;gap:5px;min-width:0}
+.pf-domain-meter>span{height:3px;position:relative;flex:1;background:#fff6e020;border-radius:4px;overflow:hidden}
+.pf-domain-meter>.is-past{background:#e7b54a88}
+.pf-domain-meter>.is-current{background:#e7b54a55}
+.pf-domain-meter>.is-current::after{content:"";position:absolute;inset:0;background:#f6d58a;transform:scaleX(0);transform-origin:left}
+.is-rotating .pf-domain-meter>.is-current::after{animation:pf-domain-progress 5s linear both}
+@keyframes pf-domain-progress{to{transform:scaleX(1)}}
+.pf-domain-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1100px){.pf-domain-showcase{display:block}.pf-domain-classification{margin-bottom:.85rem}.pf-domain-classification-head{margin:0}.pf-domain-compass{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#b89a5a #efe6d3;padding:3px 3px .5rem}.pf-domain-compass button{flex:0 0 210px;scroll-snap-align:start}.pf-domain-compass button[aria-current=true]{box-shadow:inset 0 -3px 0 #e7b54a}}
+@media(max-width:760px){.pf-domain-slide{grid-template-columns:1fr;gap:.5rem;padding:1.4rem}.pf-domain-story h3{font-size:1.7rem}.pf-domain-scene{padding-top:.5rem}.pf-domain-story>.au-btn{max-width:100%;white-space:normal;text-align:center}.pf-domain-controls{padding:.75rem;gap:.65rem}.pf-domain-compass button{flex-basis:195px;min-height:60px}.pf-domain-meter{gap:4px}}
+@media(prefers-reduced-motion:reduce){.is-active .pf-domain-image-frame{animation:none}.is-enhanced .pf-domain-track{scroll-behavior:auto}}

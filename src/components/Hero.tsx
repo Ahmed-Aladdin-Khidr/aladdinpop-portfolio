@@ -24,7 +24,7 @@ export function Hero() {
           </p>
           <p className="pf-tagline">Aladdin found the genie; I found AI.</p>
           <p className="pf-cta">
-            <Link className="au-btn" href="/#projects" data-cta="hero projects">
+            <Link className="au-btn" href="/projects/" data-cta="hero projects">
               View projects
             </Link>
             <Link className="au-btn au-btn--ghost" href="/contact/" data-cta="hero contact">

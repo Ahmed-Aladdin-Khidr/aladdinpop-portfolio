@@ -3,13 +3,19 @@ import { servicePages } from "@/data/service-pages";
 import { articles } from "@/data/articles";
 import { caseStudies } from "@/data/projects";
 import { site } from "@/lib/site";
+import { domains } from "@/data/domains";
+import { experienceNotes } from "@/data/experience";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${site.url}/`, priority: 1 },
+    { url: `${site.url}/projects/`, priority: 0.8 },
     { url: `${site.url}/services/`, priority: 0.7 },
+    { url: `${site.url}/domains/`, priority: 0.7 },
+    ...domains.map(domain => ({ url: `${site.url}/domains/${domain.slug}/`, priority: 0.7 })),
+    ...experienceNotes.map(note => ({ url: `${site.url}/experience/${note.slug}/`, priority: 0.6 })),
     { url: `${site.url}/about/`, priority: 0.6 },
     { url: `${site.url}/contact/`, priority: 0.5 },
     { url: `${site.url}/blog/`, priority: 0.6 },
