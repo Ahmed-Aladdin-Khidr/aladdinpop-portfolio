@@ -37,7 +37,9 @@ export default async function ServicePage({ params }: Props) {
       <p>{service.intro}</p>
       <h2 className="au-sep">What the work covers</h2><ul className="pf-list">{service.work.map(item => <li key={item}>{item}</li>)}</ul>
       <h2 className="au-sep">What you receive</h2><p>{service.outcomes}</p>
+      {service.details?.map(section => <div key={section.title}><h2 className="au-sep">{section.title}</h2><p>{section.text}</p></div>)}
       <h2 className="au-sep">See the implementation</h2><p><Link href={`/projects/${service.project}/`}>{service.projectName}</Link>: a personal project with a public case study and source code.</p>
+      {service.proof && <ul className="pf-list">{service.proof.map(project => <li key={project.slug}><Link href={`/projects/${project.slug}/`}>{project.label}</Link><p>{project.note}</p></li>)}</ul>}
       <h2 className="au-sep">Discuss your site</h2><p>{service.contact}</p>
       <p className="pf-cta"><Link className="au-btn" href="/contact/" data-cta={`service contact ${service.slug}`}>Discuss a WordPress project</Link></p>
       <h2 className="au-sep">Related services</h2><ul className="pf-list">{servicePages.filter(s => s.slug !== service.slug).map(s => <li key={s.slug}><Link href={`/services/${s.slug}/`}>{s.title}</Link></li>)}</ul>

@@ -58,7 +58,7 @@ export default async function ArticlePage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <PageHero kicker={a.topics.slice(0, 2).join(" · ")} title={a.title}>
         <p className="au-lead">
-          By {site.name} · <time dateTime={a.date}>{formatDate(a.date)}</time>
+          By <Link href="/about/" rel="author">{site.name}</Link> · <time dateTime={a.date}>{formatDate(a.date)}</time>
         </p>
       </PageHero>
       <section className="au-sec" aria-label="Article">

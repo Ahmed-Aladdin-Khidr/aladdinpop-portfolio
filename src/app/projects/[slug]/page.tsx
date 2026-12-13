@@ -56,6 +56,8 @@ export default async function CaseStudyPage({ params }: Props) {
     "@graph": [
       {
         "@type": ["CreativeWork", "SoftwareSourceCode"],
+        "@id": `${pageUrl}#project`,
+        mainEntityOfPage: pageUrl,
         image: `${site.url}${p.ogImage}`,
         name: p.name,
         description: cs.seoDescription,

@@ -3,7 +3,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { PageHero } from "@/components/PageHero";
 import { site, social } from "@/lib/site";
 
-const description = "Send Ahmed Aladdin a note about a WordPress build, speed or security work, or a project on this site.";
+const description = "Discuss a WordPress website, full-stack web solution or Flutter mobile or desktop app with Ahmed Aladdin.";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHero kicker="Contact" title={<>Get <span className="au-gt">in touch</span></>} lead="A site to build, speed up or secure, or a question about a project here. I reply by e-mail." />
+      <PageHero kicker="Contact" title={<>Get <span className="au-gt">in touch</span></>} lead="Tell me about your WordPress website, web solution or Flutter mobile or desktop app. I reply by e-mail." />
       <section className="au-sec" aria-label="Contact form">
         <div className="au-wrap pf-contact">
           <ContactForm />

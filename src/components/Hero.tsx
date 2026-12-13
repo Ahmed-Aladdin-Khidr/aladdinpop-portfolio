@@ -16,11 +16,11 @@ export function Hero() {
         <div className="pf-hero-text">
           <span className="au-kicker">✦ Ahmed Aladdin</span>
           <h1 id="hero-h">
-            WordPress & <span className="au-gt">full&#8209;stack developer</span>
+            WordPress, <span className="au-gt">full-stack & Flutter developer</span>
           </h1>
           <p className="au-lead">
-            I build and run production WordPress sites, plugins and web apps, using AI tools to ship faster. Explore the case studies,
-            public code and live demos below.
+            I build WordPress websites, full-stack web solutions and Flutter apps for mobile and desktop.
+            WordPress is my strongest production background. AI tools support development; I review the code and test important user journeys before release.
           </p>
           <p className="pf-tagline">Aladdin found the genie; I found AI.</p>
           <p className="pf-cta">

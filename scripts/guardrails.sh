@@ -4,7 +4,9 @@
 # (one term per line) locally or as a CI secret written to a file.
 set -euo pipefail
 dir="${1:-out}"
-terms=("open to work" "hire" "available for" "opportunit" "looking for" "designer" "@gmail" "mailto:" "Tanta" "Egypt")
+# Ahmed's global/regional service positioning permits truthful delivery geography
+# (14 Dec 2026). Keep private contact/employer terms protected independently.
+terms=("open to work" "hire" "available for" "opportunit" "looking for" "designer" "@gmail" "mailto:")
 if [[ -n "${GUARDRAILS_EXTRA:-}" && -f "$GUARDRAILS_EXTRA" ]]; then
   while IFS= read -r t; do [[ -n "$t" ]] && terms+=("$t"); done < "$GUARDRAILS_EXTRA"
 fi
