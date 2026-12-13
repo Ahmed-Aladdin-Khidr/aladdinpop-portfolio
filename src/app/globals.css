@@ -164,3 +164,14 @@ html.au-js:not(.au-ready) :is(.au-grid>.au-card[data-m].m-in,.au-card.pf-summon.
 
 /* Preserve the full title on wider case-study covers in project cards. */
 .pf-project .au-media img.pf-project-image{object-fit:contain;background:#0b0927}
+
+/* blog */
+.pf-article{max-width:calc(68ch + 2 * var(--au-gutter));font-size:1.06rem;line-height:1.7}
+.pf-article section{margin-top:var(--au-s7)}
+.pf-article h2{font-size:var(--au-fs-h3);line-height:1.3;margin:0 0 var(--au-s3)}
+.pf-article-crumbs a{display:inline-flex;min-height:44px;align-items:center}
+.pf-article .pf-list{list-style:disc}
+.pf-article .pf-link{min-height:44px}
+.pf-articles{display:grid;gap:var(--au-s5);max-width:760px}
+.pf-articles .pf-card-h a{display:inline-block;min-height:44px;color:inherit;text-decoration:none}
+.pf-articles .pf-card-h a:hover{color:var(--au-teal-ink)}
