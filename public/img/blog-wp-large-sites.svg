@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<rect width="1200" height="630" fill="#0b0b2b"/><circle cx="1040" cy="110" r="260" fill="#24245a" opacity=".6"/>
+<!-- server with stacked post history -->
+<g fill="#17173f" stroke="#e7b54a" stroke-width="3"><rect x="90" y="130" width="330" height="80" rx="14"/><rect x="90" y="230" width="330" height="80" rx="14"/><rect x="90" y="330" width="330" height="80" rx="14"/><rect x="90" y="430" width="330" height="80" rx="14"/></g>
+<g fill="#2dd4bf"><circle cx="130" cy="170" r="11"/><circle cx="130" cy="270" r="11"/><circle cx="130" cy="370" r="11"/><circle cx="130" cy="470" r="11"/></g>
+<g stroke="#fff6e0" stroke-width="10" stroke-linecap="round" opacity=".5"><path d="M170 170h200M170 270h150M170 370h210M170 470h120"/></g>
+<!-- request timeline with one slow call -->
+<rect x="500" y="130" width="610" height="380" rx="18" fill="#fbf7ea"/>
+<g stroke-width="30" stroke-linecap="round" fill="none"><path stroke="#2dd4bf" d="M550 190h90M660 245h60M740 300h50"/><path stroke="#e0524f" d="M805 355h255"/><path stroke="#2dd4bf" d="M560 450h80"/></g>
+<path d="M550 405h510" stroke="#0b0b2b" stroke-opacity=".15" stroke-width="3"/>
+<path d="M420 270h80M420 370h80" stroke="#e7b54a" stroke-width="4" stroke-dasharray="10 10"/>
+</svg>
