@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { servicePages } from "@/data/service-pages";
+import { articles } from "@/data/articles";
 import { caseStudies } from "@/data/projects";
 import { site } from "@/lib/site";
 
@@ -11,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/services/`, priority: 0.7 },
     { url: `${site.url}/about/`, priority: 0.6 },
     { url: `${site.url}/contact/`, priority: 0.5 },
+    { url: `${site.url}/blog/`, priority: 0.6 },
+    ...articles.map((a) => ({ url: `${site.url}/blog/${a.slug}/`, lastModified: a.date, priority: 0.7 })),
     ...servicePages.map((s) => ({ url: `${site.url}/services/${s.slug}/`, priority: 0.8 })),
     ...caseStudies.map((p) => ({ url: `${site.url}/projects/${p.slug}/`, priority: 0.8 })),
   ];
