@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: `${p.caseStudy.seoTitle} · ${site.name}` },
     description: p.caseStudy.seoDescription,
     alternates: { canonical: url },
-    ...social(url, p.caseStudy.seoTitle, p.caseStudy.seoDescription, p.ogImage ?? "/og/brand-v2.jpg", `${p.name}: ${p.type}`, "article", p.image ? { width: p.image.width, height: p.image.height } : undefined),
+    ...social(url, p.caseStudy.seoTitle, p.caseStudy.seoDescription, p.ogImage ?? "/og/brand-v2.jpg", `${p.name}: ${p.type}`, "article"),
   };
 }
 
@@ -113,6 +113,9 @@ export default async function CaseStudyPage({ params }: Props) {
                 <a key={repo.url} className="pf-link" href={repo.url}>{repo.label}</a>
               ))}
             </p>
+            {p.additionalLinks && <p className="pf-cta" aria-label="Use this platform">
+              {p.additionalLinks.map(link => <a key={link.url} className="au-btn au-btn--ghost" href={link.url}>{link.label}</a>)}
+            </p>}
           </div>
           <div className="pf-case-shot">
             {p.mockup || p.image ? <Mockup p={p} eager sizes="(min-width: 900px) 540px, 92vw" /> : <div className="pf-code-shot"><Icon id="code" size={80} /></div>}
@@ -129,6 +132,22 @@ export default async function CaseStudyPage({ params }: Props) {
           <div className="pf-prose">
             <Block title="Problem" items={cs.problem} />
             <Block title="What I built" items={cs.built} />
+            {cs.screenshots && (
+              <section className="pf-block pf-product-screens" aria-labelledby="product-screens-h">
+                <h2 id="product-screens-h" className="au-sep">Real product screens</h2>
+                <p>Actual interfaces captured with sample data. No real patient information is shown.</p>
+                <div className="pf-screen-gallery">
+                  {cs.screenshots.map((screen) => (
+                    <figure key={screen.src} className={screen.width > screen.height ? "pf-screen-wide" : "pf-screen-phone"}>
+                      <a href={screen.src} target="_blank" rel="noopener" aria-label={`Open full image: ${screen.caption}`}>
+                        <img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} loading="lazy" decoding="async" />
+                      </a>
+                      <figcaption>{screen.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            )}
             <Block title="Technical decisions" items={cs.decisions} />
             <Block title="Results" items={cs.results} />
             {p.demoNote && <p className="pf-note">{p.demoNote}</p>}

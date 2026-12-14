@@ -4,7 +4,7 @@ import { liveUrl, type Project } from "@/data/projects";
 
 export function Mockup({ p, eager = false, sizes = "(min-width: 1180px) 360px, (min-width: 760px) 45vw, 92vw" }: { p: Project; eager?: boolean; sizes?: string }) {
   if (p.image) return (
-    <img className="pf-project-image" src={p.image.src} width={p.image.width} height={p.image.height} alt={p.image.alt}
+    <img className="pf-project-image" src={p.image.src} srcSet={p.image.srcSet} sizes={p.image.srcSet ? sizes : undefined} width={p.image.width} height={p.image.height} alt={p.image.alt}
       loading={eager ? "eager" : "lazy"} decoding="async" {...(eager ? { fetchPriority: "high" as const } : {})} />
   );
   if (!p.mockup) return null;

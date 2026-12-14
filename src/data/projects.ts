@@ -10,6 +10,7 @@ export type CaseStudy = {
   built: string[];
   decisions: string[];
   results: string[];
+  screenshots?: { src: string; width: number; height: number; alt: string; caption: string }[];
 };
 
 export type Project = {
@@ -21,6 +22,7 @@ export type Project = {
   stack: string[];
   repo: string;
   additionalRepos?: { label: string; url: string }[];
+  additionalLinks?: { label: string; url: string }[];
   live?: string;
   /** Label for the live link (default "Live demo"). */
   liveLabel?: string;
@@ -45,7 +47,7 @@ export type Project = {
   homeOrder?: number;
   status?: string;
   /** Real screenshot, diagram or cover used when no laptop mockup exists. */
-  image?: { src: string; width: number; height: number; alt: string };
+  image?: { src: string; srcSet?: string; width: number; height: number; alt: string };
 };
 
 const gh = "https://github.com/Ahmed-Aladdin-Khidr";
@@ -105,7 +107,7 @@ export const projects: Project[] = [
   },
   {
     slug: "aladdin-secure",
-    homeOrder: 1,
+    homeOrder: 2,
     main: true,
     mockup: "aladdin-secure",
     campaign: "wp-secure",
@@ -199,10 +201,66 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "bookwell-clinic-platform",
+    name: "Bookwell",
+    status: "Free early access",
+    type: "Clinic-management platform",
+    homeOrder: 1,
+    main: true,
+    featured: true,
+    campaign: "bookwell-platform",
+    live: "https://bookwell.aladdinpop.com/",
+    liveLabel: "Explore Bookwell",
+    additionalLinks: [
+      { label: "Open web app / PWA", url: "https://app.bookwell.aladdinpop.com/app/" },
+      { label: "Get the Android APK", url: "https://github.com/Ahmed-Aladdin-Khidr/bookwell-app/releases/tag/app-0.1.0-5780a028f750" },
+    ],
+    idea: "Help clinic teams and patients spend less time coordinating appointments and wondering when their visit will start.",
+    blurb: "A clinic-management platform with a React web app, native Flutter client, shared Workers/D1 API and editable WordPress marketing. English/Arabic, private clinic teams, appointments and live queues.",
+    stack: ["React", "Flutter", "Riverpod", "Node.js-compatible API", "Cloudflare D1", "OpenAPI"],
+    repo: `${gh}/bookwell-api`,
+    additionalRepos: [
+      { label: "WordPress marketing", url: `${gh}/bookwell` },
+      { label: "React app", url: `${gh}/bookwell-web` },
+      { label: "Flutter app", url: `${gh}/bookwell-app` },
+      { label: "API contract and clients", url: `${gh}/bookwell-sdk` },
+    ],
+    image: { src: "/project-images/bookwell-clinic-platform-1200.webp", srcSet: "/project-images/bookwell-clinic-platform-600.webp 600w, /project-images/bookwell-clinic-platform-1200.webp 1200w", width: 1200, height: 750, alt: "Actual Bookwell web clinic desk and native Android patient queue, shown with sample data" },
+    ogImage: "/og/bookwell-clinic-platform.jpg",
+    demoNote: "Free early access for real clinic workspaces, separate from the fictional Bright Smile WordPress studio. Screenshots use sample data. Public iPhone access uses the installable web app; native iOS remains a development build.",
+    caseStudy: {
+      summary: "A calm clinic workflow across web and mobile, built around one versioned API, private clinic workspaces and a separate editable marketing site.",
+      seoTitle: "Bookwell clinic platform — React, Flutter and API project",
+      seoDescription: "Bookwell by Ahmed Aladdin: an English/Arabic clinic-management platform with React, Flutter and Workers/D1. Appointments, reception check-in and private queues for Egypt, Saudi Arabia and worldwide.",
+      year: "2026",
+      problem: ["Patients need a clearer visit timeline, while clinic staff need appointments, arrival confirmation and the waiting queue in one place without exposing another clinic’s records."],
+      built: [
+        "Separate React and Flutter implementations using generated clients from a shared OpenAPI contract, with Firebase Google and email/password authentication.",
+        "Clinic setup, staff roles, availability, patient booking, arrival and reception queue workflows with server-side tenancy checks.",
+        "Scheduled WebRTC consultation and notification implementations, with English/Arabic interfaces and right-to-left layouts.",
+        "Editable WordPress marketing, a public signed Android APK and an installable web app for free iPhone access. Website download details refresh from validated release metadata.",
+      ],
+      decisions: [
+        "Keep WordPress marketing, React application, Flutter client and backend responsibilities separate, with focused feature PRs.",
+        "Verify clinic membership and current identity on the server; keep private app screens out of search indexes and optional app analytics off until consent.",
+        "Prioritize phone layouts, clear status and explicit notification choices. Keep real clinic records separate from the old fictional booking demo.",
+      ],
+      results: [
+        "The deployed clinic workflow and scheduled video passed scoped production acceptance with two real identities and synthetic clinic data; the test clinics were cleaned afterward.",
+        "The separate web/API domains are deployed. Android native sign-in, sign-out and permission-denial journeys passed; iPhone PWA installation was verified. Production web push delivery and opt-out cleanup passed; full native OS notification-tap testing remains deferred.",
+        "The public Android APK was independently checked against its signing certificate, package, version and published checksum. English/Arabic website download links passed on mobile and desktop. Marketing passed 36 CI Lighthouse runs: minimum performance 98 mobile and 100 desktop, with accessibility, best practices and SEO scores of 100. These are lab results, not visitor field measurements.",
+      ],
+      screenshots: [
+        { src: "/product/bookwell/web-queue-en-1440.webp", width: 1440, height: 957, alt: "Bookwell web clinic desk showing sample queue counts, a checked-in patient and consultation controls", caption: "React web clinic desk · sample data" },
+        { src: "/product/bookwell/bookwell-marketing-patient-en-720.webp", width: 720, height: 1600, alt: "Real native Android app showing a patient's own queue position and anonymous clinic counts", caption: "Native Flutter patient view · sample data" },
+        { src: "/product/bookwell/bookwell-marketing-staff-ar-720.webp", width: 720, height: 1600, alt: "Real native Android clinic desk in Arabic with a right-to-left layout", caption: "Arabic and RTL · native Flutter clinic desk" },
+      ],
+    },
+  },
+  {
     slug: "bookwell",
     status: "Fictional studio demo",
-    homeOrder: 2,
-    main: true,
+    main: false,
     mockup: "bookwell",
     campaign: "booking",
     idea: "Clinics and studios pay once for theme + booking plugin instead of a monthly booking-SaaS fee.",

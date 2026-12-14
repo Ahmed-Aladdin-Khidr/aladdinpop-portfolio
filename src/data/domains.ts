@@ -21,7 +21,7 @@ export const domains: Domain[] = [
     introduction: "Make it easier for people to find a service, request an appointment and use the software around a practice. The starting point is the clinic's actual workflow, who uses it and where its data should live.",
     capabilities: ["Clinic websites with clear services and appointment journeys.", "Scheduling, staff and administration workflows.", "Patient and visit interfaces, with access and data handling scoped to the practice.", "Flutter mobile or desktop experiences, including local-first tools where appropriate."],
     background: "My production background includes healthcare learning applications. The clinic examples here are my own projects, with their scope and status shown in each case study.",
-    projectSlugs: ["dentmaster", "bookwell"],
+    projectSlugs: ["bookwell-clinic-platform", "dentmaster", "bookwell"],
     enquiry: "Tell me about your practice, the workflow you want to improve and the web, mobile or desktop platforms you need. Please leave patient information and credentials out of the enquiry.",
   },
   {
