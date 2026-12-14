@@ -28,6 +28,7 @@ export const servicePages: ServicePage[] = [
       { title: "How do AI tools fit the work?", text: "I use AI tools to help draft code and explore implementation options. I review the changes and check important user journeys before release. Any visitor-facing AI feature needs its own agreed scope, data handling and tests." },
     ],
     proof: [
+      { slug: "bookwell-clinic-platform", label: "Bookwell Platform", note: "Released clinic-management platform with separate editable Arabic/English WordPress marketing, native Flutter and React apps, and verified public download links." },
       { slug: "speed-security-toolkit", label: "Speed & Security Toolkit", note: "Personal project showing measured WordPress performance and security work; its recorded results belong to that project, not a promise for your site." },
       { slug: "aladdin-contact", label: "Aladdin Contact", note: "Personal shared contact service showing enquiry storage and email notification behavior. Integration depends on the site's agreed needs." },
     ],
@@ -65,7 +66,7 @@ export const servicePages: ServicePage[] = [
     work: ["Define the workflow, data model, roles and acceptance criteria before implementation.", "Build the required hooks, REST endpoints and admin screens with input validation and permission checks.", "Test important logic and user flows, document setup and consider updates and compatibility before release."],
     outcomes: "The deliverable is the agreed plugin code, setup instructions and a record of validation. Integrations, migration and ongoing maintenance are scoped around the actual site rather than assumed.",
     project: "bookwell",
-    projectName: "BookWell booking plugin case study",
+    projectName: "Bright Smile Studio booking plugin case study",
     details: [{ title: "How does AI-assisted development fit a custom plugin?", text: "AI tools support draft code and implementation choices. I review the plugin logic and check inputs, permissions and important workflows before handover. An AI-powered product feature is a separate requirement to agree and test." }],
     contact: "Describe the workflow, the plugins it must work with and what a successful result would do. A short example is enough to start.",
   },
