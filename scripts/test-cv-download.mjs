@@ -1,9 +1,11 @@
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const vm = require('node:vm');
-const ts = require('typescript');
-const crypto = require('node:crypto');
-const manifest = require('../src/data/cv.json');
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import ts from 'typescript';
+import crypto from 'node:crypto';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const manifest = JSON.parse(fs.readFileSync('src/data/cv.json', 'utf8'));
 const mod = { exports: {} };
 vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/components/Gtm.tsx', 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX }

@@ -45,7 +45,7 @@ References checked 14 December 2026:
 
 ## Verification
 
-`node scripts/test-cv-download.cjs` after `npm run build`: executes the actual
+`node scripts/test-cv-download.mjs` after `npm run build`: executes the actual
 emitted GtmHead script with stubbed browser globals; verifies a single custom
 event per click, matching page-view session/visitor fields, repeated clicks,
 opt-out suppression, release hashes and exported Home/About/footer links.
