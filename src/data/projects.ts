@@ -10,6 +10,7 @@ export type CaseStudy = {
   built: string[];
   decisions: string[];
   results: string[];
+  screenshots?: { src: string; width: number; height: number; alt: string; caption: string }[];
 };
 
 export type Project = {
@@ -45,7 +46,7 @@ export type Project = {
   homeOrder?: number;
   status?: string;
   /** Real screenshot, diagram or cover used when no laptop mockup exists. */
-  image?: { src: string; width: number; height: number; alt: string };
+  image?: { src: string; srcSet?: string; width: number; height: number; alt: string };
 };
 
 const gh = "https://github.com/Ahmed-Aladdin-Khidr";
@@ -216,7 +217,8 @@ export const projects: Project[] = [
       { label: "Flutter app", url: `${gh}/bookwell-app` },
       { label: "API contract and clients", url: `${gh}/bookwell-sdk` },
     ],
-    image: { src: "/project-images/bookwell-clinic-brand.svg", width: 64, height: 64, alt: "Bookwell clinic-platform brand mark; interface screenshots pending release acceptance" },
+    image: { src: "/project-images/bookwell-clinic-platform-1200.webp", srcSet: "/project-images/bookwell-clinic-platform-600.webp 600w, /project-images/bookwell-clinic-platform-1200.webp 1200w", width: 1200, height: 750, alt: "Actual Bookwell web clinic desk and native Android patient queue, shown with sample data" },
+    ogImage: "/og/bookwell-clinic-platform.jpg",
     demoNote: "In development. The core SaaS is not publicly released. This is separate from the fictional Bright Smile WordPress booking studio. No public native iOS download is promised.",
     caseStudy: {
       summary: "A calm clinic workflow across web and mobile, built around one versioned API and private clinic workspaces. Release verification is in progress.",
@@ -237,8 +239,13 @@ export const projects: Project[] = [
       ],
       results: [
         "Real-identity core workflow and scheduled video acceptance have been exercised against isolated state; production persistence remains a release gate.",
-        "The separate web/API domains are deployed, and Android notification settings passed emulator journeys. Final native lifecycle and iPhone installation acceptance remain pending.",
-        "This case study is an unpublished preparation for the MVP launch; final screenshots, public download links and released-status claims require completed release evidence.",
+        "The separate web/API domains are deployed. Android native sign-in, sign-out and permission-denial journeys passed; iPhone PWA installation was verified. Full production and native notification lifecycle acceptance remain release gates.",
+        "Screenshots show the real React and Flutter interfaces with synthetic data. This case study remains held for the MVP launch; public download links and released-status claims require completed release evidence.",
+      ],
+      screenshots: [
+        { src: "/product/bookwell/web-queue-en-1440.webp", width: 1440, height: 957, alt: "Bookwell web clinic desk showing sample queue counts, a checked-in patient and consultation controls", caption: "React web clinic desk · sample data" },
+        { src: "/product/bookwell/bookwell-marketing-patient-en-720.webp", width: 720, height: 1600, alt: "Real native Android app showing a patient's own queue position and anonymous clinic counts", caption: "Native Flutter patient view · sample data" },
+        { src: "/product/bookwell/bookwell-marketing-staff-ar-720.webp", width: 720, height: 1600, alt: "Real native Android clinic desk in Arabic with a right-to-left layout", caption: "Arabic and RTL · native Flutter clinic desk" },
       ],
     },
   },

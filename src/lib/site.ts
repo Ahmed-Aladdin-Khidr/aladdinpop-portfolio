@@ -19,8 +19,9 @@ export const aiTools = ["Claude Code", "Codex", "Cursor", "Copilot", "Gemini"];
 const x = (u: string, c: string) => `${u}?utm_source=portfolio&utm_medium=crosslink&utm_campaign=${c}`;
 /** "More from Aladdin": every public site we own. */
 export const sites = [
+  { name: "Bookwell", note: "Clinic-management platform · case study", href: "/projects/bookwell-clinic-platform/", gem: "emerald" },
   { name: "Aladdin Secure", note: "WordPress security scanner", href: x("https://secure.aladdinpop.com/", "wp-secure"), gem: "emerald" },
-  { name: "BookWell", note: "Booking plugin demo", href: x("https://booking.aladdinpop.com/", "booking"), gem: "gold" },
+  { name: "Bright Smile Studio", note: "Fictional WordPress booking demo", href: x("https://booking.aladdinpop.com/", "booking"), gem: "gold" },
   { name: "Bloom & Root", note: "Small-shop WordPress demo", href: x("https://bloom.aladdinpop.com/", "bloom"), gem: "ruby" },
   { name: "Market Pulse", note: "Live market dashboard", href: x("https://markets.aladdinpop.com/", "market-pulse"), gem: "amber" },
   { name: "aladdin-ui", note: "Shared design system", href: x("https://ui.aladdinpop.com/", "aladdin-ui"), gem: "gold" },
