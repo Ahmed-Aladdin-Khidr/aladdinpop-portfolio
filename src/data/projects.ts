@@ -264,7 +264,7 @@ export const projects: Project[] = [
     mockup: "bookwell",
     campaign: "booking",
     idea: "Clinics and studios pay once for theme + booking plugin instead of a monthly booking-SaaS fee.",
-    name: "BookWell",
+    name: "Bright Smile Studio",
     type: "WordPress theme + plugin",
     blurb:
       "A server-hosted WordPress site for a fictional dental studio: custom block theme, booking plugin, shared hardening and a separate real project enquiry flow. Mobile and desktop checks run before deployment.",
@@ -275,7 +275,7 @@ export const projects: Project[] = [
     ogImage: "/og/bookwell-mockup.jpg",
     caseStudy: {
       summary: "A custom block theme and booking plugin, built from scratch and running on WordPress/PHP/MySQL hosting with tested GitHub deployments.",
-      seoTitle: "Bookwell — WordPress Booking Plugin",
+      seoTitle: "Bright Smile Studio — WordPress Booking Demo",
       seoDescription:
         "Server-hosted WordPress booking demo: custom plugin and block theme, real MySQL concurrency checks, mobile-first contact, SEO and shared security hardening.",
       year: "2026",

@@ -69,7 +69,7 @@ export default function Home() {
             "property-real-estate": { image: "/domain-scenes/property.svg", imageAlt: "Illustration of property content, search and enquiries", imageLabel: "Capability illustration · production experience summarized anonymously", headline: "Property search to enquiry", description: "Property listings and enquiry journeys, backed by WordPress experience." },
             "communities-hiring": { image: "/project-images/social-network.webp", imageAlt: "Owned social network demo architecture", imageLabel: "Owned project · Social Network frontend and API demo", headline: "People, content and roles", description: "Community and hiring projects in React, Node.js and Laravel." },
           };
-          return { slug: domain.slug, name: domain.name, ...scenes[domain.slug], examples: workGroups.find(group => group.href === `/domains/${domain.slug}/`)?.projects.map(project => ({ name: project.name, href: `/projects/${project.slug}/` })) ?? [] };
+          return { slug: domain.slug, name: domain.name, ...scenes[domain.slug], examples: workGroups.find(group => group.href === `/domains/${domain.slug}/`)?.projects.map(project => ({ name: project.slug === "bookwell-clinic-platform" ? "Bookwell Platform" : project.name, href: `/projects/${project.slug}/` })) ?? [] };
         })} />
       </div></section>
 
