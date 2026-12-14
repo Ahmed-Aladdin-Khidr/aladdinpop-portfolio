@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { aiTools, personId, site, social } from "@/lib/site";
 
-const description = "Ahmed Aladdin: WordPress production experience, full-stack web solutions and Flutter mobile and desktop app development, with personal case studies and public code.";
+const description = "Ahmed Aladdin: WordPress, full-stack and Flutter developer. Former Full Stack Engineer at Zimozi (Nov 2023–Dec 2026), previously WordPress Developer at Codzilla.";
 
 export const metadata: Metadata = {
   title: "About",
@@ -18,7 +18,7 @@ const jsonLd = {
   "@type": "ProfilePage",
   primaryImageOfPage: { "@type": "ImageObject", url: `${site.url}${site.ogImage.url}`, width: 460, height: 460 },
   url: `${site.url}/about/`,
-  mainEntity: { "@type": "Person", "@id": personId, name: site.name, jobTitle: site.headline, image: `${site.url}/img/ahmed-460.webp`, sameAs: [site.github, site.linkedin] },
+  mainEntity: { "@type": "Person", "@id": personId, name: site.name, jobTitle: site.headline, description: "Former Full Stack Engineer at Zimozi Solutions Pte. Ltd. (November 2023–December 2026), following an earlier WordPress Developer role at Codzilla (2022–2023).", image: `${site.url}/img/ahmed-460.webp`, sameAs: [site.github, site.linkedin] },
 };
 
 export default function About() {
@@ -39,9 +39,29 @@ export default function About() {
               secure and up to date.
             </p>
             <p>
+              My most recent employment was as a Full Stack Engineer at Zimozi Solutions Pte. Ltd., from November 2023
+              to December 2026, with a main focus on WordPress. Before that, I worked as a WordPress Developer at
+              Codzilla from 2022 to 2023. Both are former roles. I am open to new roles and projects.
+            </p>
+            <p>
               I also build full-stack web solutions and Flutter apps for mobile and desktop. The case studies show the
               implementation and release status of each personal project, separately from my broader development capabilities.
             </p>
+            <section aria-labelledby="career-history">
+              <h2 id="career-history" className="au-sep">Professional experience</h2>
+              <h3>Zimozi Solutions Pte. Ltd. — most recent former role</h3>
+              <p><strong>Full Stack Engineer · November 2023–December 2026</strong></p>
+              <p>
+                Worked remotely with teams in Singapore and India, with a main focus on production WordPress delivery.
+                My work included custom development, integrations, maintenance, performance and security,
+                alongside delivery planning, code reviews and QA.
+              </p>
+              <h3>Codzilla — earlier experience</h3>
+              <p><strong>WordPress Developer · 2022–2023</strong></p>
+              <p>
+                Built property websites, custom learning-management functionality and WordPress themes for small businesses.
+              </p>
+            </section>
             <p>
               I&apos;ve worked on many live production projects. NDA-covered names and private implementation details stay
               confidential. This public portfolio showcases my own projects, products and work I can share.
