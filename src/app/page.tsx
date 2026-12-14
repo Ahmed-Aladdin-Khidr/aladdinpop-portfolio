@@ -14,12 +14,13 @@ export const metadata: Metadata = {
   title: { absolute: `${site.name}: ${site.headline}` },
   description: site.description,
   alternates: { canonical: "/" },
-  ...social("/", `${site.name}: ${site.headline}`, site.description, "/og/brand-v2.jpg", "Ahmed Aladdin, WordPress & full-stack developer"),
+  ...social("/", `${site.name}: ${site.headline}`, site.description, site.ogImage.url, site.ogImage.alt, "website", { width: 460, height: 460 }),
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
+    { "@type": "WebPage", "@id": `${site.url}/#webpage`, url: `${site.url}/`, name: `${site.name}: ${site.headline}`, mainEntity: { "@id": personId }, primaryImageOfPage: { "@type": "ImageObject", url: `${site.url}${site.ogImage.url}`, width: 460, height: 460 } },
     { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: `${site.url}/`, publisher: { "@id": personId } },
     {
       "@type": "Person",

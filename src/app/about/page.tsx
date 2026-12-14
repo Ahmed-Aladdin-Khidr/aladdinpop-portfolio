@@ -10,12 +10,13 @@ export const metadata: Metadata = {
   title: "About",
   description,
   alternates: { canonical: "/about/" },
-  ...social("/about/", `About · ${site.name}`, description, "/og/page-about.jpg", "Ahmed Aladdin", "profile"),
+  ...social("/about/", `About · ${site.name}`, description, site.ogImage.url, site.ogImage.alt, "profile", { width: 460, height: 460 }),
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
+  primaryImageOfPage: { "@type": "ImageObject", url: `${site.url}${site.ogImage.url}`, width: 460, height: 460 },
   url: `${site.url}/about/`,
   mainEntity: { "@type": "Person", "@id": personId, name: site.name, jobTitle: site.headline, image: `${site.url}/img/ahmed-460.webp`, sameAs: [site.github, site.linkedin] },
 };
