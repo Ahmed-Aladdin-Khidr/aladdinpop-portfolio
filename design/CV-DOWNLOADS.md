@@ -9,7 +9,7 @@ once deployed; review the PDF before approving publication.
 
 From the career repository, after updating `cv/cv-master.md` and its changelog:
 
-    python3 tools/cv/prepare-portfolio-cv.py --project projects/portfolio-domains --version YYYY-MM-DD.N
+    python3 tools/cv/prepare-portfolio-cv.py --project projects/portfolio-cv-release --version YYYY-MM-DD.N
 
 This uses the existing md2tex exporter and tectonic, refuses duplicate releases,
 requires exactly one PDF page and readable standard headings. Review content,
@@ -19,29 +19,45 @@ with Ahmed's authorization. Preserve this release's immutable URL for old links.
 
 ## Measurement
 
-The delegated `cv_download` event runs through the existing `window.track` /
-gtag bridge. Parameters: `cv_version`, `cv_placement` (hero/about/footer),
-`file_name`, `file_extension`, `link_url`; existing `ap_sid`, `ap_vid`, `ap_int`
-and internal-traffic defaults are attached by the bridge. No new identity store.
-The download works with JavaScript blocked, tracking disabled or an ad blocker.
-Do not prevent default navigation or wait for Analytics before serving the PDF.
+`CvDownload` records two separate first-party events through the existing
+`window.track` / gtag session bridge:
 
-This counts clicks, not completed file saves or unique people. Repeat clicks
-are repeated events. Direct PDF URLs are unmeasured by page JavaScript.
-GA enhanced `file_download` may also appear; use ONLY `cv_download` for this
-conversion count, never sum the two. Custom events are queued before tag load;
-network delivery remains best effort, including page-close/network failures.
+- `cv_download`: a click/attempt. Repeated clicks while that control is receiving
+  a file are ignored. Modified clicks and unsupported-API paths use the native
+  download link; they cannot produce a verified completion event.
+- `cv_download_complete`: the browser read the full response, its status was200,
+  content type was PDF, and size plus SHA-256 matched the immutable release. The
+  verified bytes are handed to the browser through a blob download. This is full
+  browser receipt, not a confirmed disk save, PDF open or read. Cached receipt is
+  included when all bytes and hash are verified. Repeat completed downloads count
+  again; these are events, not unique people.
 
-In the verified personal GA property, register event-scoped custom dimensions
-`cv_version` and `cv_placement` for breakdown reporting. Setup is authorized and is being verified in the personal account. Existing session tags retain the correlation
-route without creating high-cardinality new custom dimensions. Use event count
-and sessions, source/medium and landing page with an event-name filter exactly
-`cv_download`; use existing tagged-session reporting for individual session
-context. Do not interpret session IDs as a verified person's identity.
+Both events carry cv_version/cv_placement/file_name/file_extension/link_url;
+completion also carries cv_bytes. Existing ap_sid/ap_vid/ap_int/internal defaults
+attach through the same bridge. Existing GA Event dimensions cv_version and
+cv_placement are already saved in the verified personal property. Do not add the
+click and completion counts together, or sum either with enhanced file_download.
+Use completion count for verified delivery and click count for intent, broken
+out by version/session/source/landing page using the local reporter.
 
-References checked 14 December 2026:
+Network interruption, timeout30seconds, partial response, wrong file or hash
+mismatch never record completion. The UI offers the original direct PDF link if
+verification fails. The anchor remains usable without JavaScript or required
+APIs. Direct/fallback/modified/no-JS downloads cannot confirm full receipt and
+are not included in completion counts. JavaScript/analytics blockers or opt-out
+also mean measurement is incomplete; downloads remain functional. Completion
+Analytics exceptions cannot stop the file handoff.
+
+No new identity store, GA permission change, custom session dimension or data
+collection endpoint. Session tags do not identify a verified person. The click
+handler lives in the component: an earlier document-level click listener could
+run before React and count ignored in-flight clicks; browser evidence drove its
+removal. Collection acceptance and standard report ingestion remain separate.
+
+References checked14December2026:
+- https://developer.mozilla.org/en-US/docs/Web/API/Response/arrayBuffer
+- https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest
 - https://developers.google.com/analytics/devguides/collection/ga4/event-parameters
-- https://support.google.com/analytics/answer/9216061
 
 ## Verification
 
@@ -58,3 +74,10 @@ all CV links visible with at least 44px targets and no overflow, and a successfu
 actual PDF download. The initial screenshot attempt failed; foreground viewport
 capture succeeded. Live response headers and Google request/report ingestion
 remain separate post-deployment checks. Local tests do not prove Google ingestion.
+
+Completion extension: tests also exercise the actual response verifier with the
+real CV bytes/Web Crypto, including held response body (headers are insufficient),
+404/206/MIME/length/hash errors, abort and interruption. The saved Chrome queue
+QA verifies the actual UI for delayed receipt, duplicate clicks, corrupt/truncated/
+interrupted requests, direct fallback, opt-out and a throwing Analytics function.
+No external Google traffic is sent by the local failure tests.
