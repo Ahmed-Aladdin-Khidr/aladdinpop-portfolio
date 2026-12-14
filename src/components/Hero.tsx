@@ -1,3 +1,4 @@
+import { CvDownload } from "@/components/CvDownload";
 import Link from "next/link";
 import { mainProjects } from "@/data/projects";
 import { aiTools } from "@/lib/site";
@@ -25,6 +26,7 @@ export function Hero() {
           </p>
           <p className="pf-tagline">Aladdin found the genie; I found AI.</p>
           <p className="pf-cta">
+            <CvDownload placement="hero" className="au-btn au-btn--ghost" />
             <Link className="au-btn" href="/projects/" data-cta="hero projects">
               View projects
             </Link>

@@ -1,0 +1,15 @@
+{
+  "current": "2026-12-14.1",
+  "releases": [
+    {
+      "version": "2026-12-14.1",
+      "href": "/cv/Ahmed-Aladdin-CV-2026-12-14.1.pdf",
+      "filename": "Ahmed-Aladdin-CV-2026-12-14.1.pdf",
+      "source": "cv/cv-master.md",
+      "source_sha256": "d0269f0bbd5a57f51c3b2e60f6c1e9c429b28662ef5eec11adb2b3221105e987",
+      "sha256": "342a17eff00276116c9ae8a5413653708828320e36a72d24e84a1329c3de4266",
+      "bytes": 22181,
+      "pages": 1
+    }
+  ]
+}
