@@ -225,7 +225,7 @@ export const projects: Project[] = [
       { label: "Flutter app", url: `${gh}/bookwell-app` },
       { label: "API contract and clients", url: `${gh}/bookwell-sdk` },
     ],
-    image: { src: "/project-images/bookwell-clinic-platform-1200.webp", srcSet: "/project-images/bookwell-clinic-platform-600.webp 600w, /project-images/bookwell-clinic-platform-1200.webp 1200w", width: 1200, height: 750, alt: "Actual Bookwell web clinic desk and native Android patient queue, shown with sample data" },
+    image: { src: "/project-images/bookwell-clinic-platform-devices-1200.webp", srcSet: "/project-images/bookwell-clinic-platform-devices-600.webp 600w, /project-images/bookwell-clinic-platform-devices-1200.webp 1200w", width: 1200, height: 750, alt: "Bookwell web clinic workspace on a laptop and native Android patient queue on a phone, shown with sample data" },
     ogImage: "/og/bookwell-clinic-platform.jpg",
     demoNote: "Free early access for real clinic workspaces, separate from the fictional Bright Smile WordPress studio. Screenshots use sample data. Public iPhone access uses the installable web app; native iOS remains a development build.",
     caseStudy: {
