@@ -14,6 +14,8 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck:functions
       - run: npm run build
+      - name: Verify versioned CV links and session events
+        run: node scripts/test-cv-download.cjs
       - name: Guardrails (banned wording in built site)
         run: npm run guardrails
       - name: Lighthouse budget

@@ -1,3 +1,4 @@
+import { CvDownload } from "@/components/CvDownload";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -76,6 +77,7 @@ export default function About() {
               labeled, and recorded results belong to the project where they were measured.
             </p>
             <p className="pf-cta">
+              <CvDownload placement="about" className="au-btn au-btn--ghost is-light" />
               <a className="au-btn" href={site.linkedin} data-cta="about linkedin">LinkedIn</a>
               <a className="au-btn au-btn--ghost is-light" href={site.github} data-cta="about github">GitHub</a>
               <Link className="au-btn au-btn--ghost is-light" href="/contact/" data-cta="about contact">Contact</Link>

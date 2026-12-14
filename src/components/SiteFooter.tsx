@@ -1,3 +1,4 @@
+import { CvDownload } from "@/components/CvDownload";
 import Link from "next/link";
 import { site, sites } from "@/lib/site";
 
@@ -34,6 +35,7 @@ export function SiteFooter() {
           <div>
             <h2>Elsewhere</h2>
             <ul className="au-more">
+              <li><CvDownload placement="footer" /></li>
               <li><a href={site.linkedin} data-cta="footer linkedin">LinkedIn</a></li>
               <li><a href={site.github} data-cta="footer github">GitHub</a></li>
               <li><a href={site.repo}>This site&apos;s code</a></li>
