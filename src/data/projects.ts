@@ -22,6 +22,7 @@ export type Project = {
   stack: string[];
   repo: string;
   additionalRepos?: { label: string; url: string }[];
+  additionalLinks?: { label: string; url: string }[];
   live?: string;
   /** Label for the live link (default "Live demo"). */
   liveLabel?: string;
@@ -106,7 +107,7 @@ export const projects: Project[] = [
   },
   {
     slug: "aladdin-secure",
-    homeOrder: 1,
+    homeOrder: 2,
     main: true,
     mockup: "aladdin-secure",
     campaign: "wp-secure",
@@ -202,35 +203,42 @@ export const projects: Project[] = [
   {
     slug: "bookwell-clinic-platform",
     name: "Bookwell",
-    status: "In development",
+    status: "Free early access",
     type: "Clinic-management platform",
-    homeOrder: 2,
+    homeOrder: 1,
     main: true,
     featured: true,
     campaign: "bookwell-platform",
+    live: "https://bookwell.aladdinpop.com/",
+    liveLabel: "Explore Bookwell",
+    additionalLinks: [
+      { label: "Open web app / PWA", url: "https://app.bookwell.aladdinpop.com/app/" },
+      { label: "Get the Android APK", url: "https://github.com/Ahmed-Aladdin-Khidr/bookwell-app/releases/tag/app-0.1.0-5780a028f750" },
+    ],
     idea: "Help clinic teams and patients spend less time coordinating appointments and wondering when their visit will start.",
-    blurb: "A separate clinic platform with a React web app, native Flutter client and shared Workers/D1 API. Core journeys are implemented; production release and installation acceptance are still in progress.",
+    blurb: "A clinic-management platform with a React web app, native Flutter client, shared Workers/D1 API and editable WordPress marketing. English/Arabic, private clinic teams, appointments and live queues.",
     stack: ["React", "Flutter", "Riverpod", "Node.js-compatible API", "Cloudflare D1", "OpenAPI"],
     repo: `${gh}/bookwell-api`,
     additionalRepos: [
+      { label: "WordPress marketing", url: `${gh}/bookwell` },
       { label: "React app", url: `${gh}/bookwell-web` },
       { label: "Flutter app", url: `${gh}/bookwell-app` },
       { label: "API contract and clients", url: `${gh}/bookwell-sdk` },
     ],
     image: { src: "/project-images/bookwell-clinic-platform-1200.webp", srcSet: "/project-images/bookwell-clinic-platform-600.webp 600w, /project-images/bookwell-clinic-platform-1200.webp 1200w", width: 1200, height: 750, alt: "Actual Bookwell web clinic desk and native Android patient queue, shown with sample data" },
     ogImage: "/og/bookwell-clinic-platform.jpg",
-    demoNote: "In development. The core SaaS is not publicly released. This is separate from the fictional Bright Smile WordPress booking studio. No public native iOS download is promised.",
+    demoNote: "Free early access for real clinic workspaces, separate from the fictional Bright Smile WordPress studio. Screenshots use sample data. Public iPhone access uses the installable web app; native iOS remains a development build.",
     caseStudy: {
-      summary: "A calm clinic workflow across web and mobile, built around one versioned API and private clinic workspaces. Release verification is in progress.",
+      summary: "A calm clinic workflow across web and mobile, built around one versioned API, private clinic workspaces and a separate editable marketing site.",
       seoTitle: "Bookwell clinic platform — React, Flutter and API project",
-      seoDescription: "Bookwell clinic-management project in development: separate React and Flutter clients, a versioned Workers/D1 API, private clinic roles, appointments and live queues.",
+      seoDescription: "Bookwell by Ahmed Aladdin: an English/Arabic clinic-management platform with React, Flutter and Workers/D1. Appointments, reception check-in and private queues for Egypt, Saudi Arabia and worldwide.",
       year: "2026",
       problem: ["Patients need a clearer visit timeline, while clinic staff need appointments, arrival confirmation and the waiting queue in one place without exposing another clinic’s records."],
       built: [
         "Separate React and Flutter implementations using generated clients from a shared OpenAPI contract, with Firebase Google and email/password authentication.",
         "Clinic setup, staff roles, availability, patient booking, arrival and reception queue workflows with server-side tenancy checks.",
         "Scheduled WebRTC consultation and notification implementations, with English/Arabic interfaces and right-to-left layouts.",
-        "Separate WordPress marketing preparation and signed Android/PWA release tooling; public distribution is still gated.",
+        "Editable WordPress marketing, a public signed Android APK and an installable web app for free iPhone access. Website download details refresh from validated release metadata.",
       ],
       decisions: [
         "Keep WordPress marketing, React application, Flutter client and backend responsibilities separate, with focused feature PRs.",
@@ -238,9 +246,9 @@ export const projects: Project[] = [
         "Prioritize phone layouts, clear status and explicit notification choices. Keep real clinic records separate from the old fictional booking demo.",
       ],
       results: [
-        "Real-identity core workflow and scheduled video acceptance have been exercised against isolated state; production persistence remains a release gate.",
-        "The separate web/API domains are deployed. Android native sign-in, sign-out and permission-denial journeys passed; iPhone PWA installation was verified. Full production and native notification lifecycle acceptance remain release gates.",
-        "Screenshots show the real React and Flutter interfaces with synthetic data. This case study remains held for the MVP launch; public download links and released-status claims require completed release evidence.",
+        "The deployed clinic workflow and scheduled video passed scoped production acceptance with two real identities and synthetic clinic data; the test clinics were cleaned afterward.",
+        "The separate web/API domains are deployed. Android native sign-in, sign-out and permission-denial journeys passed; iPhone PWA installation was verified. Production web push delivery and opt-out cleanup passed; full native OS notification-tap testing remains deferred.",
+        "The public Android APK was independently checked against its signing certificate, package, version and published checksum. English/Arabic website download links passed on mobile and desktop. Marketing passed 36 CI Lighthouse runs: minimum performance 98 mobile and 100 desktop, with accessibility, best practices and SEO scores of 100. These are lab results, not visitor field measurements.",
       ],
       screenshots: [
         { src: "/product/bookwell/web-queue-en-1440.webp", width: 1440, height: 957, alt: "Bookwell web clinic desk showing sample queue counts, a checked-in patient and consultation controls", caption: "React web clinic desk · sample data" },

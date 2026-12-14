@@ -3,7 +3,8 @@ import { mainProjects } from "@/data/projects";
 import { aiTools } from "@/lib/site";
 
 const gems = ["emerald", "ruby", "amber", "gold", "emerald"];
-const summoned = mainProjects.slice(0, 3);
+const bookwell = mainProjects.find(project => project.slug === "bookwell-clinic-platform");
+const summoned = [bookwell, mainProjects.find(project => project.slug === "aladdin-secure"), mainProjects.find(project => project.slug === "speed-security-toolkit")].filter((project): project is (typeof mainProjects)[number] => Boolean(project));
 
 export function Hero() {
   return (
@@ -82,13 +83,14 @@ export function Hero() {
             <Link
               key={p.slug}
               href={`/projects/${p.slug}/`}
-              className={`au-card pf-summon s${i + 1}`}
+              className={`au-card pf-summon s${i + 1}${p === bookwell ? " is-featured" : ""}`}
+              aria-label={p === bookwell ? "Bookwell — featured clinic-management platform" : p.name}
               data-m="summon"
               data-cta={`hero card ${p.slug}`}
               style={{ ["--d" as string]: `${600 + i * 250}ms`, ["--i" as string]: i }}
             >
               <img src={p.image?.src ?? `/mockups/${p.mockup}-320.webp`} width={160} height={100} alt="" loading="lazy" decoding="async" />
-              <span>{p.name}</span>
+              <span>{p.name}{p === bookwell && <small aria-hidden="true">✦</small>}</span>
             </Link>
           ))}
           </div>

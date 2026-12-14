@@ -113,6 +113,9 @@ export default async function CaseStudyPage({ params }: Props) {
                 <a key={repo.url} className="pf-link" href={repo.url}>{repo.label}</a>
               ))}
             </p>
+            {p.additionalLinks && <p className="pf-cta" aria-label="Use this platform">
+              {p.additionalLinks.map(link => <a key={link.url} className="au-btn au-btn--ghost" href={link.url}>{link.label}</a>)}
+            </p>}
           </div>
           <div className="pf-case-shot">
             {p.mockup || p.image ? <Mockup p={p} eager sizes="(min-width: 900px) 540px, 92vw" /> : <div className="pf-code-shot"><Icon id="code" size={80} /></div>}
