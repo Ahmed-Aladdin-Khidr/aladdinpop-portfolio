@@ -27,12 +27,11 @@ export function DomainShowcase({ slides }: { slides: DomainSlide[] }) {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [reduced, setReduced] = useState(false);
-  const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [documentVisible, setDocumentVisible] = useState(true);
   const [announcement, setAnnouncement] = useState("");
-  const canRotate = ready && playing && !reduced && !hovered && !focused && visible && documentVisible;
+  const canRotate = ready && playing && !reduced && !focused && visible && documentVisible;
 
   useEffect(() => {
     setReady(true);
@@ -44,7 +43,12 @@ export function DomainShowcase({ slides }: { slides: DomainSlide[] }) {
     document.addEventListener("visibilitychange", updateVisibility);
     const observer = new IntersectionObserver(entries => setVisible(entries.some(entry => entry.isIntersecting)), { threshold: 0.2 });
     if (region.current) observer.observe(region.current);
-    return () => { observer.disconnect(); motion.removeEventListener("change", updateMotion); document.removeEventListener("visibilitychange", updateVisibility); };
+    const header = document.querySelector(".au-header");
+    const updateHeader = () => region.current?.style.setProperty("--pf-header-height", `${header?.getBoundingClientRect().height ?? 64}px`);
+    const headerObserver = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateHeader) : null;
+    if (header) headerObserver?.observe(header);
+    updateHeader();
+    return () => { observer.disconnect(); headerObserver?.disconnect(); motion.removeEventListener("change", updateMotion); document.removeEventListener("visibilitychange", updateVisibility); };
   }, []);
 
   const go = useCallback((index: number, manual = false) => {
@@ -65,8 +69,7 @@ export function DomainShowcase({ slides }: { slides: DomainSlide[] }) {
     if (rail && button && rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: Math.max(0, button.offsetLeft - (rail.clientWidth - button.clientWidth) / 2), behavior: reduced ? "instant" : "smooth" });
   }, [active, reduced]);
 
-  return <div ref={region} className={`pf-domain-showcase${ready ? " is-enhanced" : ""}${canRotate ? " is-rotating" : ""}`} role="region" aria-roledescription="carousel" aria-label="Work by domain"
-    onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
+  return <div id="domains" ref={region} className={`pf-domain-showcase${ready ? " is-enhanced" : ""}${visible ? " is-in-view" : ""}${canRotate ? " is-rotating" : ""}`} role="region" aria-roledescription="carousel" aria-label="Work by domain"
     onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}>
     <div className="pf-domain-classification">
       <div className="pf-domain-classification-head"><span>Work fields</span><Link href="/domains/">All domains <span aria-hidden="true">↗</span></Link></div>
@@ -100,7 +103,7 @@ export function DomainShowcase({ slides }: { slides: DomainSlide[] }) {
     <div className="pf-domain-controls" role="group" aria-label="Showcase playback">
       <div className="pf-domain-control-buttons">
         <button className="pf-domain-control" type="button" disabled={!ready} aria-label="Previous domain" title="Previous domain" onClick={() => go(active - 1, true)}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m14 5-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
-        <button className="pf-domain-control pf-domain-play" type="button" onClick={() => setPlaying(value => !value)} disabled={!ready || reduced} aria-label={reduced ? "Rotation off" : playing ? "Pause rotation" : "Play rotation"} title={reduced ? "Reduced motion: rotation off" : playing ? "Pause rotation" : "Play rotation"}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{playing && !reduced ? <><rect x="7" y="5" width="3" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="3" height="14" rx="1" fill="currentColor"/></> : <path d="m8 4 12 8-12 8Z" fill="currentColor"/>}</svg></button>
+        <button className="pf-domain-control pf-domain-play" type="button" onClick={() => { setPlaying(value => !value); setFocused(false); }} disabled={!ready || reduced} aria-label={reduced ? "Rotation off" : playing ? "Pause rotation" : "Play rotation"} title={reduced ? "Reduced motion: rotation off" : playing ? "Pause rotation" : "Play rotation"}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{playing && !reduced ? <><rect x="7" y="5" width="3" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="3" height="14" rx="1" fill="currentColor"/></> : <path d="m8 4 12 8-12 8Z" fill="currentColor"/>}</svg></button>
         <button className="pf-domain-control" type="button" disabled={!ready} aria-label="Next domain" title="Next domain" onClick={() => go(active + 1, true)}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m10 5 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
       </div>
       <span className="pf-domain-position">{String(active + 1).padStart(2, "0")} <span>/ {String(slides.length).padStart(2, "0")}</span></span>
