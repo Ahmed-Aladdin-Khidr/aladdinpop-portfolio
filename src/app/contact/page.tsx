@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description,
   alternates: { canonical: "/contact/" },
-  ...social("/contact/", `Contact · ${site.name}`, description, "/og/page-contact.jpg", "Contact Ahmed Aladdin"),
+  ...social("/contact/", `Contact · ${site.name}`, description, site.ogImage.url, site.ogImage.alt, "website", { width: 460, height: 460 }),
 };
 
 export default function ContactPage() {
