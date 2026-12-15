@@ -25,7 +25,8 @@ const jsonLd = {
     {
       "@type": "Person",
       "@id": personId,
-      name: site.name,
+      name: site.fullName,
+      alternateName: site.name,
       jobTitle: site.headline,
       url: `${site.url}/`,
       image: `${site.url}/img/ahmed-460.webp`,

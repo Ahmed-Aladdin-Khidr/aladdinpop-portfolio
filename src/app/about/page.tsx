@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { aiTools, personId, site, social } from "@/lib/site";
 
-const description = "Ahmed Aladdin: WordPress, full-stack and Flutter developer. Former Full Stack Engineer at Zimozi (Nov 2023–Dec 2026), previously WordPress Developer at Codzilla.";
+const description = "Ahmed Aladdin Khidr: WordPress, full-stack and Flutter developer. Former Full Stack Engineer at Zimozi (Nov 2023–Dec 2026), previously WordPress Developer at Codzilla.";
 
 export const metadata: Metadata = {
   title: "About",
@@ -19,14 +19,14 @@ const jsonLd = {
   "@type": "ProfilePage",
   primaryImageOfPage: { "@type": "ImageObject", url: `${site.url}${site.ogImage.url}`, width: 460, height: 460 },
   url: `${site.url}/about/`,
-  mainEntity: { "@type": "Person", "@id": personId, name: site.name, jobTitle: site.headline, description: "Former Full Stack Engineer at Zimozi Solutions Pte. Ltd. (November 2023–December 2026), following an earlier WordPress Developer role at Codzilla (2022–2023).", image: `${site.url}/img/ahmed-460.webp`, sameAs: [site.github, site.linkedin] },
+  mainEntity: { "@type": "Person", "@id": personId, name: site.fullName, alternateName: site.name, jobTitle: site.headline, description: "Former Full Stack Engineer at Zimozi Solutions Pte. Ltd. (November 2023–December 2026), following an earlier WordPress Developer role at Codzilla (2022–2023).", image: `${site.url}/img/ahmed-460.webp`, sameAs: [site.github, site.linkedin] },
 };
 
 export default function About() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <PageHero kicker="About" title={<>About <span className="au-gt">Ahmed Aladdin</span></>} />
+      <PageHero kicker="About" title={<>About <span className="au-gt">Ahmed Aladdin Khidr</span></>} />
       <section className="au-sec" aria-label="About Ahmed">
         <div className="au-wrap pf-about pf-about--light">
           <figure className="au-portrait">
@@ -35,18 +35,17 @@ export default function About() {
           <div className="pf-prose">
             <h2 className="au-sep">Hi, I&apos;m Ahmed</h2>
             <p>
-              I&apos;m a WordPress, full-stack and Flutter developer. My strongest production experience is WordPress: custom themes and
-              plugins, WooCommerce stores, multisite and WPML setups, and the slow, careful part that keeps live sites fast,
-              secure and up to date.
+              Ahmed Aladdin Khidr, also known professionally as Ahmed Aladdin, is an Egypt-based WordPress and full-stack developer.
+              He builds and improves business websites, WooCommerce stores, custom themes and plugins, and web integrations.
+              His broader capabilities include full-stack web development and Flutter applications. His portfolio at aladdinpop.com
+              brings together his professional background, owned projects and public technical work.
             </p>
             <p>
-              My most recent employment was as a Full Stack Engineer at Zimozi Solutions Pte. Ltd., from November 2023
-              to December 2026, with a main focus on WordPress. Before that, I worked as a WordPress Developer at
-              Codzilla from 2022 to 2023. Both are former roles. I am open to new roles and projects.
-            </p>
-            <p>
-              I also build full-stack web solutions and Flutter apps for mobile and desktop. The case studies show the
-              implementation and release status of each personal project, separately from my broader development capabilities.
+              My production background is strongest in WordPress engineering, including custom development and integrations.
+              I previously worked as a Full Stack Engineer at Zimozi Solutions Pte. Ltd. from November 2023 to December 2026,
+              following an earlier WordPress Developer role at Codzilla. Both are former roles. Some production work is confidential, so I share general
+              responsibilities alongside my own projects and public code. Each public project explains its purpose, my contribution
+              and its current status.
             </p>
             <section aria-labelledby="career-history">
               <h2 id="career-history" className="au-sep">Professional experience</h2>
@@ -75,6 +74,11 @@ export default function About() {
             <p>
               The case studies link to public source code and to a live site where one is available. Work in progress is
               labeled, and recorded results belong to the project where they were measured.
+            </p>
+            <p>
+              Need a business website, a WooCommerce store, or custom WordPress functionality? I can help you build a site
+              you can manage, connect it to your workflow, or improve an existing implementation. Explore my work, then send
+              your website link, the problem you need solved and your target timeline through my <Link href="/contact/">contact page</Link>.
             </p>
             <p className="pf-cta">
               <CvDownload placement="about" className="au-btn au-btn--ghost is-light" />

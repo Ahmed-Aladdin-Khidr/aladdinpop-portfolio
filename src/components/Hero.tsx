@@ -16,7 +16,7 @@ export function Hero() {
       <div className="au-tent-bottom" aria-hidden="true" />
       <div className="au-wrap pf-hero-grid">
         <div className="pf-hero-text">
-          <span className="au-kicker">✦ Ahmed Aladdin</span>
+          <span className="au-kicker">✦ Ahmed Aladdin Khidr</span>
           <h1 id="hero-h">
             WordPress, <span className="au-gt">full-stack & Flutter developer</span>
           </h1>

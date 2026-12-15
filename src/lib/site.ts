@@ -1,9 +1,10 @@
 export const site = {
   name: "Ahmed Aladdin",
+  fullName: "Ahmed Aladdin Khidr",
   headline: "WordPress, Full-Stack & Flutter Developer",
   url: "https://aladdinpop.com",
   description:
-    "WordPress websites, custom plugins, full-stack web and Flutter apps. Work with Ahmed Aladdin remotely from Egypt. Explore owned projects and domain experience.",
+    "Ahmed Aladdin Khidr: Egypt-based WordPress and full-stack developer. Business websites, WooCommerce, custom themes, plugins and integrations, plus Flutter applications.",
   github: "https://github.com/Ahmed-Aladdin-Khidr",
   linkedin: "https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab",
   repo: "https://github.com/Ahmed-Aladdin-Khidr/aladdinpop-portfolio",
