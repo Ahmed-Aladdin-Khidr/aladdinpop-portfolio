@@ -17,7 +17,8 @@ function utm(): Record<string, string> {
   return out;
 }
 
-export function ContactForm() {
+export function ContactForm({locale="en"}: {locale?:"en"|"ar"}) {
+  const ar=locale==="ar";
   const [st, setSt] = useState<State>({ kind: "idle", msg: "" });
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -33,7 +34,7 @@ export function ContactForm() {
       page: location.pathname,
       ...utm(),
     };
-    setSt({ kind: "sending", msg: "Sending…" });
+    setSt({ kind: "sending", msg: ar?"جارٍ الإرسال…":"Sending…" });
     try {
       const r = await fetch(site.contactEndpoint, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string; id?: string };
@@ -45,33 +46,33 @@ export function ContactForm() {
       const b = form.querySelector("button")?.getBoundingClientRect();
       if (b && w.auBurst) w.auBurst(b.left + b.width / 2, b.top + b.height / 2, 14, 50);
       form.reset();
-      setSt({ kind: "ok", msg: "Thanks, your message was received. I will reply by e-mail soon." });
+      setSt({ kind: "ok", msg: ar?"شكرًا، تم استلام رسالتك. سأرد عبر البريد الإلكتروني.":"Thanks, your message was received. I will reply by e-mail soon." });
     } catch (err) {
-      setSt({ kind: "err", msg: err instanceof Error ? err.message : "Something went wrong. Please try again." });
+      setSt({ kind: "err", msg: ar?"تعذر إرسال الرسالة. حاول مجددًا.":err instanceof Error ? err.message : "Something went wrong. Please try again." });
     }
   }
 
   return (
     <form className="au-form" onSubmit={onSubmit} noValidate={false}>
       <div className="au-field">
-        <label htmlFor="cf-name">Name</label>
+        <label htmlFor="cf-name">{ar?"الاسم":"Name"}</label>
         <input id="cf-name" name="name" autoComplete="name" required maxLength={120} />
       </div>
       <div className="au-field">
-        <label htmlFor="cf-email">E-mail</label>
+        <label htmlFor="cf-email">{ar?"البريد الإلكتروني":"E-mail"}</label>
         <input id="cf-email" name="email" type="email" autoComplete="email" required maxLength={200} />
       </div>
       <div className="au-field">
-        <label htmlFor="cf-message">Message</label>
+        <label htmlFor="cf-message">{ar?"الرسالة":"Message"}</label>
         <textarea id="cf-message" name="message" required minLength={5} maxLength={5000} />
       </div>
       <div className="au-hp" aria-hidden="true">
-        <label htmlFor="cf-website">Website</label>
+        <label htmlFor="cf-website">{ar?"الموقع":"Website"}</label>
         <input id="cf-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      <p className="cf-note">Your message goes to Ahmed only. It is stored to reply to you, never shared.</p>
+      <p className="cf-note">{ar?"تصل الرسالة إلى أحمد، وتُحفظ للرد عليك. لا ترسل بيانات حساسة.":"Your message goes to Ahmed only. It is stored to reply to you, never shared."}</p>
       <button className="au-btn" type="submit" disabled={st.kind === "sending"} data-cta="contact submit">
-        Send the message
+        {ar?"أرسل الرسالة":"Send the message"}
       </button>
       <p className={`au-status${st.kind === "ok" ? " is-ok" : st.kind === "err" ? " is-err" : ""}`} role="status" aria-live="polite">
         {st.msg}

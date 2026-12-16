@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { localePath, englishPath, type Locale } from "@/lib/i18n/routing";
 import { domainNavigation } from "@/data/domain-navigation";
 
 const links = [
@@ -15,42 +17,45 @@ function closeMenus(link: HTMLElement) {
   for (let node = link.parentElement; node; node = node.parentElement) if (node instanceof HTMLDetailsElement) node.open = false;
 }
 
-function Nav({ label, path }: { label: string; path: string }) {
+function Nav({ label, path, locale }: { label: string; path: string; locale: Locale }) {
+  const ar = locale === "ar";
+  const names: Record<string,string> = {Projects:"المشاريع",Services:"الخدمات",Blog:"المدونة",About:"نبذة عني",Contact:"تواصل"};
   return (
     <nav className="au-nav" aria-label={label}>
       <details className="pf-domain-menu" onKeyDown={event => { if (event.key === "Escape") { event.currentTarget.open = false; event.currentTarget.querySelector("summary")?.focus(); } }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) event.currentTarget.open = false; }}>
-        <summary className={path.startsWith("/domains/") ? "is-current" : undefined}>Domains</summary>
+        <summary className={path.startsWith("/domains/") ? "is-current" : undefined}>{ar ? "المجالات" : "Domains"}</summary>
         <div className="pf-domain-links">
-          <Link href="/domains/" aria-current={path === "/domains/" ? "page" : undefined} onClick={event => closeMenus(event.currentTarget)}>All domains</Link>
-          {domainNavigation.map(domain => <Link key={domain.slug} href={`/domains/${domain.slug}/`} aria-current={path === `/domains/${domain.slug}/` ? "page" : undefined} onClick={event => closeMenus(event.currentTarget)}>{domain.name}</Link>)}
+          <Link href={localePath("/domains/", locale)} aria-current={path === "/domains/" ? "page" : undefined} onClick={event => closeMenus(event.currentTarget)}>{ar ? "كل المجالات" : "All domains"}</Link>
+          {domainNavigation.map(domain => <Link key={domain.slug} href={localePath(`/domains/${domain.slug}/`,locale)} aria-current={path === `/domains/${domain.slug}/` ? "page" : undefined} onClick={event => closeMenus(event.currentTarget)}>{ar ? domain.nameAr : domain.name}</Link>)}
         </div>
       </details>
       {links.map((l) => (
-        <Link key={l.href} href={l.href} aria-current={path.startsWith(l.match) ? "page" : undefined} onClick={event => closeMenus(event.currentTarget)}>
-          {l.label}
+        <Link key={l.href} href={localePath(l.href,locale)} aria-current={path.startsWith(l.match) ? "page" : undefined} onClick={event => closeMenus(event.currentTarget)}>
+          {ar ? names[l.label] : l.label}
         </Link>
       ))}
     </nav>
   );
 }
 
-export function SiteHeader() {
-  const path = usePathname() || "/";
+export function SiteHeader({locale="en"}: {locale?:Locale}) {
+  const path = englishPath(usePathname() || "/");
   return (
     <header className="au-header">
       <div className="au-wrap au-header-in">
-        <Link className="au-logo" href="/" aria-label="Ahmed Aladdin, home">
+        <Link className="au-logo" href={localePath("/",locale)} aria-label={locale==="ar"?"أحمد علاء الدين، الرئيسية":"Ahmed Aladdin, home"}>
           <img src="/favicon.svg" alt="" width={34} height={34} />
           Ahmed Aladdin
         </Link>
-        <Nav label="Main" path={path} />
+        <Nav label={locale==="ar"?"القائمة الرئيسية":"Main"} path={path} locale={locale} />
+        <LanguageSwitcher locale={locale} placement="header" />
         <details className="au-menu">
-          <summary aria-label="Menu">
+          <summary aria-label={locale==="ar"?"القائمة":"Menu"}>
             <svg width="22" height="22" aria-hidden="true">
               <use href="/aladdin-ui/v1/sprite.svg#menu" />
             </svg>
           </summary>
-          <Nav label="Mobile" path={path} />
+          <Nav label={locale==="ar"?"قائمة الهاتف":"Mobile"} path={path} locale={locale} />
         </details>
       </div>
       <div className="au-carpet-band" aria-hidden="true" />

@@ -1,4 +1,5 @@
 import { CvDownload } from "@/components/CvDownload";
+import {localePath,type Locale} from "@/lib/i18n/routing";
 import Link from "next/link";
 import { mainProjects } from "@/data/projects";
 import { aiTools } from "@/lib/site";
@@ -7,7 +8,8 @@ const gems = ["emerald", "ruby", "amber", "gold", "emerald"];
 const bookwell = mainProjects.find(project => project.slug === "bookwell-clinic-platform");
 const summoned = [bookwell, mainProjects.find(project => project.slug === "aladdin-secure"), mainProjects.find(project => project.slug === "speed-security-toolkit")].filter((project): project is (typeof mainProjects)[number] => Boolean(project));
 
-export function Hero() {
+export function Hero({locale="en"}: {locale?:Locale}) {
+  const ar=locale==="ar";
   return (
     <section className="au-hero pf-hero" aria-labelledby="hero-h">
       <div className="au-stars" />
@@ -16,25 +18,24 @@ export function Hero() {
       <div className="au-tent-bottom" aria-hidden="true" />
       <div className="au-wrap pf-hero-grid">
         <div className="pf-hero-text">
-          <span className="au-kicker">✦ Ahmed Aladdin Khidr</span>
+          <span className="au-kicker">✦ {ar?"أحمد علاء الدين خضر":"Ahmed Aladdin Khidr"}</span>
           <h1 id="hero-h">
-            WordPress, <span className="au-gt">full-stack & Flutter developer</span>
+            {ar?<>مطوّر WordPress، <span className="au-gt">وحلول الويب وتطبيقات Flutter</span></>:<>WordPress, <span className="au-gt">full-stack & Flutter developer</span></>}
           </h1>
           <p className="au-lead">
-            I build WordPress websites, full-stack web solutions and Flutter apps for mobile and desktop.
-            WordPress is my strongest production background. AI tools support development; I review the code and test important user journeys before release.
+{ar?"أطوّر مواقع WordPress وحلول الويب المتكاملة وتطبيقات Flutter للهاتف وسطح المكتب. خبرتي العملية الأقوى في WordPress. أستخدم أدوات الذكاء الاصطناعي لدعم التطوير، مع مراجعة الكود واختبار رحلات الاستخدام المهمة قبل الإصدار.":"I build WordPress websites, full-stack web solutions and Flutter apps for mobile and desktop. WordPress is my strongest production background. AI tools support development; I review the code and test important user journeys before release."}
           </p>
-          <p className="pf-tagline">Aladdin found the genie; I found AI.</p>
+          <p className="pf-tagline">{ar?"علاء الدين وجد الجني؛ وأنا وجدت الذكاء الاصطناعي.":"Aladdin found the genie; I found AI."}</p>
           <p className="pf-cta">
-            <CvDownload placement="hero" className="au-btn au-btn--ghost" />
-            <Link className="au-btn" href="/projects/" data-cta="hero projects">
-              View projects
+            <CvDownload placement="hero" locale={locale} className="au-btn au-btn--ghost" />
+            <Link className="au-btn" href={localePath("/projects/",locale)} data-cta="hero projects">
+              {ar?"استعرض المشاريع":"View projects"}
             </Link>
-            <Link className="au-btn au-btn--ghost" href="/contact/" data-cta="hero contact">
-              Get in touch
+            <Link className="au-btn au-btn--ghost" href={localePath("/contact/",locale)} data-cta="hero contact">
+              {ar?"تواصل معي":"Get in touch"}
             </Link>
           </p>
-          <ul className="pf-tools" aria-label="AI tools I build with">
+          <ul className="pf-tools" aria-label={ar?"أدوات الذكاء الاصطناعي التي أستخدمها":"AI tools I build with"}>
             {aiTools.map((t, i) => (
               <li key={t} className="au-chip au-glass">
                 <span className={`au-gem ${gems[i]}`} aria-hidden="true" />
@@ -84,9 +85,9 @@ export function Hero() {
           {summoned.map((p, i) => (
             <Link
               key={p.slug}
-              href={`/projects/${p.slug}/`}
+              href={localePath(`/projects/${p.slug}/`,locale)}
               className={`au-card pf-summon s${i + 1}${p === bookwell ? " is-featured" : ""}`}
-              aria-label={p === bookwell ? "Bookwell — featured clinic-management platform" : p.name}
+              aria-label={p === bookwell ? (ar?"Bookwell — منصة العيادات المميزة":"Bookwell — featured clinic-management platform") : p.name}
               data-m="summon"
               data-cta={`hero card ${p.slug}`}
               style={{ ["--d" as string]: `${600 + i * 250}ms`, ["--i" as string]: i }}

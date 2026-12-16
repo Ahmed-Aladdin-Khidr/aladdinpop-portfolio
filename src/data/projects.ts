@@ -213,7 +213,7 @@ export const projects: Project[] = [
     liveLabel: "Explore Bookwell",
     additionalLinks: [
       { label: "Open web app / PWA", url: "https://app.bookwell.aladdinpop.com/app/" },
-      { label: "Get the Android APK", url: "https://github.com/Ahmed-Aladdin-Khidr/bookwell-app/releases/tag/app-0.1.0-5780a028f750" },
+      { label: "Get the Android APK", url: "https://bookwell.aladdinpop.com/downloads/" },
     ],
     idea: "Help clinic teams and patients spend less time coordinating appointments and wondering when their visit will start.",
     blurb: "A clinic-management platform with a React web app, native Flutter client, shared Workers/D1 API and editable WordPress marketing. English/Arabic, private clinic teams, appointments and live queues.",
