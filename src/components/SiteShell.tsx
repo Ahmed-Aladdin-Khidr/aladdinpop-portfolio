@@ -7,20 +7,40 @@ import "@/app/globals.css";
 
 const UI = "/aladdin-ui/v1";
 
-export function SiteShell({ children, locale }: { children: React.ReactNode; locale: 'en' | 'ar' }) {
+export function SiteShell({
+  children,
+  locale,
+}: {
+  children: React.ReactNode;
+  locale: "en" | "ar";
+}) {
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <head>
         <GtmHead />
-        <link rel="preload" href={`${UI}/fonts/cinzel-latin-700-normal.woff2`} as="font" type="font/woff2" crossOrigin="" />
-        <link rel="preload" href={`${UI}/fonts/inter-latin-400-normal.woff2`} as="font" type="font/woff2" crossOrigin="" />
+        <link
+          rel="preload"
+          href={`${UI}/fonts/cinzel-latin-700-normal.woff2`}
+          as="font"
+          type="font/woff2"
+          crossOrigin=""
+        />
+        <link
+          rel="preload"
+          href={`${UI}/fonts/inter-latin-400-normal.woff2`}
+          as="font"
+          type="font/woff2"
+          crossOrigin=""
+        />
         <link rel="stylesheet" href={`${UI}/tokens.css`} />
         <link rel="stylesheet" href={`${UI}/components.css`} />
         <script defer src={`${UI}/motion.js`} />
       </head>
       <body>
         <GtmBody />
-        <Suspense fallback={null}><AnalyticsNavigation /></Suspense>
+        <Suspense fallback={null}>
+          <AnalyticsNavigation />
+        </Suspense>
         <a className="au-skip" href="#main">
           {locale === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}
         </a>
@@ -29,7 +49,11 @@ export function SiteShell({ children, locale }: { children: React.ReactNode; loc
           {children}
         </main>
         <SiteFooter locale={locale} />
-        <button className="au-top" type="button" aria-label={locale === "ar" ? "العودة إلى الأعلى" : "Back to top"}>
+        <button
+          className="au-top"
+          type="button"
+          aria-label={locale === "ar" ? "العودة إلى الأعلى" : "Back to top"}
+        >
           <svg viewBox="0 0 200 60" aria-hidden="true">
             <use href="/aladdin-ui/v1/sprite.svg#carpet" />
           </svg>
