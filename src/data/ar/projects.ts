@@ -364,10 +364,21 @@ const texts: Record<string, Text> = {
     ],
   },
 };
+/** Same screens, in the same order, as the English page. */
+const bookwellScreens = [
+  { src: "/product/bookwell/assistant-web-ar-1440.webp", width: 1440, height: 680, alt: "مساعد الحجز على الويب يقترح موعدًا ببيانات تجريبية", caption: "مساعد AI على الويب · بيانات تجريبية" },
+  { src: "/product/bookwell/assistant-phone-ar.webp", width: 720, height: 1102, alt: "مساعد الحجز على الهاتف يقترح موعدًا ببيانات تجريبية", caption: "مساعد AI على الهاتف · بيانات تجريبية" },
+  { src: "/product/bookwell/AI-patient-home-ar.webp", width: 720, height: 1599, alt: "مدخل المريض في تطبيق أندرويد الأصلي", caption: "مدخل المريض · تطبيق أندرويد" },
+  { src: "/product/bookwell/web-clinic-ar-1440.webp", width: 1440, height: 1050, alt: "مساحة عمل العيادة على الويب لعيادة تجريبية", caption: "مساحة العيادة على الويب · عيادة تجريبية" },
+  { src: "/product/bookwell/bookwell-marketing-patient-ar-720.webp", width: 720, height: 1600, alt: "دور المريض وأعداد العيادة في التطبيق الأصلي", caption: "واجهة المريض في Flutter · بيانات تجريبية" },
+  { src: "/product/bookwell/bookwell-marketing-staff-ar-720.webp", width: 720, height: 1600, alt: "مكتب العيادة في التطبيق الأصلي", caption: "مكتب العيادة في Flutter · بيانات تجريبية" },
+];
+
 export function arabicProject(project: Project): Project {
   const text = texts[project.slug];
   if (!text) throw new Error(`Missing Arabic project: ${project.slug}`);
   const cs = project.caseStudy;
+  const platform = project.slug === "bookwell-clinic-platform";
   const labels: Record<string, string> = {
     "Open web app / PWA": "افتح تطبيق الويب",
     "Get the Android APK": "تنزيل التطبيق لأندرويد",
@@ -379,7 +390,11 @@ export function arabicProject(project: Project): Project {
   };
   const translateLink = (link: { label: string; url: string }) => {
     if (!labels[link.label]) throw Error("Missing Arabic link: " + link.label);
-    return { ...link, label: labels[link.label] };
+    // Arabic readers go to the Arabic Bookwell site and app.
+    const url = link.url
+      .replace("https://app.bookwell.aladdinpop.com/app/", "https://app.bookwell.aladdinpop.com/ar/app/")
+      .replace("https://bookwell.aladdinpop.com/downloads/", "https://bookwell.aladdinpop.com/ar/downloads/");
+    return { ...link, url, label: labels[link.label] };
   };
   return {
     ...project,
@@ -390,8 +405,11 @@ export function arabicProject(project: Project): Project {
     idea: text.idea,
     blurb: text.blurb,
     demoNote: text.demoNote,
+    ...(platform
+      ? { live: "https://bookwell.aladdinpop.com/ar/", liveLabel: "موقع Bookwell بالعربية", ogImage: "/og/bookwell-clinic-platform-ar.jpg" }
+      : { liveLabel: undefined }),
     image: project.image
-      ? { ...project.image, alt: `${project.name} — معاينة المشروع` }
+      ? { ...project.image, ...(platform ? { src: "/og/bookwell-clinic-platform-ar.jpg" } : {}), alt: `${project.name} — معاينة المشروع` }
       : undefined,
     caseStudy: cs
       ? {
@@ -403,11 +421,11 @@ export function arabicProject(project: Project): Project {
           built: text.built,
           decisions: text.decisions,
           results: text.results,
-          screenshots: cs.screenshots?.map((image, i) => ({
+          screenshots: platform ? bookwellScreens : cs.screenshots?.map((image, i) => ({
             ...image,
-            alt: `${project.name} — ${project.slug === "bookwell-clinic-platform" && i < 2 ? "مساعد الحجز في نسخة أندرويد الموقعة" : ["واجهة عيادة الويب ببيانات تجريبية", "واجهة المريض في تطبيق Flutter ببيانات تجريبية", "واجهة العيادة العربية في التطبيق الأصلي"][i] || "لقطة من المشروع"}`,
+            alt: `${project.name} — ${["واجهة عيادة الويب ببيانات تجريبية", "واجهة المريض في تطبيق Flutter ببيانات تجريبية", "واجهة العيادة العربية في التطبيق الأصلي"][i] || "لقطة من المشروع"}`,
             caption:
-              project.slug === "bookwell-clinic-platform" && i < 2 ? (i === 0 ? "مدخل المريض بمساعد AI · نسخة أندرويد موقعة" : "العربية وRTL · مساعد الحجز الأصلي") : [
+              [
                 "واجهة React للعيادة · بيانات تجريبية",
                 "واجهة المريض في Flutter · بيانات تجريبية",
                 "العربية وRTL · واجهة العيادة الأصلية",
