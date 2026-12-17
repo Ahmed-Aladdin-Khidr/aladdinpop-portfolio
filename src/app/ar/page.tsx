@@ -50,7 +50,7 @@ export default function ArabicHome() {
               headline: d.title,
               description: d.description,
               image: [
-                "/project-images/bookwell-clinic-platform-1200.webp",
+                "/project-images/bookwell-clinic-platform-ar-1200.webp",
                 "/mockups/market-pulse-800.webp",
                 "/mockups/bloom-800.webp",
                 "/domain-scenes/education.svg",
