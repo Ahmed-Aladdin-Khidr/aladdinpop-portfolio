@@ -225,7 +225,7 @@ export const projects: Project[] = [
       { label: "Flutter app", url: `${gh}/bookwell-app` },
       { label: "API contract and clients", url: `${gh}/bookwell-sdk` },
     ],
-    image: { src: "/og/bookwell-clinic-platform.jpg", width: 1200, height: 630, alt: "Bookwell AI Assistant with the actual signed Android patient-first screen" },
+    image: { src: "/og/bookwell-clinic-platform.jpg", width: 1200, height: 630, alt: "Bookwell AI assistant suggesting an appointment on web and phone, with sample data" },
     ogImage: "/og/bookwell-clinic-platform.jpg",
     demoNote: "Free early access for real clinic workspaces, separate from the fictional Bright Smile WordPress studio. Screenshots use sample data. Public iPhone access uses the installable web app; native iOS remains a development build.",
     caseStudy: {
