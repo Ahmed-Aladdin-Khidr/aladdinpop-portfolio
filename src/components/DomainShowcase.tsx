@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import {localePath,type Locale} from "@/lib/i18n/routing";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type DomainSlide = {
@@ -19,7 +20,8 @@ function DomainGlyph({ slug }: { slug: string }) {
   return <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[slug]} /></svg>;
 }
 
-export function DomainShowcase({ slides }: { slides: DomainSlide[] }) {
+export function DomainShowcase({ slides, locale="en" }: { slides: DomainSlide[]; locale?:Locale }) {
+  const ar=locale==="ar";
   const region = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
@@ -57,10 +59,10 @@ export function DomainShowcase({ slides }: { slides: DomainSlide[] }) {
     const child = element?.children[next] as HTMLElement | undefined;
     const first = element?.children[0] as HTMLElement | undefined;
     if (!element || !child || !first) return;
-    if (manual) { setPlaying(false); setAnnouncement(`${slides[next].name}, ${next + 1} of ${slides.length}`); }
+    if (manual) { setPlaying(false); setAnnouncement(`${slides[next].name}, ${next + 1} ${ar?"من":"of"} ${slides.length}`); }
     element.scrollTo({ left: child.offsetLeft - first.offsetLeft, behavior: reduced ? "instant" : "smooth" });
     setActive(next);
-  }, [slides, reduced]);
+  }, [slides, reduced, ar]);
 
   useEffect(() => { if (!canRotate) return; const timer = setInterval(() => go(active + 1), 5000); return () => clearInterval(timer); }, [canRotate, active, go]);
 
@@ -69,12 +71,12 @@ export function DomainShowcase({ slides }: { slides: DomainSlide[] }) {
     if (rail && button && rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: Math.max(0, button.offsetLeft - (rail.clientWidth - button.clientWidth) / 2), behavior: reduced ? "instant" : "smooth" });
   }, [active, reduced]);
 
-  return <div id="domains" ref={region} className={`pf-domain-showcase${ready ? " is-enhanced" : ""}${visible ? " is-in-view" : ""}${canRotate ? " is-rotating" : ""}`} role="region" aria-roledescription="carousel" aria-label="Work by domain"
+  return <div id="domains" ref={region} className={`pf-domain-showcase${ready ? " is-enhanced" : ""}${visible ? " is-in-view" : ""}${canRotate ? " is-rotating" : ""}`} role="region" aria-roledescription="carousel" aria-label={ar?"الأعمال حسب المجال":"Work by domain"}
     onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}>
     <div className="pf-domain-classification">
-      <div className="pf-domain-classification-head"><span>Work fields</span><Link href="/domains/">All domains <span aria-hidden="true">↗</span></Link></div>
-      <div ref={railRef} className="pf-domain-compass" aria-label="Choose a domain">
-      {slides.map((slide, i) => <button key={slide.slug} type="button" disabled={!ready} aria-label={`Show ${slide.name}`} aria-current={i === active ? "true" : undefined} onClick={() => go(i, true)}><span className="pf-domain-glyph"><DomainGlyph slug={slide.slug} /></span><span className="pf-domain-field-name">{slide.name}</span><span className="pf-domain-field-arrow" aria-hidden="true">↗</span></button>)}
+      <div className="pf-domain-classification-head"><span>{ar?"مجالات العمل":"Work fields"}</span><Link href={localePath("/domains/",locale)}>{ar?"كل المجالات":"All domains"} <span aria-hidden="true">↗</span></Link></div>
+      <div ref={railRef} className="pf-domain-compass" aria-label={ar?"اختر مجالًا":"Choose a domain"}>
+      {slides.map((slide, i) => <button key={slide.slug} type="button" disabled={!ready} aria-label={`${ar?"عرض":"Show"} ${slide.name}`} aria-current={i === active ? "true" : undefined} onClick={() => go(i, true)}><span className="pf-domain-glyph"><DomainGlyph slug={slide.slug} /></span><span className="pf-domain-field-name">{slide.name}</span><span className="pf-domain-field-arrow" aria-hidden="true">↗</span></button>)}
       </div>
     </div>
     <div ref={track} className="pf-domain-track" onScroll={() => {
@@ -85,13 +87,13 @@ export function DomainShowcase({ slides }: { slides: DomainSlide[] }) {
       [...element.children].forEach((child, i) => { const value = Math.abs((child as HTMLElement).offsetLeft - first.offsetLeft - element.scrollLeft); if (value < distance) { closest = i; distance = value; } });
       setActive(closest);
     }} onPointerDown={() => setPlaying(false)} onKeyDown={event => { if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); go(active + (event.key === "ArrowRight" ? 1 : -1), true); } }}>
-      {slides.map((slide, i) => <article key={slide.slug} className={`pf-domain-slide${active === i ? " is-active" : ""}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${slide.name}`}>
+      {slides.map((slide, i) => <article key={slide.slug} className={`pf-domain-slide${active === i ? " is-active" : ""}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} ${ar?"من":"of"} ${slides.length}: ${slide.name}`}>
         <div className="pf-domain-story">
           <span className="au-kicker">✦ {slide.name}</span>
           <h3>{slide.headline}</h3>
           <p>{slide.description}</p>
-          {slide.examples.length > 0 && <ul className="pf-domain-project-links" aria-label="Named owned work">{slide.examples.map(example => <li key={example.href}><Link href={example.href}>{example.name} <span aria-hidden="true">↗</span></Link></li>)}</ul>}
-          <Link className="au-btn" href={`/domains/${slide.slug}/`} data-cta={`spotlight ${slide.slug}`}>Explore {slide.name.toLowerCase()}</Link>
+          {slide.examples.length > 0 && <ul className="pf-domain-project-links" aria-label={ar?"مشاريع أملكها":"Named owned work"}>{slide.examples.map(example => <li key={example.href}><Link href={example.href}>{example.name} <span aria-hidden="true">↗</span></Link></li>)}</ul>}
+          <Link className="au-btn" href={localePath(`/domains/${slide.slug}/`,locale)} data-cta={`spotlight ${slide.slug}`}>{ar?"استكشف":"Explore"} {slide.name.toLowerCase()}</Link>
         </div>
         <figure className="pf-domain-scene">
           <div className="pf-domain-image-frame"><img src={slide.image} alt={slide.imageAlt} srcSet={slide.image.endsWith("-800.webp") ? `${slide.image} 800w, ${slide.image.replace("-800.webp", "-1600.webp")} 1600w` : undefined} sizes="(min-width: 1101px) 460px, (min-width: 761px) 48vw, 90vw" width={1200} height={750} loading="lazy" decoding="async" /></div>
@@ -100,11 +102,11 @@ export function DomainShowcase({ slides }: { slides: DomainSlide[] }) {
         </figure>
       </article>)}
     </div>
-    <div className="pf-domain-controls" role="group" aria-label="Showcase playback">
+    <div className="pf-domain-controls" role="group" aria-label={ar?"التحكم في العرض":"Showcase playback"}>
       <div className="pf-domain-control-buttons">
-        <button className="pf-domain-control" type="button" disabled={!ready} aria-label="Previous domain" title="Previous domain" onClick={() => go(active - 1, true)}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m14 5-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
-        <button className="pf-domain-control pf-domain-play" type="button" onClick={() => { setPlaying(value => !value); setFocused(false); }} disabled={!ready || reduced} aria-label={reduced ? "Rotation off" : playing ? "Pause rotation" : "Play rotation"} title={reduced ? "Reduced motion: rotation off" : playing ? "Pause rotation" : "Play rotation"}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{playing && !reduced ? <><rect x="7" y="5" width="3" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="3" height="14" rx="1" fill="currentColor"/></> : <path d="m8 4 12 8-12 8Z" fill="currentColor"/>}</svg></button>
-        <button className="pf-domain-control" type="button" disabled={!ready} aria-label="Next domain" title="Next domain" onClick={() => go(active + 1, true)}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m10 5 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
+        <button className="pf-domain-control" type="button" disabled={!ready} aria-label={ar?"المجال السابق":"Previous domain"} title={ar?"المجال السابق":"Previous domain"} onClick={() => go(active - 1, true)}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m14 5-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
+        <button className="pf-domain-control pf-domain-play" type="button" onClick={() => { setPlaying(value => !value); setFocused(false); }} disabled={!ready || reduced} aria-label={reduced ? (ar?"التدوير متوقف":"Rotation off") : playing ? (ar?"إيقاف التدوير":"Pause rotation") : (ar?"بدء التدوير":"Play rotation")} title={reduced ? (ar?"الحركة المخفضة: التدوير متوقف":"Reduced motion: rotation off") : playing ? (ar?"إيقاف التدوير":"Pause rotation") : (ar?"بدء التدوير":"Play rotation")}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{playing && !reduced ? <><rect x="7" y="5" width="3" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="3" height="14" rx="1" fill="currentColor"/></> : <path d="m8 4 12 8-12 8Z" fill="currentColor"/>}</svg></button>
+        <button className="pf-domain-control" type="button" disabled={!ready} aria-label={ar?"المجال التالي":"Next domain"} title={ar?"المجال التالي":"Next domain"} onClick={() => go(active + 1, true)}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m10 5 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
       </div>
       <span className="pf-domain-position">{String(active + 1).padStart(2, "0")} <span>/ {String(slides.length).padStart(2, "0")}</span></span>
       <div className="pf-domain-meter" aria-hidden="true">{slides.map((slide, i) => <span key={slide.slug} className={i === active ? "is-current" : i < active ? "is-past" : undefined} />)}</div>

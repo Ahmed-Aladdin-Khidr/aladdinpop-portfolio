@@ -13,7 +13,8 @@ type TrackedWindow = Window & {
   track?: (event: string, params: Record<string, string | number>) => void;
 };
 
-export function CvDownload({ placement, className }: { placement: string; className?: string }) {
+export function CvDownload({ placement, className, locale="en" }: { placement: string; className?: string; locale?: "en"|"ar" }) {
+  const ar=locale==="ar";
   const [state, setState] = useState<"idle" | "receiving" | "ready" | "error">("idle");
   const active = useRef<AbortController | null>(null);
   useEffect(() => () => active.current?.abort(), []);
@@ -76,12 +77,12 @@ export function CvDownload({ placement, className }: { placement: string; classN
       <a href={release.href} download={release.filename} className={className}
         onClick={download} aria-busy={state === "receiving"} aria-disabled={state === "receiving"}
         data-cv-version={release.version} data-cv-placement={placement}>
-        {state === "receiving" ? "Downloading CV…" : <>Download CV <span className="pf-cv-format">(PDF)</span></>}
+        {state === "receiving" ? (ar?"جارٍ تنزيل السيرة الذاتية…":"Downloading CV…") : <>{ar?"تنزيل السيرة الذاتية بالإنجليزية":"Download CV"} <span className="pf-cv-format">(PDF)</span></>}
       </a>
       <span role="status" className={state === "error" ? "au-status is-err" : "au-sr"}>
-        {state === "error" ? "Couldn’t verify the download. Try the direct PDF link." : state === "ready" ? "CV received. Your browser will handle saving it." : state === "receiving" ? "Receiving CV." : ""}
+        {state === "error" ? (ar?"تعذر التحقق من التنزيل. جرّب رابط PDF المباشر.":"Couldn’t verify the download. Try the direct PDF link.") : state === "ready" ? (ar?"تم استلام السيرة الذاتية. سيحفظها متصفحك.":"CV received. Your browser will handle saving it.") : state === "receiving" ? (ar?"جارٍ استلام السيرة الذاتية.":"Receiving CV.") : ""}
       </span>
-      {state === "error" && <a href={release.href} download={release.filename} className={className}>Direct PDF download</a>}
+      {state === "error" && <a href={release.href} download={release.filename} className={className}>{ar?"تنزيل PDF مباشرة":"Direct PDF download"}</a>}
     </>
   );
 }

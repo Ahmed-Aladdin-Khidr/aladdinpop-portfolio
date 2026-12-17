@@ -1,3 +1,4 @@
+import {languageAlternates,localePath} from "@/lib/i18n/routing";
 import type { MetadataRoute } from "next";
 import { servicePages } from "@/data/service-pages";
 import { articles } from "@/data/articles";
@@ -9,7 +10,7 @@ import { experienceNotes } from "@/data/experience";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const english:MetadataRoute.Sitemap = [
     { url: `${site.url}/`, priority: 1 },
     { url: `${site.url}/projects/`, priority: 0.8 },
     { url: `${site.url}/services/`, priority: 0.7 },
@@ -23,4 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...servicePages.map((s) => ({ url: `${site.url}/services/${s.slug}/`, priority: 0.8 })),
     ...caseStudies.map((p) => ({ url: `${site.url}/projects/${p.slug}/`, priority: 0.8 })),
   ];
+  return english.flatMap(entry=>{
+    const path=new URL(entry.url).pathname;
+    const languages=Object.fromEntries(Object.entries(languageAlternates(path)).map(([language,value])=>[language,site.url+value]));
+    return [{...entry,alternates:{languages}},{...entry,url:site.url+localePath(path,'ar'),alternates:{languages}}];
+  });
 }
