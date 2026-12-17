@@ -15,13 +15,13 @@ export const metadata: Metadata = {
   title: { absolute: `${site.name}: ${site.headline}` },
   description: site.description,
   alternates: { canonical: "/", languages: languageAlternates("/") },
-  ...social("/", `${site.name}: ${site.headline}`, site.description, site.ogImage.url, site.ogImage.alt, "website", { width: 460, height: 460 }),
+  ...social("/", `${site.name}: ${site.headline}`, site.description, site.ogImage.url, site.ogImage.alt, "website", { width: site.ogImage.width, height: site.ogImage.height }),
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebPage", "@id": `${site.url}/#webpage`, url: `${site.url}/`, name: `${site.name}: ${site.headline}`, mainEntity: { "@id": personId }, primaryImageOfPage: { "@type": "ImageObject", url: `${site.url}${site.ogImage.url}`, width: 460, height: 460 } },
+    { "@type": "WebPage", "@id": `${site.url}/#webpage`, url: `${site.url}/`, name: `${site.name}: ${site.headline}`, mainEntity: { "@id": personId }, primaryImageOfPage: { "@type": "ImageObject", url: `${site.url}${site.ogImage.url}`, width: site.ogImage.width, height: site.ogImage.height } },
     { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: `${site.url}/`, publisher: { "@id": personId } },
     {
       "@type": "Person",
