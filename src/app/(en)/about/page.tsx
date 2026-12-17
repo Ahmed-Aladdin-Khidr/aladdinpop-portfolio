@@ -12,13 +12,13 @@ export const metadata: Metadata = {
   title: "About",
   description,
   alternates: { canonical: "/about/", languages: languageAlternates("/about/") },
-  ...social("/about/", `About · ${site.name}`, description, site.ogImage.url, site.ogImage.alt, "profile", { width: 460, height: 460 }),
+  ...social("/about/", `About · ${site.name}`, description, site.ogImage.url, site.ogImage.alt, "profile", { width: site.ogImage.width, height: site.ogImage.height }),
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  primaryImageOfPage: { "@type": "ImageObject", url: `${site.url}${site.ogImage.url}`, width: 460, height: 460 },
+  primaryImageOfPage: { "@type": "ImageObject", url: `${site.url}${site.ogImage.url}`, width: site.ogImage.width, height: site.ogImage.height },
   url: `${site.url}/about/`,
   mainEntity: { "@type": "Person", "@id": personId, name: site.fullName, alternateName: site.name, jobTitle: site.headline, description: "Former Full Stack Engineer at Zimozi Solutions Pte. Ltd. (November 2023–December 2026), following an earlier WordPress Developer role at Codzilla (2022–2023).", image: `${site.url}/img/ahmed-460.webp`, sameAs: [site.github, site.linkedin] },
 };
