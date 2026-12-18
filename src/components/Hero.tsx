@@ -20,7 +20,7 @@ export function Hero({locale="en"}: {locale?:Locale}) {
         <div className="pf-hero-text">
           <span className="au-kicker">✦ {ar?"أحمد علاء الدين خضر":"Ahmed Aladdin Khidr"}</span>
           <h1 id="hero-h">
-            {ar?<>مطوّر WordPress، <span className="au-gt">وحلول الويب وتطبيقات Flutter</span></>:<>Software engineer, <span className="au-gt">full-stack, Flutter & WordPress</span></>}
+            {ar?<>مهندس برمجيات، <span className="au-gt">ويب متكامل وFlutter وWordPress</span></>:<>Software engineer, <span className="au-gt">full-stack, Flutter & WordPress</span></>}
           </h1>
           <p className="au-lead">
 {ar?"أطوّر مواقع WordPress وحلول الويب المتكاملة وتطبيقات Flutter للهاتف وسطح المكتب. خبرتي العملية الأقوى في WordPress. أستخدم أدوات الذكاء الاصطناعي لدعم التطوير، مع مراجعة الكود واختبار رحلات الاستخدام المهمة قبل الإصدار.":"I build WordPress websites, full-stack web solutions and Flutter apps for mobile and desktop. WordPress is my strongest production background. AI tools support development; I review the code and test important user journeys before release."}
