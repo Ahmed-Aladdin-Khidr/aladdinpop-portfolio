@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { aiTools, personId, site, social } from "@/lib/site";
 
-const description = "Ahmed Aladdin Khidr: WordPress, full-stack and Flutter developer. Former Full Stack Engineer at Zimozi (Nov 2023–Dec 2026), previously WordPress Developer at Codzilla.";
+const description = "Ahmed Aladdin Khidr: software engineer across full-stack web, Flutter and WordPress. Former Full Stack Engineer at Zimozi (Nov 2023–Dec 2026), previously WordPress Developer at Codzilla.";
 
 export const metadata: Metadata = {
   title: "About",
@@ -36,7 +36,7 @@ export default function About() {
           <div className="pf-prose">
             <h2 className="au-sep">Hi, I&apos;m Ahmed</h2>
             <p>
-              Ahmed Aladdin Khidr, also known professionally as Ahmed Aladdin, is an Egypt-based WordPress and full-stack developer.
+              Ahmed Aladdin Khidr, also known professionally as Ahmed Aladdin, is an Egypt-based software engineer.
               He builds and improves business websites, WooCommerce stores, custom themes and plugins, and web integrations.
               His broader capabilities include full-stack web development and Flutter applications. His portfolio at aladdinpop.com
               brings together his professional background, owned projects and public technical work.

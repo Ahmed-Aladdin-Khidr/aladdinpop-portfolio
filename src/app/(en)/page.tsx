@@ -32,7 +32,7 @@ const jsonLd = {
       url: `${site.url}/`,
       image: `${site.url}/img/ahmed-460.webp`,
       sameAs: [site.github, site.linkedin],
-      knowsAbout: ["WordPress", "WooCommerce", "PHP", "WPML", "Web performance", "WordPress security", "Next.js", "Cloudflare Workers", "Full-stack web development", "Flutter"],
+      knowsAbout: ["WordPress", "WooCommerce", "PHP", "WPML", "Web performance", "WordPress security", "Next.js", "Cloudflare Workers", "Full-stack web development", "Flutter", "Software engineering", "CI/CD"],
     },
     {
       "@type": "ItemList",
