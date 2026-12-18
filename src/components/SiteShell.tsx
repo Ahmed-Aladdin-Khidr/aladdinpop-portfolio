@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { GtmBody, GtmHead } from "@/components/Gtm";
 import "@/app/globals.css";
+import { ui } from "@/lib/ui-url";
 
 const UI = "/aladdin-ui/v1";
 
@@ -32,9 +33,9 @@ export function SiteShell({
           type="font/woff2"
           crossOrigin=""
         />
-        <link rel="stylesheet" href={`${UI}/tokens.css`} />
-        <link rel="stylesheet" href={`${UI}/components.css`} />
-        <script defer src={`${UI}/motion.js`} />
+        <link rel="stylesheet" href={ui("tokens.css")} />
+        <link rel="stylesheet" href={ui("components.css")} />
+        <script defer src={ui("motion.js")} />
       </head>
       <body>
         <GtmBody />
@@ -55,7 +56,7 @@ export function SiteShell({
           aria-label={locale === "ar" ? "العودة إلى الأعلى" : "Back to top"}
         >
           <svg viewBox="0 0 200 60" aria-hidden="true">
-            <use href="/aladdin-ui/v1/sprite.svg#carpet" />
+            <use href={`${ui("sprite.svg")}#carpet`} />
           </svg>
         </button>
       </body>

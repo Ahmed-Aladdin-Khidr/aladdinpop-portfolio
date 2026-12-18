@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { localePath, englishPath, type Locale } from "@/lib/i18n/routing";
 import { domainNavigation } from "@/data/domain-navigation";
+import { ui } from "@/lib/ui-url";
 
 const links = [
   { href: "/projects/", label: "Projects", match: "/projects/" },
@@ -52,7 +53,7 @@ export function SiteHeader({locale="en"}: {locale?:Locale}) {
         <details className="au-menu">
           <summary aria-label={locale==="ar"?"القائمة":"Menu"}>
             <svg width="22" height="22" aria-hidden="true">
-              <use href="/aladdin-ui/v1/sprite.svg#menu" />
+              <use href={`${ui("sprite.svg")}#menu`} />
             </svg>
           </summary>
           <Nav label={locale==="ar"?"قائمة الهاتف":"Mobile"} path={path} locale={locale} />
