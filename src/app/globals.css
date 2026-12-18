@@ -62,6 +62,8 @@ main{outline:none;display:block}
 .au-hero.pf-hero{padding-top:var(--au-s7)}
 .pf-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--au-s7);align-items:center}
 .pf-hero-text{position:relative;z-index:2}
+#hero-h{font-size:clamp(1.9rem,8vw,3rem);line-height:1.12}
+#hero-h .au-gt{display:block;margin-top:.3em;font-size:.5em;line-height:1.25;letter-spacing:.03em}
 .pf-tools{list-style:none;padding:0;margin:var(--au-s5) 0 0;display:flex;flex-wrap:wrap;gap:var(--au-s2)}
 .pf-art{position:relative;width:100%;max-width:520px;aspect-ratio:1/1;margin-inline:auto;--px:0;--py:0}
 .pf-art .au-halo{left:3%;top:14%;width:62%;height:62%}
