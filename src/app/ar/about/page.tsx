@@ -7,7 +7,7 @@ import { languageAlternates } from "@/lib/i18n/routing";
 export const metadata: Metadata = {
   title: "نبذة عن أحمد علاء الدين خضر",
   description:
-    "مطوّر WordPress والويب وتطبيقات Flutter من مصر. خبرة مهنية ومشاريع مملوكة وكود عام يمكن استكشافه.",
+    "مهندس برمجيات من مصر: ويب متكامل وتطبيقات Flutter وWordPress. خبرة مهنية ومشاريع مملوكة وكود عام يمكن استكشافه.",
   alternates: {
     canonical: "/ar/about/",
     languages: languageAlternates("/about/"),
@@ -19,7 +19,7 @@ export default function About() {
       <PageHero
         kicker="نبذة عني"
         title="أحمد علاء الدين خضر"
-        lead="مطوّر WordPress وحلول الويب المتكاملة وتطبيقات Flutter، أعمل عن بُعد من مصر."
+        lead="مهندس برمجيات: حلول ويب متكاملة وتطبيقات Flutter وWordPress، أعمل عن بُعد من مصر."
       />
       <section className="au-sec">
         <div className="au-wrap pf-about pf-about--light">

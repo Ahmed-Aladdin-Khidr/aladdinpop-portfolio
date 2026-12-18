@@ -4,11 +4,11 @@ import { SiteShell } from "@/components/SiteShell";
 export const metadata: Metadata = {
   ...englishMetadata,
   title: {
-    default: "أحمد علاء الدين خضر — تطوير WordPress والويب وتطبيقات Flutter",
+    default: "أحمد علاء الدين خضر — مهندس برمجيات: ويب متكامل وFlutter وWordPress",
     template: "%s · أحمد علاء الدين",
   },
   description:
-    "أحمد علاء الدين خضر، مطوّر WordPress وحلول الويب المتكاملة وتطبيقات Flutter من مصر. تعرّف على خبرتي ومشاريعي المملوكة ودراسات الحالة.",
+    "أحمد علاء الدين خضر، مهندس برمجيات من مصر: حلول ويب متكاملة وتطبيقات Flutter وإضافات وقوالب WordPress. تعرّف على خبرتي ومشاريعي ودراسات الحالة.",
   openGraph: {
     ...englishMetadata.openGraph,
     locale: "ar",
