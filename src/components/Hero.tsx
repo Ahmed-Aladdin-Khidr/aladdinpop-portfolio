@@ -3,6 +3,7 @@ import {localePath,type Locale} from "@/lib/i18n/routing";
 import Link from "next/link";
 import { mainProjects } from "@/data/projects";
 import { aiTools } from "@/lib/site";
+import { ui } from "@/lib/ui-url";
 
 const gems = ["emerald", "ruby", "amber", "gold", "emerald"];
 const bookwell = mainProjects.find(project => project.slug === "bookwell-clinic-platform");
@@ -78,7 +79,7 @@ export function Hero({locale="en"}: {locale?:Locale}) {
           <div className="au-carpet-wrap pf-carpet" aria-hidden="true">
             <i className="au-wind" />
             <svg className="au-carpet au-carpet-wave" viewBox="0 0 200 60">
-              <use href="/aladdin-ui/v1/sprite.svg#carpet" />
+              <use href={`${ui("sprite.svg")}#carpet`} />
             </svg>
           </div>
           <div className="pf-summons" data-qa-ignore>
