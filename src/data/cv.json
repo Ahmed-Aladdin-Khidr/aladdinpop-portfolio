@@ -1,5 +1,5 @@
 {
-  "current": "2026-12-14.1",
+  "current": "2026-12-29.1",
   "releases": [
     {
       "version": "2026-12-14.1",
@@ -9,6 +9,16 @@
       "source_sha256": "d0269f0bbd5a57f51c3b2e60f6c1e9c429b28662ef5eec11adb2b3221105e987",
       "sha256": "342a17eff00276116c9ae8a5413653708828320e36a72d24e84a1329c3de4266",
       "bytes": 22181,
+      "pages": 1
+    },
+    {
+      "version": "2026-12-29.1",
+      "href": "/cv/Ahmed-Aladdin-CV-2026-12-29.1.pdf",
+      "filename": "Ahmed-Aladdin-CV-2026-12-29.1.pdf",
+      "source": "cv/latex/Ahmed-Aladdin-CV.tex",
+      "source_sha256": "c77d70b6d1181376029583b6fa474ee9f9993bdc9a915bc6cd7be33ef4301125",
+      "sha256": "8b91f42e0576f143754e63b76bbdf6d7c9e027580d941609f10c711a8794bca3",
+      "bytes": 22345,
       "pages": 1
     }
   ]
